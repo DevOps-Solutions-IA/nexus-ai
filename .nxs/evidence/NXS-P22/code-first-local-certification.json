@@ -1,0 +1,102 @@
+{
+  "phase": "NXS-P22",
+  "classification": "VERIFIED",
+  "result": "PASS_AVAILABLE_LOCAL_GATES_NOT_PHASE_CERTIFICATION",
+  "canonical_main": "b605fcad98cba09cf44a9d12769803f3e7142e38",
+  "historical_candidate": "890ff6caf6b3d23357a0e3f586476f0c8d0613c3",
+  "source_binding": {
+    "algorithm": "SHA256 of sorted unique git ls-files -co --exclude-standard paths, excluding .nxs/evidence/ and .coverage*, each UTF8 path + NUL + file SHA256 hex + newline",
+    "sha256": "19510ea0bc9bdc5f8639eef99c5db65de5775dc443880982cdf01f8b7408ff5e",
+    "file_count": 936
+  },
+  "tests": {
+    "command": "NXS_IT_PG_HOSTPORT=127.0.0.1:17433 NXS_IT_CACHE_URL=redis://127.0.0.1:17380/0 NXS_IT_MESSAGING_URL=nats://127.0.0.1:17223 uv run pytest -q --ignore=tests/integration/test_sip_wire.py --ignore=tests/integration/test_sip_stream_transports.py --ignore=tests/integration/test_sip_native_configuration.py --ignore=tests/integration/test_sip_asterisk_wire.py --ignore=tests/integration/test_sip_egress_wire.py --ignore=tests/integration/test_sip_admission_recovery.py --junitxml=/home/wundah/nexus-ai/.agents/evidence/nxs-p22-pristine-regression.xml --cov-report=json:/home/wundah/nexus-ai/.agents/evidence/nxs-p22-pristine-coverage.json --cov-report=term:skip-covered --durations=10",
+    "passed": 2841,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtime_seconds": 722.955,
+    "coverage_percent": 91.22159006285186,
+    "statement_coverage_percent": 93.68163958797919,
+    "branch_coverage_percent": 78.15789473684211,
+    "coverage_threshold": 90,
+    "scope": "All repository tests except six explicitly listed physical SIP/native modules; not canonical full-suite or clean-room certification",
+    "evidence": [
+      ".agents/logs/nxs-p22-pristine-regression.log",
+      ".agents/evidence/nxs-p22-pristine-regression.xml",
+      ".agents/evidence/nxs-p22-pristine-coverage.json"
+    ]
+  },
+  "local_gates": {
+    "nxs_validate_repo": "PASS",
+    "formatting": "PASS",
+    "lint": "PASS",
+    "typing": "PASS",
+    "db_bootstrap": "PASS",
+    "fresh_upgrade": "PASS",
+    "alembic_check": "PASS",
+    "schema_guard": "PASS",
+    "migration_roundtrips": "PASS_IN_EXECUTED_SUITE",
+    "pip_audit": "PASS_WITH_EDITABLE_PROJECT_NOT_ON_PYPI",
+    "bandit_src_scripts": "PASS",
+    "gitleaks": "PASS",
+    "docker_amd64_build": "PASS",
+    "non_root": "PASS",
+    "missing_dependency_readiness_negative": "PASS",
+    "graceful_shutdown": "PASS",
+    "container_high_critical": "PASS"
+  },
+  "container": {
+    "image_id": "sha256:9db41c6fcb564b46d45bf9708e53628e081c0244e359d67a60d3da807347df69",
+    "high": 0,
+    "critical": 0,
+    "medium": 15,
+    "unique_medium_advisories": 6,
+    "medium_review": ".agents/reports/NXS-P22-CODE-FIRST-SECURITY-REVIEW.md",
+    "medium_disposition": "REVIEW_RECORDED_EXTERNAL_DISPOSITION_PENDING_NO_WAIVER",
+    "owner_obligation": "NXS-HARDEN-SUPPLY-001"
+  },
+  "pending_gates": [
+    "Registered phase branch promotion and canonical stale execution-lock recovery authorization; actual preflight BLOCK",
+    "Exact new-head GitHub CI and Security; publication not performed",
+    "External Master Orchestrator implementation audit",
+    "Canonical clean-room/full physical SIP and multiarch certification NOT_RUN under preserved H0-03 restriction; no fabricated PASS",
+    "Retained MEDIUM image findings external disposition",
+    "Graph-level reconciliation/promotion review; no Git merge performed"
+  ],
+  "lifecycle": {
+    "status": "BUILDING",
+    "decision": "PENDING",
+    "requirement": "IN_PROGRESS",
+    "implementation_commit": null,
+    "closure_commit": null,
+    "active_phase": "NXS-P22",
+    "lock": "HISTORICAL_ACTIVE_STALE_UNMODIFIED"
+  },
+  "acceptance_receipts": {
+    "historical_candidate_receipts": "PRESERVED_UNCHANGED_NOT_NEW_SOURCE_CERTIFICATION",
+    "AC37": "PENDING_EXACT_HEAD",
+    "AC38": "PENDING_EXACT_HEAD"
+  },
+  "historical_failures": [
+    {
+      "log": ".agents/logs/nxs-p22-reconcile-regression-attempt-1-failed.log",
+      "passed": 2837,
+      "failed": 2,
+      "classification": "MIGRATION_HARNESS_SHARED_DB_AND_ERROR_PATH_DISPOSAL_DEFECTS_CORRECTED"
+    },
+    {
+      "log": ".agents/logs/nxs-p22-reconcile-final-regression-20261014.log",
+      "passed": 2840,
+      "failed": 1,
+      "classification": "LAB_STATE_CONTAMINATION_FIXED_LITERAL_LIFECYCLE_KEY_FROM_PREVIOUS_RUN_FRESH_DATABASE_PRECONDITION"
+    },
+    {
+      "log": ".agents/logs/nxs-p22-reconcile-unit-contract-20261014.log",
+      "passed": 1546,
+      "errors": 8,
+      "classification": "MISSING_ISOLATED_DATABASE_ENV_CONFIGURATION"
+    }
+  ],
+  "no_lifecycle_or_github_write": true
+}

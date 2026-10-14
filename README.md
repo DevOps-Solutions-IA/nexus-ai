@@ -6,6 +6,12 @@ The platform is being built phase by phase with explicit architectural contracts
 
 ## Current status
 
+Canonical `main` at `b605fcad98cba09cf44a9d12769803f3e7142e38` includes H0-01/H0-02
+governance hardening: sequential admission, deferred obligations and certification
+policy. These controls do not implement P23-P32 or grant product readiness.
+P22's historical Stage A candidate remains preserved on PR #50. This reconciliation
+branch is implementation work pending independent review, not canonical readiness.
+
 Canonical backend progress on `main`:
 
 | Phase | Capability | Status |
@@ -37,7 +43,7 @@ P12 is contract-certified against the platform abstraction and test suite; live-
 
 The canonical source of truth for execution state is `.nxs/`, not this README. Always verify the current phase registry and project state before implementation.
 
-Canonical main is completed through P21 at merge commit
+Canonical product phases are completed through P21, originally merged at
 `53149934906d0d243cb3f593efc8a5bbf74bd793` (PR #48). P18 remains READY/GO and provides PostgreSQL-authoritative
 Cell placement and transactional admission into existing agent, human, workflow,
 scheduler, campaign and messaging boundaries. P19 is now canonical READY/GO on
@@ -336,7 +342,7 @@ Frontend development follows backend certification.
 
 ## Project maturity
 
-Nexus AI is under active development and is not production-deployed. Canonical `main` is completed through NXS-P21 READY/GO at `53149934906d0d243cb3f593efc8a5bbf74bd793` after PR #48 and successful exact-main NXS CI/Security. P21 binds audited implementation `856bd14efe9f5394cd59fe882e89719d4bd428cf`; P22 has not started. Historical implementation, closure and corrective evidence remains preserved. P18/P19/P20/P21 correctness certification does not certify capacity, automatic failover, cross-Cell relocation or deployment. P21 does not claim legal or regulatory certification. Cell architecture does not establish production readiness.
+Nexus AI is under active development and is not production-deployed. Canonical `main` at `b605fcad98cba09cf44a9d12769803f3e7142e38` contains product phases through NXS-P21 READY/GO and subsequent governance hardening. P21 merged through PR #48 at `53149934906d0d243cb3f593efc8a5bbf74bd793`, with successful exact-merge CI/Security, and binds audited implementation `856bd14efe9f5394cd59fe882e89719d4bd428cf`. P22 is BUILDING/PENDING on its separate implementation branch, not validated or merged; this reconciliation is pending review. Historical implementation, closure and corrective evidence remains preserved. P18/P19/P20/P21 correctness certification does not certify capacity, automatic failover, cross-Cell relocation or deployment. P21 does not claim legal or regulatory certification. Cell architecture does not establish production readiness.
 
 Do not infer production readiness, provider certification, capacity certification, failover certification or deployment status from the presence of code alone. Those claims are granted only by their corresponding NXS phases and evidence.
 

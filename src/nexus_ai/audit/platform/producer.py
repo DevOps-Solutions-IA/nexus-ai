@@ -1,4 +1,9 @@
-"""Same-transaction source journal append; no direct broker publication."""
+"""Same-transaction source journal append; no direct broker publication.
+
+Registered producers can supply optional context UUIDs. Current Sentinel callers
+do not supply request context; null identifiers mean unknown. These identifiers
+grant no authority and are never inferred from an operator's tenant identity.
+"""
 
 from typing import Literal
 from uuid import UUID, uuid7
@@ -27,6 +32,9 @@ async def emit_platform_audit(
     actor: PlatformAuditActor,
     metadata: BaseModel | None = None,
     source_id: UUID | None = None,
+    correlation_id: UUID | None = None,
+    causation_id: UUID | None = None,
+    request_id: UUID | None = None,
     outcome: Literal["SUCCESS", "FAILED", "DENIED", "AMBIGUOUS"] = "SUCCESS",
 ) -> UUID:
     identity = (
@@ -47,6 +55,9 @@ async def emit_platform_audit(
     intent = PlatformAuditIntent(
         producer=producer,
         source_id=source_id or uuid7(),
+        correlation_id=correlation_id,
+        causation_id=causation_id,
+        request_id=request_id,
         action=action,
         target_type=target_type,
         target_id=target_id,

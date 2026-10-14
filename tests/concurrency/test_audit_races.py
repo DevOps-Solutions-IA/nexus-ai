@@ -20,7 +20,11 @@ from nexus_ai.audit.contracts import (
 from nexus_ai.audit.producer import emit_audit
 from nexus_ai.audit.repository import AuditRepository
 from nexus_ai.domain.audit.models import AuditHead, AuditRecord
-from nexus_ai.domain.events.models import ConsumerReceiptRecord, EventOutboxRecord
+from nexus_ai.domain.events.models import (
+    ConsumerReceiptRecord,
+    EventDeadLetterRecord,
+    EventOutboxRecord,
+)
 from nexus_ai.events.consumer import EventContext
 from nexus_ai.events.registry import EVENT_REGISTRY
 
@@ -365,18 +369,28 @@ async def test_c18_same_actor_and_source_id_across_organizations(
     await verify(tenant_database, second.id, 1)
 
 
+@pytest.mark.parametrize("forgery", ["unknown_producer", "malformed_subject", "wrong_event"])
 async def test_c19_poison_terminal_preserves_no_success(
-    event_platform, tenant_database, make_organization, integration_env, nats_messaging
+    event_platform, tenant_database, make_organization, integration_env, nats_messaging, forgery
 ):
     organization = await make_organization()
     envelope = await source(tenant_database, organization.id)
     consumer = register_audit_consumer(event_platform, tenant_database, integration_env())
     await consumer.ensure_subscription()
-    forged = envelope.model_copy(update={"payload": {**envelope.payload, "producer": "unknown"}})
-    subject = event_platform.publisher.subject_for(forged)
+    forged = (
+        envelope.model_copy(update={"payload": {**envelope.payload, "producer": "unknown"}})
+        if forgery == "unknown_producer"
+        else envelope
+    )
+    subject = event_platform.publisher.subject_for(envelope)
+    poisoned_subject = subject
+    if forgery == "malformed_subject":
+        poisoned_subject += ".extra.extra.extra.extra"
+    elif forgery == "wrong_event":
+        poisoned_subject = subject.rsplit(".intent.recorded", 1)[0] + ".forged"
     for attempt in range(2):
         await nats_messaging.jetstream().publish(
-            subject, forged.to_json(), headers={"Nats-Msg-Id": f"poison-{uuid.uuid4()}"}
+            poisoned_subject, forged.to_json(), headers={"Nats-Msg-Id": f"poison-{uuid.uuid4()}"}
         )
         assert await consumer.run_pending(max_messages=1, timeout=2) == 1
         assert consumer.stats.processed == 0 and consumer.stats.retried == 0
@@ -385,8 +399,18 @@ async def test_c19_poison_terminal_preserves_no_success(
         row = await tenant.session.scalar(
             select(ConsumerReceiptRecord).where(ConsumerReceiptRecord.event_id == envelope.event_id)
         )
-        assert row.status == "DEAD"
+        assert row is None
+        terminal = await tenant.session.scalar(
+            select(EventDeadLetterRecord).where(EventDeadLetterRecord.event_id == envelope.event_id)
+        )
+        assert terminal is not None and terminal.envelope["payload"] == {}
     await verify(tenant_database, organization.id, 0)
+    await nats_messaging.jetstream().publish(
+        subject, envelope.to_json(), headers={"Nats-Msg-Id": f"genuine-{uuid.uuid4()}"}
+    )
+    assert await consumer.run_pending(max_messages=1, timeout=2) == 1
+    assert consumer.stats.processed == 1
+    await verify(tenant_database, organization.id, 1)
 
 
 async def test_c20_ledger_append_does_not_reemit_audit(tenant_database, make_organization):

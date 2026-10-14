@@ -1,21 +1,30 @@
 """P04 durable ingestion that validates source semantics before receipt shortcuts."""
 
+import datetime as dt
 from contextlib import suppress
 from typing import TYPE_CHECKING
 
 from pydantic import ValidationError
 from sqlalchemy import select
+from sqlalchemy.dialects.postgresql import insert
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus_ai.audit.contracts import AuditIntent, AuditProvenanceError
 from nexus_ai.audit.repository import AuditRepository
 from nexus_ai.core.config import Settings
 from nexus_ai.domain.events.models import ConsumerReceiptRecord, EventOutboxRecord
+from nexus_ai.events.backoff import should_dead_letter
 from nexus_ai.events.consumer import ConsumerSpec, DurableConsumer, EventContext
 from nexus_ai.events.envelope import EventEnvelope, EventScope
-from nexus_ai.events.errors import EventContractError
+from nexus_ai.events.errors import (
+    EventContractError,
+    EventPlatformError,
+    FailureClass,
+    safe_error_code,
+)
 from nexus_ai.events.idempotency import ConsumerReceiptStore, ReceiptClaim
 from nexus_ai.events.service import EventPlatform
+from nexus_ai.events.subjects import parse_subject
 from nexus_ai.infrastructure.database import Database
 from nexus_ai.infrastructure.tenant_session import TenantSession
 
@@ -91,26 +100,39 @@ class AuditReceiptStore(ConsumerReceiptStore):
         error_code: str,
         attempt: int,
     ) -> None:
-        existing = await session.scalar(
-            select(ConsumerReceiptRecord)
-            .where(
-                ConsumerReceiptRecord.consumer_name == consumer_name,
-                ConsumerReceiptRecord.event_id == envelope.event_id,
-            )
-            .with_for_update()
-        )
-        if existing is not None and existing.status == "PROCESSED":
+        try:
+            await verify_source(session, envelope)
+        except AuditProvenanceError:
             return
-        await super().record_terminal(
-            session,
-            consumer_name=consumer_name,
-            envelope=envelope,
-            error_code=error_code,
-            attempt=attempt,
+        await session.execute(
+            insert(ConsumerReceiptRecord)
+            .values(
+                consumer_name=consumer_name,
+                event_id=envelope.event_id,
+                organization_id=envelope.organization_id,
+                event_type=envelope.event_type,
+                status="DEAD",
+                attempt_count=max(1, attempt),
+                last_error_code=error_code[:64],
+            )
+            .on_conflict_do_update(
+                index_elements=["consumer_name", "event_id"],
+                set_={
+                    "status": "DEAD",
+                    "last_error_code": error_code[:64],
+                    "updated_at": dt.datetime.now(dt.UTC),
+                },
+                where=ConsumerReceiptRecord.status != "PROCESSED",
+            )
         )
 
 
 class AuditConsumer(DurableConsumer):
+    def _check_provenance(self, raw_subject: str, envelope: EventEnvelope) -> None:
+        super()._check_provenance(raw_subject, envelope)
+        if parse_subject(raw_subject).event != envelope.event_type.partition(".")[2]:
+            raise AuditProvenanceError("audit subject does not match the source event type")
+
     @staticmethod
     def _safe_envelope(envelope: EventEnvelope) -> EventEnvelope:
         return EventEnvelope.create(
@@ -138,6 +160,9 @@ class AuditConsumer(DurableConsumer):
         exc: BaseException,
         delivery: int,
     ) -> None:
+        if should_dead_letter(attempt=delivery, max_attempts=self.max_attempts):
+            await self._terminal(message, envelope, exc, delivery=delivery)
+            return
         await super()._retry_or_terminal(
             message,
             self._safe_envelope(envelope),
@@ -158,7 +183,51 @@ class AuditConsumer(DurableConsumer):
             self.stats.dead_lettered += 1
             return
         safe = self._safe_envelope(envelope)
-        await super()._terminal(message, safe, AuditProvenanceError(), delivery=delivery)
+        failure = AuditProvenanceError()
+        try:
+            self._check_provenance(message.subject, envelope)
+            valid_transport = True
+        except EventPlatformError:
+            valid_transport = False
+        try:
+            async with self._open(envelope) as session:
+                if valid_transport:
+                    await self._receipts.record_terminal(
+                        session,
+                        consumer_name=self._spec.name,
+                        envelope=envelope,
+                        error_code=failure.code,
+                        attempt=delivery,
+                    )
+                await self._dead_letters.record(
+                    session,
+                    envelope=safe,
+                    origin="CONSUMER",
+                    failure_class=FailureClass.TERMINAL,
+                    error_code=failure.code,
+                    attempt_count=delivery,
+                    consumer_name=self._spec.name,
+                    error_summary=failure.title,
+                )
+        except Exception as store_exc:
+            await self._log.aerror(
+                "dead_letter_persist_failed", error_code=safe_error_code(store_exc)
+            )
+            with suppress(Exception):
+                await message.nak(delay=self._settings.retry_max_delay_seconds)
+            return
+        await self._publish_dead_letter(safe, failure.code)
+        with suppress(Exception):
+            await message.term()
+        self.stats.dead_lettered += 1
+        await self._log.aerror(
+            "event_dead_lettered",
+            origin="CONSUMER",
+            error_code=failure.code,
+            failure_class=FailureClass.TERMINAL.value,
+            attempt=str(delivery),
+            **safe.log_fields(),
+        )
 
 
 def register_audit_consumer(

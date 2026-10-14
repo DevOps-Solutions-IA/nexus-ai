@@ -15,6 +15,7 @@ from nexus_ai.agents.entities import (
 )
 from nexus_ai.agents.service import AgentService
 from nexus_ai.audit.context import actor_scope, principal_actor, source_actor
+from nexus_ai.audit.contracts import AuditMetadata
 from nexus_ai.audit.producer import emit_audit, safe_identity
 from nexus_ai.core.errors import NxsError
 from nexus_ai.domain.auth.entities import Principal
@@ -1192,6 +1193,16 @@ class HumanOperationsService:
                 reason_code="P13_BOUND",
                 correlation_id=request.correlation_id,
                 metadata={"p13_session_id": str(session.id)},
+            )
+            await emit_audit(
+                tenant,
+                producer="human",
+                action="human.handoff.human_to_ai",
+                target_type="human_handoff",
+                target_id=bound_handoff.id,
+                actor=source_actor(organization_id, service="human-service"),
+                metadata=AuditMetadata(state="ACCEPTED", related_id=session.id),
+                correlation_id=safe_identity(request.correlation_id),
             )
             await tenant.session.flush()
             return _ownership(ownership)
