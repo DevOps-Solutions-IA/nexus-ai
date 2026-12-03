@@ -28,6 +28,8 @@ Master Owner includes an evidence-grounded AI assistant, subscriber support/feed
 
 Expose Owner AI model/runtime identity, observed memory, queue, latency, quota, cost, evidence and disable controls. Free-only inference activation and model replacement follow [free-first inference](free-first-owner-ai-inference.md); no frontend action bypasses policy.
 
+For the detailed Master Owner design and authority/module map, read [A08 architecture](../engineering/preparation/A08-master-owner-architecture.md) and [module contracts](../engineering/preparation/A08-module-contracts.json). Planning only.
+
 ## Frontend acceptance before launch
 A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.
 
