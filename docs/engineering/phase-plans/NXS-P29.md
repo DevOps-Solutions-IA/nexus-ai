@@ -6,6 +6,8 @@ Implementation guide, not a claim of completed work. Canonical status and branch
 
 Read [permanent handoff](../agent-continuity.md), [lifecycle](../../runbooks/phase-lifecycle.md), [manifest](../../../.nxs/phases/NXS-P29.json), [requirements](../../../.nxs/requirements.json) and all relevant ADRs. Reconcile the approved scope, confirm preceding phases READY/GO and preflight PASS, acquire/resume official execution lock.
 
+Read [detailed pre-admission design](../preparation/NXS-P29-implementation-blueprint.md) and [dependency-ordered work register](../preparation/A07-work-packages.json). The register orders actual prerequisites; thematic steps below do not authorize skipping dependencies.
+
 ## Ordered implementation and acceptance
 
 ### Step 1: Cross-system chaos and recovery
