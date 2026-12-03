@@ -1,0 +1,119 @@
+{
+  "phase": "NXS-P22",
+  "classification": "VERIFIED",
+  "decision": "INTEGRATION_READY_LOCAL",
+  "qualification": "LOCAL_SCOPED_PREPARATION_NOT_CERTIFIED_STAGE_A_OR_READY_GO",
+  "historical_candidate": "890ff6caf6b3d23357a0e3f586476f0c8d0613c3",
+  "starting_checkpoint": "b8ed6dde50a2b66fe42a034e7b339da391bc9d00",
+  "validated_source_commit": "a931f1135778935c1c6670c13c37f98b15357826",
+  "canonical_main": "b605fcad98cba09cf44a9d12769803f3e7142e38",
+  "integration": {
+    "real_main_ancestor": true,
+    "merge_preview_conflicts": [],
+    "tree_equals_starting_checkpoint": true,
+    "tree": "ffdbbd5143707dc06236cfb4b7d21f39ad244c73",
+    "runtime_test_migration_dependency_workflow_delta_from_checkpoint": false,
+    "local_merge_only": true,
+    "github_merge": false
+  },
+  "source_set_sha256": "19510ea0bc9bdc5f8639eef99c5db65de5775dc443880982cdf01f8b7408ff5e",
+  "tests": {
+    "passed": 2841,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "runtime_seconds": 791.565,
+    "coverage_percent": 91.17392987995592,
+    "statement_coverage_percent": 93.64270291317122,
+    "branch_coverage_percent": 78.06390977443608,
+    "threshold_combined": 90,
+    "process_exit_code": null,
+    "exit_capture_limitation": "Final terminal poll reported Unknown process id; complete final JUnit, coverage JSON and pytest summary were independently read. No numeric exit status is fabricated.",
+    "scope": "Entire repository pytest collection except explicitly excluded six physical SIP/native modules",
+    "not_run_modules": [
+      "tests/integration/test_sip_wire.py",
+      "tests/integration/test_sip_stream_transports.py",
+      "tests/integration/test_sip_native_configuration.py",
+      "tests/integration/test_sip_asterisk_wire.py",
+      "tests/integration/test_sip_egress_wire.py",
+      "tests/integration/test_sip_admission_recovery.py"
+    ],
+    "command": "NXS_IT_PG_HOSTPORT=127.0.0.1:17434 NXS_IT_CACHE_URL=redis://127.0.0.1:17381/0 NXS_IT_MESSAGING_URL=nats://127.0.0.1:17224 uv run pytest -q --ignore=tests/integration/test_sip_wire.py --ignore=tests/integration/test_sip_stream_transports.py --ignore=tests/integration/test_sip_native_configuration.py --ignore=tests/integration/test_sip_asterisk_wire.py --ignore=tests/integration/test_sip_egress_wire.py --ignore=tests/integration/test_sip_admission_recovery.py --junitxml=/home/wundah/nexus-ai/.agents/evidence/p22-integration-regression.xml --cov-report=json:/home/wundah/nexus-ai/.agents/evidence/p22-integration-coverage.json --cov-report=term:skip-covered --durations=10",
+    "evidence": [
+      ".agents/logs/p22-integration-regression.log",
+      ".agents/evidence/p22-integration-regression.xml",
+      ".agents/evidence/p22-integration-coverage.json"
+    ]
+  },
+  "local_gates": {
+    "repository_validation": "PASS",
+    "format_lint": "PASS",
+    "typing": "PASS",
+    "frozen_lock": "PASS",
+    "db_bootstrap": "PASS",
+    "fresh_migrations_and_check": "PASS",
+    "schema_guard": "PASS",
+    "migration_roundtrips": "PASS_IN_REAL_DATABASE_SUITE",
+    "pip_audit": "PASS_EDITABLE_PROJECT_NOT_ON_PYPI_EXPLICITLY_SKIPPED_BY_SCANNER",
+    "bandit_canonical_high_gate": "PASS",
+    "gitleaks": "PASS",
+    "docker_amd64_build": "PASS",
+    "nonroot_readonly_capdrop": "PASS",
+    "local_positive_liveness_readiness": "PASS_200_200",
+    "local_required_unavailable_database_readiness": "PASS_200_503",
+    "graceful_shutdown": "PASS_EXIT_0",
+    "trivy_high_critical": "PASS_ZERO"
+  },
+  "independent_checks": {
+    "adversarial_pure_tests_passed": 89,
+    "health_pure_tests_passed": 6,
+    "governance_pure_tests_passed": 29,
+    "external_implementation_audit": "PENDING_NOT_PERFORMED"
+  },
+  "image": {
+    "id": "sha256:d1bac9c897054b2f781bef9584fbd30213058970a25dd3516ee6328c1cbcb151",
+    "architecture": "amd64",
+    "user": "65532:65532",
+    "high": 0,
+    "critical": 0,
+    "medium": 15,
+    "unique_medium_cves": 6,
+    "secrets": 0,
+    "review": "RETAINED_REVIEWED_NO_WAIVER_EXTERNAL_DISPOSITION_PENDING",
+    "supplemental_bandit": {
+      "high": 0,
+      "medium": 1,
+      "low": 155,
+      "canonical_gate_not_weakened": true
+    },
+    "obligation": "NXS-HARDEN-SUPPLY-001_OPEN_P27"
+  },
+  "governance": {
+    "actual_preflight": "BLOCK_BRANCH_MISMATCH_AND_STALE_LOCK",
+    "lock_mutation": false,
+    "state_transition": false,
+    "main_branch_protection": "NO_ENFORCEMENT_REQUIRES_AUTHORIZED_FIX",
+    "current_repo_visibility": "PUBLIC",
+    "historical_private_plan_explanation": "NOT_CURRENTLY_VERIFIED",
+    "PR61": "OPEN_NOT_IMPORTED_HARDCODED_P22_PLANNED_TEST_NEEDS_REVIEWED_ADAPTATION"
+  },
+  "pending": {
+    "exact_head_github_ci": "NOT_RUN_NO_PUSH_AUTHORIZATION",
+    "external_implementation_audit": "PENDING",
+    "stage_b_closure": "NOT_AUTHORIZED",
+    "canonical_clean_room": "NOT_RUN_PHYSICAL_SIP_RESTRICTION",
+    "physical_sip": "NOT_RUN",
+    "multiarch": "NOT_RUN_SHARED_HOST_RESTRICTION",
+    "merge": "NOT_AUTHORIZED",
+    "P23": "NOT_AUTHORIZED",
+    "deployment": "NOT_AUTHORIZED"
+  },
+  "historical_failures": [
+    ".agents/logs/p22-integration-container-smoke.log",
+    ".agents/logs/p22-integration-container-startup-diagnosis.log",
+    ".agents/logs/p22-integration-container-smoke-configured.log"
+  ],
+  "historical_failure_classification": "DIAGNOSTIC_FIXTURE_CONFIGURATION_AND_EXPECTATION_ERRORS_NO_RUNTIME_PATCH_NO_TIMEOUT_OR_ASSERTION_RELAXATION",
+  "historical_p22_evidence_preserved": true,
+  "P20_triage_untouched": true
+}

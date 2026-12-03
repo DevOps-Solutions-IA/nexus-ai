@@ -4,6 +4,16 @@ Every execution branch must define: phase ID, objective, requirement IDs, depend
 
 Every executable phase must map to at least one canonical mandatory requirement in `.nxs/requirements.json` whose `target_phase` equals that phase. The control system enforces this: `scripts/nxs_start` refuses to open a phase with no mandatory requirement, and `.nxs/phase-manifest.schema.json` requires `requirements_implemented` to be non-empty. A registry phase that has no such requirement is a governance gap and cannot be started until one is added canonically.
 
+## NXS-P22 implementation contract — BUILDING / PENDING on feature branch
+
+- Registered branch: `feat/nxs-p22-audit`; dependencies P04/P20/P21 READY/GO; existing mandatory requirement NXS-AUDIT-002.
+- Original admission baseline: `d23f124f0a1a94d0cefe37e0fc8e5f9f17ea2b6e`; P21 PR #48 merged at `53149934906d0d243cb3f593efc8a5bbf74bd793`. Reconciliation baseline: canonical main `b605fcad98cba09cf44a9d12769803f3e7142e38`. Local `chore/nxs-p22-reconcile-20261014` is review preparation, not a substitute for the registered phase branch or execution guard.
+- Authority: ADR-0103 and `nxs-p22-audit-design.md`; tenant-scoped append-only/tamper-evident facts, P04 outbox, trusted actors and bounded RBAC queries.
+- P22-SD01 is SUPERSEDED by the Master Orchestrator dual-scope decision: TENANT audit retains forced RLS/nexus_runtime/P04 outbox; PLATFORM audit requires null organization_id, independent least-privilege persistence, durable ingestion and platform query grants. Authoritative Sentinel privileged facts belong only to PLATFORM, never an operator login Organization. Unsupported producers remain explicit; no unproven universal coverage claim.
+- Admission commit `4d256a5` preceded canonical start at 2026-09-29T20:45:39Z, separately committed as `2ac2ff8`. Stage A remains BUILDING/PENDING, NXS-AUDIT-002 IN_PROGRESS, commits unbound, external implementation audit required. No Stage B, merge, P23 or deployment authorization.
+- Certification: AC01-AC43 and real PostgreSQL C01-C20, full local gates and exact candidate-head CI/Security. Evidence belongs under `.nxs/evidence/NXS-P22/`; no fabricated results or lowered thresholds.
+- Rollback before merge: abandon/revert feature work; migration roundtrips only on disposable DBs. Observability uses bounded safe facts, not raw sensitive data.
+
 ## NXS-P21 canonical contract — READY / GO on main
 
 - Branch: `feat/nxs-p21-compliance`; dependencies: P03/P06 READY/GO; requirement: NXS-COMP-001, binding validated auth/tenant/customer/outbox requirements.
@@ -11,7 +21,7 @@ Every executable phase must map to at least one canonical mandatory requirement 
 - Scope and inventory: ADR-0102 and `nxs-p21-compliance-design.md`; registered bounded domain adapters only. Unsupported resources remain incomplete, never falsely erased/exported/compliant.
 - Non-scope: P22+ authority, legal/regulatory certification, deployment, cross-tenant administration, arbitrary SQL/shell/URL actions and model authority. P16 retains campaign consent/send authority; P20 retains SRE authority.
 - Criteria: AC01–AC40 and real-PostgreSQL C01–C20; full regression/coverage/security/migration/container/clean-room and exact-head CI/Security. Evidence: `.nxs/evidence/NXS-P21/`.
-- Lifecycle: governance admission `0b98977d96a51ca33e5d0673796af6329857e491` preceded the single canonical start on 2026-09-27T22:26:51Z, recorded separately in `ea199b2`. External implementation re-audit approved `856bd14efe9f5394cd59fe882e89719d4bd428cf`; closure head `4cf786bcbaedfad7c4e3b6f72624e2e434f2bc02` passed exact-head CI/Security and PR #48 merged to canonical `main` at `53149934906d0d243cb3f593efc8a5bbf74bd793`. Post-merge NXS CI `36425699593` attempt 2 and NXS Security `36425699366` passed on that exact merge SHA. NXS-COMP-001 is VALIDATED; P22 has not started and production deployment has not occurred.
+- Lifecycle: governance admission `0b98977d96a51ca33e5d0673796af6329857e491` preceded the single canonical start on 2026-09-27T22:26:51Z, recorded separately in `ea199b2`. External implementation re-audit approved `856bd14efe9f5394cd59fe882e89719d4bd428cf`; closure head `4cf786bcbaedfad7c4e3b6f72624e2e434f2bc02` passed exact-head CI/Security and PR #48 merged to canonical `main` at `53149934906d0d243cb3f593efc8a5bbf74bd793`. Post-merge NXS CI `36425699593` attempt 2 and NXS Security `36425699366` passed on that exact merge SHA. NXS-COMP-001 is VALIDATED. P22 had not started at that merge; its separate implementation branch is now BUILDING/PENDING, not validated or merged. Production deployment has not occurred.
 - Rollback/observability: P21 is now canonical on `main`; any regression requires the governed corrective/reopen lifecycle rather than branch abandonment. Migration reversal was tested only on disposable databases; bounded safe reason codes and transactional P04 events do not constitute P22 audit certification.
 
 ## NXS-P20 canonical contract — READY / GO on main
