@@ -593,6 +593,16 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
         )
         gate_sources["secret_scan"] = SECRET_RECEIPT
         gate_sources["regression"] = f"{prefix}/regression-verification.json"
+        from scripts.nxs_control.governance_prerequisites import (
+            RECEIPT as GOV_RECEIPT,
+        )
+        from scripts.nxs_control.governance_prerequisites import (
+            REQUIRED_CASES,
+            build_receipt,
+            governance_sources,
+        )
+
+        gate_sources.update(governance_sources(prefix))
         from scripts.nxs_control.container_producer import (
             GATES as CONTAINER_GATES,
         )
@@ -696,7 +706,12 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
         )
 
         prefixes = list(FAMILIES.values())
-        nodes = [f"{prefixes[i % len(prefixes)]}test_fixture.py::test_{i}" for i in range(passed)]
+        nodes = sorted({node for required in REQUIRED_CASES.values() for node in required})
+        nodes.extend(
+            f"{prefixes[i % len(prefixes)]}test_fixture.py::test_{i}"
+            for i in range(passed - len(nodes))
+        )
+        assert len(nodes) == passed
         cases = []
         for node in nodes:
             path, name = node.split("::")
@@ -744,6 +759,7 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
                 "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
             },
         )
+        _write(run / GOV_RECEIPT, build_receipt(directory, prefix, phase_id, candidate))
         collection = run / "collection.json"
         _write(collection, {**_read(capture), "reports": []})
         collection_logs = {}

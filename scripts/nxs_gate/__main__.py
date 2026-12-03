@@ -173,6 +173,26 @@ def _run_gate(root: Path, phase: str) -> dict[str, object]:
                 "collection_command": collection_detail,
             },
         )
+    from scripts.nxs_control.governance_prerequisites import (
+        GATE_GROUPS,
+        RECEIPT,
+        build_receipt,
+    )
+
+    if set(mandatory) & GATE_GROUPS.keys():
+        try:
+            governance = build_receipt(directory, str(run.relative_to(directory)), phase, candidate)
+        except (ControlError, OSError, ValueError) as exc:
+            governance = {
+                "phase": phase,
+                "implementation_commit": candidate,
+                "result": "FAIL",
+                "reason": str(exc),
+                "certification_claim": False,
+            }
+            gates["tests"] = "FAIL"
+            test_summary["result"] = "FAIL"
+        write_json(run / RECEIPT, governance)
     require_candidate_tree(root, phase, candidate)
     result = "PASS" if all(value == "PASS" for value in gates.values()) else "FAIL"
     evidence: dict[str, object] = {

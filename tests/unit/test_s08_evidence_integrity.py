@@ -301,3 +301,63 @@ def test_reseal_rejects_unrelated_migration_reference(
     with pytest.raises(ControlError, match="runtime gate source mismatch"):
         record_matrix(lifecycle_repo, "NXS-P02")
     assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+@pytest.mark.parametrize(
+    "gate",
+    [
+        "execution_guard",
+        "generic_phase_start",
+        "generic_phase_closure",
+        "generic_next_phase_selection",
+        "execution_lock_lifecycle",
+        "phase_neutral_ci",
+    ],
+)
+def test_reseal_rejects_unrelated_governance_reference(
+    lifecycle_repo, seed_evidence, commit_all, gate
+):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"][gate]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="governance prerequisite source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+@pytest.mark.parametrize("mutation", ["candidate", "authority", "digest", "missing"])
+def test_governance_receipt_cannot_be_forged_or_omitted(
+    lifecycle_repo, seed_evidence, commit_all, mutation
+):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "runs/gate-synthetic/governance-prerequisites.json"
+    receipt = load_json(path)
+    if mutation == "missing":
+        path.unlink()
+    else:
+        if mutation == "candidate":
+            receipt["implementation_commit"] = "f" * 40
+        elif mutation == "authority":
+            receipt["gates"]["execution_guard"]["operational_authority"] = "PASS"
+        else:
+            receipt["sha256"][next(iter(receipt["sha256"]))] = "0" * 64
+        write_json(path, receipt)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before

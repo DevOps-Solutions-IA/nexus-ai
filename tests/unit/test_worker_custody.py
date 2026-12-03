@@ -137,7 +137,13 @@ def test_gate_passes_lease_to_each_command(lifecycle_repo, monkeypatch):
 
     monkeypatch.setattr(subprocess, "run", run)
     assert gate.run_gate(lifecycle_repo, "NXS-P01")["result"] == "FAIL"
-    assert len(commands) == len(gate.COMMANDS)
+    from scripts.nxs_control.regression_producer import COLLECTION_COMMAND
+
+    assert len(commands) == len(gate.COMMANDS) + 1
+    assert tuple(commands[0][:-1]) == COLLECTION_COMMAND
+    assert commands[0][-1].startswith("--nxs-family-report=")
+    for command, (_, expected) in zip(commands[1:], gate.COMMANDS, strict=True):
+        assert tuple(command[: len(expected)]) == expected
     with repository_worker_lease(lifecycle_repo, exclusive=True):
         pass
 

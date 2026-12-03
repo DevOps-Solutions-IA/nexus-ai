@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 from pathlib import Path
 from typing import Any
 
@@ -80,3 +81,56 @@ def verify_prerequisites(capture: Path, xml: Path) -> dict[str, Any]:
         "reconciled_cases": result["passed"],
         "gates": gates,
     }
+
+
+# Historical manifest names are mapped explicitly; no phase ID special case.
+GATE_GROUPS = {
+    **{name: name for name in REQUIRED_CASES},
+    "generic_phase_closure": "generic_closure",
+    "generic_next_phase_selection": "generic_next_phase",
+    "execution_lock_lifecycle": "execution_lock",
+}
+RECEIPT = "governance-prerequisites.json"
+
+
+def governance_sources(prefix: str) -> dict[str, str]:
+    return {gate: f"{prefix}/{RECEIPT}#gates.{group}" for gate, group in GATE_GROUPS.items()}
+
+
+def build_receipt(directory: Path, prefix: str, phase: str, candidate: str) -> dict[str, Any]:
+    """Derive prerequisites from the same archived regression; no operational approval."""
+    from scripts.nxs_control.evidence_integrity import _file
+
+    names = [f"{prefix}/test-family-capture.json", f"{prefix}/pytest.xml"]
+    paths = [_file(directory, name) for name in names]
+    before = {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in zip(names, paths, strict=True)
+    }
+    result = verify_prerequisites(*paths)
+    after = {
+        name: hashlib.sha256(path.read_bytes()).hexdigest()
+        for name, path in zip(names, paths, strict=True)
+    }
+    if before != after:
+        raise ControlError("governance artifacts changed during verification")
+    return {
+        **result,
+        "phase": phase,
+        "implementation_commit": candidate,
+        "sha256": before,
+    }
+
+
+def verify_archived_governance(
+    directory: Path, prefix: str, phase: str, candidate: str
+) -> dict[str, str]:
+    from scripts.nxs_control.evidence_integrity import _file
+
+    name = f"{prefix}/{RECEIPT}"
+    path = _file(directory, name)
+    digest = hashlib.sha256(path.read_bytes()).hexdigest()
+    expected = build_receipt(directory, prefix, phase, candidate)
+    if load_json(path) != expected or hashlib.sha256(path.read_bytes()).hexdigest() != digest:
+        raise ControlError("governance receipt disagrees with raw prerequisite evidence")
+    return {name: digest, **expected["sha256"]}

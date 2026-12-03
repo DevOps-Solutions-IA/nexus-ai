@@ -91,15 +91,20 @@ def test_run_gate_aggregates(
             return real_run(command, **_kwargs)
         calls.append(command)
         from scripts.nxs_control.family_assessments import FAMILIES
+        from scripts.nxs_control.governance_prerequisites import REQUIRED_CASES
 
         nodes = [f"{prefix}test_synthetic.py::synthetic" for prefix in FAMILIES.values()]
-        classes = [node.split("::")[0].removesuffix(".py").replace("/", ".") for node in nodes]
+        nodes += sorted({node for required in REQUIRED_CASES.values() for node in required})
+        classes = [
+            (node.split("::")[0].removesuffix(".py").replace("/", "."), node.split("::")[1])
+            for node in nodes
+        ]
         for arg in command:
             if arg.startswith("--junitxml="):
                 Path(arg.split("=", 1)[1]).write_text(
                     f'<testsuite tests="{len(nodes)}" failures="0" errors="0" skipped="0">'
                     + "".join(
-                        f'<testcase classname="{name}" name="synthetic"/>' for name in classes
+                        f'<testcase classname="{cls}" name="{name}"/>' for cls, name in classes
                     )
                     + "</testsuite>"
                 )

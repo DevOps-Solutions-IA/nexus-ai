@@ -191,6 +191,23 @@ def collect_digests(
             raise ControlError(f"runtime gate source mismatch: {gate}")
     if set(gates) & RUNTIME_GATES:
         producer_digests.update(verify_multiarch_runtime(directory, phase, candidate))
+    from scripts.nxs_control.governance_prerequisites import (
+        governance_sources,
+        verify_archived_governance,
+    )
+
+    governance_refs = governance_sources(prefix)
+    for gate in set(gates) & governance_refs.keys():
+        if governance_refs[gate] not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"governance prerequisite source mismatch: {gate}")
+    if set(gates) & governance_refs.keys():
+        governance_digests = verify_archived_governance(directory, prefix, phase, candidate)
+        if any(
+            name in producer_digests and producer_digests[name] != digest
+            for name, digest in governance_digests.items()
+        ):
+            raise ControlError("governance artifacts differ from verified producer evidence")
+        producer_digests.update(governance_digests)
     names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()
