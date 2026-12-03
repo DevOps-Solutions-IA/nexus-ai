@@ -48,6 +48,18 @@ def transition(phase_id: str, target: str, *, root: Path | None = None) -> None:
     if target == "READY":
         require_closure_obligations(root, phase_id)
     is_reopen = (current, target) == REOPEN_TRANSITION
+    if is_reopen:
+        # Reject before touching readiness, manifests, registry or project state.
+        state = load_json(root / ".nxs/project-state.json")
+        active = state["active_phase"]
+        if active is not None:
+            raise ControlError(f"conflicting active phase {active}")
+        lock = load_json(root / ".nxs/execution-lock.json")
+        if lock["state"] == "ACTIVE":
+            raise ControlError(f"execution lock is held by {lock['phase']}")
+        for dependent_id, dependent in phases.items():
+            if dependent["status"] == "READY" and phase_id in dependent["dependencies"]:
+                raise ControlError(f"cannot reopen {phase_id}: READY dependent {dependent_id}")
     decision = (
         "GO" if target == "READY" else "NO_GO" if target in {"FAILED", "BLOCKED"} else "PENDING"
     )
