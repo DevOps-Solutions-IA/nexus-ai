@@ -1,0 +1,254 @@
+{
+  "status": "DESIGN_ONLY",
+  "requirements": [
+    {
+      "id": "NXS-OPS-001",
+      "phase": "NXS-P23",
+      "dependencies": [
+        "NXS-FLEET-001",
+        "NXS-COM-007",
+        "NXS-COMP-001"
+      ]
+    },
+    {
+      "id": "NXS-OPS-002",
+      "phase": "NXS-P23",
+      "dependencies": [
+        "NXS-OPS-001",
+        "NXS-COM-005",
+        "NXS-COM-003"
+      ]
+    },
+    {
+      "id": "NXS-OPS-003",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-002",
+        "NXS-FLEET-003",
+        "NXS-SRE-001"
+      ]
+    },
+    {
+      "id": "NXS-OPS-004",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-001",
+        "NXS-FLEET-003"
+      ]
+    },
+    {
+      "id": "NXS-OPS-005",
+      "phase": "NXS-P25",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-FLEET-004",
+        "NXS-SRE-002",
+        "NXS-RES-003"
+      ]
+    },
+    {
+      "id": "NXS-OPS-006",
+      "phase": "NXS-P25",
+      "dependencies": [
+        "NXS-OPS-004",
+        "NXS-OPS-005"
+      ]
+    },
+    {
+      "id": "NXS-OPS-007",
+      "phase": "NXS-P26",
+      "dependencies": [
+        "NXS-OPS-005",
+        "NXS-FLEET-005",
+        "NXS-DR-001"
+      ]
+    },
+    {
+      "id": "NXS-OPS-008",
+      "phase": "NXS-P27",
+      "dependencies": [
+        "NXS-OPS-007",
+        "NXS-FLEET-006",
+        "NXS-SEC-002",
+        "NXS-SEC-004",
+        "NXS-MKT-007"
+      ]
+    },
+    {
+      "id": "NXS-OPS-009",
+      "phase": "NXS-P28",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-FLEET-007",
+        "NXS-FLEET-008"
+      ]
+    },
+    {
+      "id": "NXS-OPS-010",
+      "phase": "NXS-P29",
+      "dependencies": [
+        "NXS-OPS-006",
+        "NXS-OPS-008",
+        "NXS-OPS-009",
+        "NXS-FLEET-009"
+      ]
+    },
+    {
+      "id": "NXS-OPS-011",
+      "phase": "NXS-P30",
+      "dependencies": [
+        "NXS-OPS-010",
+        "NXS-FLEET-010",
+        "NXS-AUDIT-002"
+      ]
+    },
+    {
+      "id": "NXS-OPS-012",
+      "phase": "NXS-P31",
+      "dependencies": [
+        "NXS-OPS-011",
+        "NXS-FLEET-011"
+      ]
+    },
+    {
+      "id": "NXS-OPS-013",
+      "phase": "NXS-P32",
+      "dependencies": [
+        "NXS-OPS-012",
+        "NXS-FLEET-012",
+        "NXS-DEPLOY-002"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-001",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-002",
+        "NXS-OPS-004"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-002",
+      "phase": "NXS-P25",
+      "dependencies": [
+        "NXS-LEARN-001",
+        "NXS-OPS-006"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-003",
+      "phase": "NXS-P26",
+      "dependencies": [
+        "NXS-LEARN-002",
+        "NXS-OPS-007"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-004",
+      "phase": "NXS-P27",
+      "dependencies": [
+        "NXS-LEARN-003",
+        "NXS-OPS-008"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-005",
+      "phase": "NXS-P28",
+      "dependencies": [
+        "NXS-LEARN-001",
+        "NXS-OPS-009"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-006",
+      "phase": "NXS-P29",
+      "dependencies": [
+        "NXS-LEARN-004",
+        "NXS-LEARN-005",
+        "NXS-OPS-010"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-007",
+      "phase": "NXS-P30",
+      "dependencies": [
+        "NXS-LEARN-006",
+        "NXS-OPS-011"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-008",
+      "phase": "NXS-P31",
+      "dependencies": [
+        "NXS-LEARN-007",
+        "NXS-OPS-012"
+      ]
+    },
+    {
+      "id": "NXS-LEARN-009",
+      "phase": "NXS-P32",
+      "dependencies": [
+        "NXS-LEARN-008",
+        "NXS-OPS-013"
+      ]
+    },
+    {
+      "id": "NXS-INFER-001",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-LEARN-001"
+      ]
+    },
+    {
+      "id": "NXS-INFER-002",
+      "phase": "NXS-P28",
+      "dependencies": [
+        "NXS-INFER-001",
+        "NXS-LEARN-005",
+        "NXS-OPS-009",
+        "NXS-FLEET-008"
+      ]
+    },
+    {
+      "id": "NXS-INFER-003",
+      "phase": "NXS-P29",
+      "dependencies": [
+        "NXS-INFER-002",
+        "NXS-LEARN-006",
+        "NXS-OPS-010"
+      ]
+    },
+    {
+      "id": "NXS-INFER-004",
+      "phase": "NXS-P30",
+      "dependencies": [
+        "NXS-INFER-003",
+        "NXS-LEARN-007",
+        "NXS-OPS-011"
+      ]
+    },
+    {
+      "id": "NXS-INFER-005",
+      "phase": "NXS-P31",
+      "dependencies": [
+        "NXS-INFER-004",
+        "NXS-LEARN-008"
+      ]
+    },
+    {
+      "id": "NXS-INFER-006",
+      "phase": "NXS-P32",
+      "dependencies": [
+        "NXS-INFER-005",
+        "NXS-LEARN-009",
+        "NXS-FLEET-012"
+      ]
+    }
+  ],
+  "representative_cases": 100,
+  "reserved_adversarial_cases": 20,
+  "blind_holdout": "REQUIRED_BEFORE_P28",
+  "runtime_evaluation": "NOT_RUN",
+  "model_selection": "PROVISIONAL"
+}
