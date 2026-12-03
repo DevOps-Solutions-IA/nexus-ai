@@ -12,6 +12,10 @@ Owner decision, 2026-12-02: all agents implement the complete approved scope, on
 7. If blocked, retain PENDING/NO_GO, record exact failure and corrective action. Resolve or register legitimately deferred obligations with owner phase, blocking impact and evidence expectation; no deferral of a mandatory phase requirement to manufacture GO.
 8. Every handoff records actor/date, phase/status, branch/base/head/closure SHA, PR and CI run IDs, actual tests/gates counts and failures/skips, requirement evidence, worktree/lock custody, active processes/logs, pending obligations, migration/rollback and next authorized action. Store in phase evidence and PR; no secrets or real customer content.
 
+## Auxiliary work and mandatory continuation
+
+Read [auxiliary execution and continuation register](preparation/auxiliary-execution-plan.md) for A01-A12 and the latest documented checkpoint. Every execution, interruption and handoff must end with the next authorized action, prerequisites, exact candidate, real evidence and unresolved blockers. Record it in the relevant PR; verify live state before resumption. Auxiliary planning does not admit a future official phase or waive READY/GO.
+
 ## Historical checkpoint: approved expansion custody
 Observed 2026-12-02, not a claim of current status. Fetch fresh refs. PR78 is P22 candidate; PR79-84 are stacked planning deltas. Reconcile them and this continuity change onto the eventual authorized continuation without restoring stale P22 state, losing fixes, or merging a draft blindly. Current expanded planning has 182 requirements and 33 phases. P00-P21 READY/GO on candidate; P22 BUILDING/PENDING, not closure.
 | PR | Observed SHA | Scope |
