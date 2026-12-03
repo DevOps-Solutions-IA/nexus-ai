@@ -37,7 +37,7 @@ def run_fixture(root: Path, *, failure: bool = False, selection: bool = False) -
         f"--nxs-family-report={capture}",
         f"--junitxml={xml}",
         "-q",
-        "tests",
+        str(root / "tests"),
     ]
     if selection:
         command.extend(["-k", "unit"])
@@ -47,7 +47,13 @@ def run_fixture(root: Path, *, failure: bool = False, selection: bool = False) -
         "PYTEST_DISABLE_PLUGIN_AUTOLOAD": "1",
     }
     result = subprocess.run(  # noqa: S603 - fixed test interpreter and isolated synthetic fixture
-        command, cwd=root, env=env, capture_output=True, text=True, timeout=30, check=False
+        command,
+        cwd=Path(__file__).resolve().parents[2],
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=30,
+        check=False,
     )
     assert result.returncode == (1 if failure else 0), result.stdout + result.stderr
     return capture, xml

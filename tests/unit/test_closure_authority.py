@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import hashlib
+import json
 from pathlib import Path
 from typing import Any
 
@@ -36,7 +37,17 @@ def live_model(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> dict[st
         "job_status": "success",
         "pr_number": 7,
     }
-    monkeypatch.setattr(authority, "git", lambda *_: "https://github.com/test/repo.git")
+    model["origin"] = "https://github.com/test/repo.git"
+    model["committed_origin"] = "git@github.com:test/repo.git"
+
+    def fake_git(_root: Path, *args: str) -> str:
+        if args == ("remote", "get-url", "origin"):
+            return str(model["origin"])
+        if args == ("show", f"{SHA}:.nxs/project-state.json"):
+            return json.dumps({"repository": {"remote": model["committed_origin"]}})
+        raise AssertionError(args)
+
+    monkeypatch.setattr(authority, "git", fake_git)
 
     def api(_root: Path, endpoint: str) -> Any:
         if endpoint.endswith("/pulls/7"):
@@ -119,4 +130,15 @@ def test_rejects_invalid_authority(
 ) -> None:
     live_model[field] = value
     with pytest.raises(ControlError):
+        authority.require_github_authority(lifecycle_repo, PHASE, SHA)
+
+
+def test_redirected_origin_rejected_before_api(lifecycle_repo, live_model, monkeypatch):
+    live_model["committed_origin"] = "https://github.com/canonical/nexus.git"
+
+    def forbidden_api(*args):
+        raise AssertionError("foreign repository API was queried")
+
+    monkeypatch.setattr(authority, "_api", forbidden_api)
+    with pytest.raises(ControlError, match="committed repository"):
         authority.require_github_authority(lifecycle_repo, PHASE, SHA)

@@ -77,7 +77,10 @@ def test_close_main_succeeds(
     assert close_main() == 0
 
 
-def test_run_gate_aggregates(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+@pytest.mark.parametrize("capture_mode", ["valid", "missing", "failed"])
+def test_run_gate_aggregates(
+    lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch, capture_mode: str
+) -> None:
     calls: list[list[str]] = []
     import json
 
@@ -91,7 +94,30 @@ def test_run_gate_aggregates(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPat
             if arg.startswith("--junitxml="):
                 Path(arg.split("=", 1)[1]).write_text(
                     '<testsuite tests="1" failures="0" errors="0" skipped="0">'
-                    '<testcase name="synthetic"/></testsuite>'
+                    '<testcase classname="tests.unit.test_synthetic" name="synthetic"/></testsuite>'
+                )
+            elif arg.startswith("--nxs-family-report=") and capture_mode != "missing":
+                node = "tests/unit/test_synthetic.py::synthetic"
+                Path(arg.split("=", 1)[1]).write_text(
+                    json.dumps(
+                        {
+                            "collected": [node],
+                            "deselected": [],
+                            "collection_errors": [],
+                            "exit_code": 0,
+                            "reports": [
+                                {
+                                    "nodeid": node,
+                                    "when": stage,
+                                    "outcome": "failed"
+                                    if capture_mode == "failed" and stage == "call"
+                                    else "passed",
+                                    "xfail": False,
+                                }
+                                for stage in ("setup", "call", "teardown")
+                            ],
+                        }
+                    )
                 )
             elif arg.startswith("--cov-report=json:"):
                 Path(arg.split(":", 1)[1]).write_text(
@@ -112,7 +138,7 @@ def test_run_gate_aggregates(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPat
 
     monkeypatch.setattr(subprocess, "run", fake_run)
     evidence = run_gate(lifecycle_repo, "NXS-P01")
-    assert evidence["result"] == "PASS"
+    assert evidence["result"] == ("PASS" if capture_mode == "valid" else "FAIL")
     assert (
         evidence["implementation_commit"]
         == real_run(

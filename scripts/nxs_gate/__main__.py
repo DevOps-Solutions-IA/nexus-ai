@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import shutil
 import sys
 import tempfile
@@ -78,6 +79,15 @@ def _run_gate(root: Path, phase: str) -> dict[str, object]:
                 f"--cov-report=json:{coverage}",
             )
         completed = run_worker_command(root, command, timeout=_COMMAND_TIMEOUT_SECONDS)
+        log_receipts = {}
+        for stream in ("stdout", "stderr"):
+            path = run / f"{name}.{stream}.log"
+            data = getattr(completed, stream).encode("utf-8")
+            path.write_bytes(data)
+            log_receipts[stream] = {
+                "path": str(path.relative_to(directory)),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
         gates[name] = "PASS" if completed.returncode == 0 else "FAIL"
         if name == "tests":
             test_summary["exit_code"] = completed.returncode
@@ -100,21 +110,29 @@ def _run_gate(root: Path, phase: str) -> dict[str, object]:
             "command": list(command),
             "exit_code": completed.returncode,
             "output_tail": (completed.stdout + completed.stderr)[-2000:],
+            "logs": log_receipts,
         }
-    if family_capture.is_file() and xml.is_file():
-        try:
-            families = reconcile_families(family_capture, xml)
-        except (ControlError, OSError, ValueError) as exc:
-            families = {"result": "BLOCK", "reason": str(exc), "certification_claim": False}
-        write_json(
-            run / "test-family-assessments.json",
-            {
-                **families,
-                "phase": phase,
-                "implementation_commit": candidate,
-                "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
-            },
+    try:
+        if not family_capture.is_file() or not xml.is_file():
+            raise ControlError("required family capture or JUnit report missing")
+        families = reconcile_families(family_capture, xml)
+    except (ControlError, OSError, ValueError) as exc:
+        families = {"result": "BLOCK", "reason": str(exc), "certification_claim": False}
+    if families["result"] != "PASS":
+        gates["tests"] = "FAIL"
+        test_summary["result"] = "FAIL"
+        test_summary["family_reconciliation_error"] = families.get(
+            "reason", "family capture failed"
         )
+    write_json(
+        run / "test-family-assessments.json",
+        {
+            **families,
+            "phase": phase,
+            "implementation_commit": candidate,
+            "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
+        },
+    )
     require_candidate_tree(root, phase, candidate)
     result = "PASS" if all(value == "PASS" for value in gates.values()) else "FAIL"
     evidence: dict[str, object] = {

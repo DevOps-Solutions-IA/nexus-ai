@@ -81,6 +81,19 @@ def require_github_authority(root: Path, phase: str, candidate: str) -> None:
     if match is None:
         raise ControlError("GitHub origin is not a recognized repository")
     repo = match.group(1)
+    # The mutable local origin must not redirect review to a foreign repository.
+    # Resolve the identity from the tested candidate, not from a dirty worktree.
+    try:
+        committed = json.loads(git(root, "show", f"{candidate}:.nxs/project-state.json"))
+        canonical = committed["repository"]["remote"]
+        committed_origin = re.fullmatch(
+            r"(?:https://github\.com/|git@github\.com:)([A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+?)(?:\.git)?",
+            canonical,
+        )
+        if committed_origin is None or committed_origin.group(1).lower() != repo.lower():
+            raise ControlError("GitHub origin differs from committed repository")
+    except (KeyError, TypeError, ValueError) as exc:
+        raise ControlError("invalid committed repository identity") from exc
     endpoint = f"repos/{repo}"
     try:
         pr = _api(root, f"{endpoint}/pulls/{number}")
