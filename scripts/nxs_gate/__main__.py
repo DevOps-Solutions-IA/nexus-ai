@@ -2,7 +2,6 @@ from __future__ import annotations
 
 import argparse
 import shutil
-import subprocess
 import sys
 import tempfile
 from datetime import UTC, datetime
@@ -10,8 +9,11 @@ from pathlib import Path
 
 from scripts.nxs_control import transaction as tx
 from scripts.nxs_control.closure_evidence import require_candidate_tree
-from scripts.nxs_control.core import ControlError, git, repository_root, write_json
+from scripts.nxs_control.core import ControlError, git, load_json, repository_root, write_json
+from scripts.nxs_control.family_assessments import reconcile_families
+from scripts.nxs_control.local_assessments import local_assessment_report
 from scripts.nxs_control.test_results import summarize_reports
+from scripts.nxs_control.worker_custody import repository_worker_lease, run_worker_command
 
 COMMANDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("repository_integrity", ("uv", "run", "python", "-m", "scripts.nxs_validate")),
@@ -36,6 +38,13 @@ _COMMAND_TIMEOUT_SECONDS = 1800
 
 
 def run_gate(root: Path, phase: str) -> dict[str, object]:
+    # Hold the shared lease through execution and journal publication. The
+    # subprocess inherits it, so supervisor exit does not release its lease.
+    with repository_worker_lease(root):
+        return _run_gate(root, phase)
+
+
+def _run_gate(root: Path, phase: str) -> dict[str, object]:
     candidate = git(root, "rev-parse", "HEAD")
     directory = root / f".nxs/evidence/{phase}"
     with tx.fence(root, shared=True):
@@ -49,6 +58,7 @@ def run_gate(root: Path, phase: str) -> dict[str, object]:
     run = Path(tempfile.mkdtemp(prefix="gate-", dir=runs))
     xml = run / "pytest.xml"
     coverage = run / "coverage.json"
+    family_capture = run / "test-family-capture.json"
     test_summary: dict[str, object] = {
         "phase": phase,
         "implementation_commit": candidate,
@@ -59,15 +69,15 @@ def run_gate(root: Path, phase: str) -> dict[str, object]:
     details: dict[str, dict[str, object]] = {}
     for name, command in COMMANDS:
         if name == "tests":
-            command = (*command, f"--junitxml={xml}", f"--cov-report=json:{coverage}")
-        completed = subprocess.run(
-            command,
-            cwd=root,
-            check=False,
-            capture_output=True,
-            text=True,
-            timeout=_COMMAND_TIMEOUT_SECONDS,
-        )
+            command = (
+                *command,
+                "-p",
+                "scripts.nxs_control.pytest_family_capture",
+                f"--nxs-family-report={family_capture}",
+                f"--junitxml={xml}",
+                f"--cov-report=json:{coverage}",
+            )
+        completed = run_worker_command(root, command, timeout=_COMMAND_TIMEOUT_SECONDS)
         gates[name] = "PASS" if completed.returncode == 0 else "FAIL"
         if name == "tests":
             test_summary["exit_code"] = completed.returncode
@@ -91,6 +101,20 @@ def run_gate(root: Path, phase: str) -> dict[str, object]:
             "exit_code": completed.returncode,
             "output_tail": (completed.stdout + completed.stderr)[-2000:],
         }
+    if family_capture.is_file() and xml.is_file():
+        try:
+            families = reconcile_families(family_capture, xml)
+        except (ControlError, OSError, ValueError) as exc:
+            families = {"result": "BLOCK", "reason": str(exc), "certification_claim": False}
+        write_json(
+            run / "test-family-assessments.json",
+            {
+                **families,
+                "phase": phase,
+                "implementation_commit": candidate,
+                "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
+            },
+        )
     require_candidate_tree(root, phase, candidate)
     result = "PASS" if all(value == "PASS" for value in gates.values()) else "FAIL"
     evidence: dict[str, object] = {
@@ -117,6 +141,18 @@ def run_gate(root: Path, phase: str) -> dict[str, object]:
                 shutil.copy2(path, run / f"previous-{filename}")
             write_json(run / filename, value)
             after[name] = tx._encode(value)
+        manifest = load_json(root / f".nxs/phases/{phase}.json")
+        write_json(
+            run / "local-assessments.json",
+            local_assessment_report(
+                phase,
+                candidate,
+                manifest["mandatory_gates"],
+                evidence,
+                test_summary,
+                str(run.relative_to(directory)),
+            ),
+        )
         tx.publish_locked(root, journal, before, after, expected_head=candidate)
     return evidence
 
