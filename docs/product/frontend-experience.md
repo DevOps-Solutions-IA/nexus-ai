@@ -26,6 +26,8 @@ The Master Owner uses one shell with separate Business Control and Technical Con
 
 Master Owner includes an evidence-grounded AI assistant, subscriber support/feedback center, knowledge and learning revisions, automation controls, action receipts and decision inbox. The client support portal is tenant-scoped; no model or UI can confer authority. See [Owner AI and continuous learning](owner-ai-and-continuous-learning.md).
 
+Expose Owner AI model/runtime identity, observed memory, queue, latency, quota, cost, evidence and disable controls. Free-only inference activation and model replacement follow [free-first inference](free-first-owner-ai-inference.md); no frontend action bypasses policy.
+
 ## Frontend acceptance before launch
 A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.
 

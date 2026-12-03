@@ -1,0 +1,11 @@
+# ADR-0108: Free-first CPU-only Owner AI inference
+
+Status: proposed future implementation contract; owner authorized on 2026-12-02. No model downloaded, selected for production, trained or deployed here.
+
+## Decision
+Build Owner AI on a replaceable local CPU-only inference adapter, reusing the platform authority and knowledge boundaries in ADR-0107. Initial candidates: Qwen3.5-4B GGUF Q4_K_M and smaller Qwen3-1.7B GGUF Q4_K_M. llama.cpp is the candidate runtime, not yet a certified dependency. Use text-only retrieval, existing durable PostgreSQL/NATS services where appropriate, bounded context and deterministic certified operations. Avoid a separate GPU, mandatory external AI API, vector service or foundation-model training. Only one model loaded initially; smaller-model or manual/deterministic fallback must not bypass authorization. Never place a model on the critical path of durable system authority.
+
+Free-tier compute is a shared, finite, revocable resource. Verify actual provider terms, availability and whole-platform resource budget before activation. Start evaluation at 2 OCPU and at most 6 GiB total inference-service memory, context 4096 tokens and one active request; no feasibility claim. Include all inference memory and overhead. Certify native CPU performance separately from emulated functional tests. A smaller model is acceptable only if it meets predefined correctness and safety gates; otherwise block activation, not the safeguards. No automatic paid resource, account proliferation, external model fallback or cloud training.
+
+## Evidence and release
+Use pinned model/quantization/runtime identities and hashes, verified license and provenance, actual deployment profile and at least 100 NEXUS-specific test scenarios with separate held-out/adversarial cases. Record measured latency, quality, resource consumption and complete costs. Model outputs are untrusted proposals; authorization belongs to the existing typed domain executors. Model updates require owner-approved promotion, rollback and non-regression. No weights or customer data in Git. P24/P28–P32 own the future implementation and proof. See [free-first inference evaluation](../product/free-first-owner-ai-inference.md). Existing certified phases and the production deployment authority remain unchanged.

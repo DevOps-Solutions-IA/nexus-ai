@@ -30,6 +30,8 @@ Customer self-service, controlled retries, reconciliation, renewal and safe susp
 
 The owner assistant and subscriber support/learning cycle extend this operating model through NXS-OPS-001..013 and NXS-LEARN-001..009; see [Owner AI and continuous learning](owner-ai-and-continuous-learning.md). Existing Sentinel and fleet execution authority remain separate.
 
+Owner AI inference competes for actual shared free-tier resources; reserve critical-service headroom and measure native CPU profile before admission. See [free-first inference](free-first-owner-ai-inference.md). No automatic paid fallback.
+
 ## Phase ownership
 | Phase | New requirements | Evidence target |
 |---|---|---|

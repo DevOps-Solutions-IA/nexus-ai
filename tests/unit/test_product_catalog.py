@@ -163,3 +163,31 @@ def test_owner_ai_and_learning_scope_is_certification_bound():
     assert {"NXS-OPS-011", "NXS-LEARN-007"} <= set(requirements["NXS-CERT-002"]["dependencies"])
     assert (ROOT / "docs/product/owner-ai-and-continuous-learning.md").is_file()
     assert (ROOT / "docs/adr/0107-owner-ai-support-and-continuous-learning.md").is_file()
+
+
+def test_free_first_inference_scope_is_certification_bound():
+    requirements = {
+        r["id"]: r
+        for r in json.loads((ROOT / ".nxs/requirements.json").read_text())["requirements"]
+    }
+    phases = {
+        p["id"]: p for p in json.loads((ROOT / ".nxs/phase-registry.json").read_text())["phases"]
+    }
+
+    def ancestors(phase):
+        return {
+            ancestor
+            for dependency in phases[phase]["dependencies"]
+            for ancestor in {dependency, *ancestors(dependency)}
+        }
+
+    for number, owner in enumerate([24, 28, 29, 30, 31, 32], 1):
+        req = requirements[f"NXS-INFER-{number:03d}"]
+        assert req["mandatory"]
+        assert req["target_phase"] == f"NXS-P{owner:02d}"
+        for dependency in req["dependencies"]:
+            target = requirements[dependency]["target_phase"]
+            assert target == req["target_phase"] or target in ancestors(req["target_phase"])
+    assert "NXS-INFER-004" in requirements["NXS-CERT-002"]["dependencies"]
+    assert (ROOT / "docs/product/free-first-owner-ai-inference.md").is_file()
+    assert (ROOT / "docs/adr/0108-free-first-cpu-owner-inference.md").is_file()
