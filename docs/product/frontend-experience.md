@@ -30,6 +30,8 @@ Expose Owner AI model/runtime identity, observed memory, queue, latency, quota, 
 
 For the detailed Master Owner design and authority/module map, read [A08 architecture](../engineering/preparation/A08-master-owner-architecture.md) and [module contracts](../engineering/preparation/A08-module-contracts.json). Planning only.
 
+Read [A11 API and interface contracts](../engineering/preparation/A11-interface-api-contracts.md), [existing source route inventory](../engineering/preparation/A11-existing-api-inventory.json) and [planned acceptance cases](../engineering/preparation/A11-acceptance-cases.json). Not implemented frontend or certified runtime.
+
 ## Frontend acceptance before launch
 A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.
 
