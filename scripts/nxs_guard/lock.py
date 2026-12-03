@@ -29,6 +29,9 @@ def is_stale(lock: dict[str, Any]) -> bool:
 
 @controlled(write=True)
 def acquire(root: Path, phase: str, actor: str) -> dict[str, Any]:
+    reservation = load_json(root / ".nxs/project-state.json").get("suspension_reservation")
+    if reservation is not None and phase != reservation["correction_phase"]:
+        raise ControlError("lock excluded by suspension reservation")
     path = root / ".nxs/execution-lock.json"
     lock = load_json(path)
     if lock["state"] == "ACTIVE":

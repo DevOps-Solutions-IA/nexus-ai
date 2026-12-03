@@ -49,6 +49,14 @@ def transition(phase_id: str, target: str, *, root: Path | None = None) -> None:
     phases = indexed(cast(list[dict[str, Any]], registry["phases"]), "phase")
     if phase_id not in phases:
         raise ControlError(f"unknown phase {phase_id}")
+    state = load_json(root / ".nxs/project-state.json")
+    reservation = state.get("suspension_reservation")
+    if reservation is not None and phase_id != reservation["correction_phase"]:
+        raise ControlError("transition excluded by suspension reservation")
+    if reservation is not None and target == "READY":
+        raise ControlError(
+            "reserved correction requires certified close, not direct READY transition"
+        )
     phase = phases[phase_id]
     current = cast(str, phase["status"])
     if not transition_allowed(current, target):

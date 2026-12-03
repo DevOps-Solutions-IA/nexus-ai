@@ -218,6 +218,25 @@ def _validate_invariants(root: Path) -> None:
         raise ControlError("project state current phase disagrees with phase registry")
     if current["decision"] != phases[current["id"]]["decision"]:
         raise ControlError("project state decision disagrees with phase registry")
+    reservation = state.get("suspension_reservation")
+    if reservation is not None:
+        suspended = reservation["suspended_phase"]
+        correction = reservation["correction_phase"]
+        if suspended not in phases or correction not in phases or suspended == correction:
+            raise ControlError("invalid suspension phase identities")
+        if correction not in phases[suspended]["dependencies"]:
+            raise ControlError("suspension correction must be a direct dependency")
+        if phases[suspended]["status"] != "BLOCKED" or phases[suspended]["decision"] != "NO_GO":
+            raise ControlError("reserved suspended phase must remain BLOCKED/NO_GO")
+        if suspended not in state["blocked_phases"]:
+            raise ControlError("reserved suspended phase missing from blocked list")
+        if state["active_phase"] not in (None, correction):
+            raise ControlError("active phase violates suspension reservation")
+        if state["active_phase"] is not None and current["id"] != correction:
+            raise ControlError("current phase violates suspension reservation")
+        lock = load_json(nxs / "execution-lock.json")
+        if lock["state"] == "ACTIVE" and lock["phase"] != correction:
+            raise ControlError("execution lock violates suspension reservation")
     completed = set(cast(list[str], state["completed_phases"]))
     actual_completed = {
         identifier for identifier, phase in phases.items() if phase["status"] == "READY"
@@ -256,6 +275,9 @@ def _evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> Gua
             if dependency["status"] != "READY" or dependency["decision"] != "GO":
                 reasons.append(f"dependency {dependency_id} is not READY/GO")
         state = load_json(nxs / "project-state.json")
+        reservation = state.get("suspension_reservation")
+        if reservation is not None and phase_id != reservation["correction_phase"]:
+            reasons.append("phase excluded by suspension reservation")
         active_phase = state["active_phase"]
         if active_phase not in (None, phase_id):
             reasons.append(f"conflicting active phase {active_phase}")
@@ -324,10 +346,13 @@ def eligible_phases(
     phases = indexed(registry_list, "phase")
     state = state if state is not None else load_json(root / ".nxs/project-state.json")
     active = state["active_phase"]
+    reservation = state.get("suspension_reservation")
     blocked = set(cast(list[str], state.get("blocked_phases", [])))
     result: list[str] = []
     for phase in registry_list:
         phase_id = cast(str, phase["id"])
+        if reservation is not None and phase_id != reservation["correction_phase"]:
+            continue
         if phase["status"] == "READY" or phase["status"] == "BLOCKED" or phase_id in blocked:
             continue
         if not dependencies_ready(phases, phase):

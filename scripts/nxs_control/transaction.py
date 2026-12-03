@@ -14,8 +14,8 @@ import os
 import re
 import tempfile
 import uuid
-from collections.abc import Iterator
-from contextlib import contextmanager
+from collections.abc import Callable, Iterator
+from contextlib import AbstractContextManager, contextmanager
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +69,7 @@ def _target(root: Path, name: str) -> Path:
             ".nxs/execution-lock.json",
         }
         and not re.fullmatch(r"\.nxs/phases/NXS-P[0-9]{2}\.json", name)
+        and not re.fullmatch(r"\.nxs/(?:suspension|resumption)-[0-9a-f]{32}\.json", name)
         and not re.fullmatch(
             r"\.nxs/evidence/NXS-P[0-9]{2}/(?:quality-gates|tests|quality-matrix|closure-evidence-digests)\.json",
             name,
@@ -183,7 +184,42 @@ def publish_locked(
     _apply(root, directory, record)
 
 
-def recover(root: Path, *, expected_id: str | None = None) -> bool:
+def _requires_suspension_recovery(record: dict[str, Any]) -> bool:
+    entries = record.get("entries")
+    if not isinstance(entries, dict) or not entries:
+        raise ControlError("invalid journal entries")
+    if any(
+        re.fullmatch(r"\.nxs/(?:suspension|resumption)-[0-9a-f]{32}\.json", name)
+        for name in entries
+    ):
+        return True
+    # Detect a reservation change even if the archive is absent or malformed.
+    state = entries.get(".nxs/project-state.json")
+    if state is None:
+        return False
+    try:
+
+        def reservation(encoded: str | None) -> Any:
+            if encoded is None:
+                return None
+            return json.loads(base64.b64decode(encoded, validate=True)).get(
+                "suspension_reservation"
+            )
+
+        return bool(reservation(state["before"]) != reservation(state["after"]))
+    except (KeyError, ValueError, TypeError, AttributeError) as exc:
+        raise ControlError("invalid journal state projection") from exc
+
+
+RecoveryAuthority = Callable[[Path, str, str], AbstractContextManager[None]]
+
+
+def recover(
+    root: Path,
+    *,
+    expected_id: str | None = None,
+    suspension_authority: RecoveryAuthority | None = None,
+) -> bool:
     with fence(root, recovery=True) as directory:
         raw = _read(directory / "intent.json")
         if raw is None:
@@ -196,5 +232,15 @@ def recover(root: Path, *, expected_id: str | None = None) -> bool:
             raise ControlError("invalid journal") from exc
         if expected_id is not None and record.get("id") != expected_id:
             raise ControlError("transaction identity does not match recovery authorization")
-        _apply(root, directory, record)
+        if _requires_suspension_recovery(record):
+            if suspension_authority is None or expected_id is None:
+                raise ControlError("qualified suspension recovery authorization required")
+            # Authority must bind the durable intent and hold process custody
+            # through replay. The generic CLI never supplies this callback.
+            with suspension_authority(root, expected_id, hashlib.sha256(raw).hexdigest()):
+                if _read(directory / "intent.json") != raw:
+                    raise ControlError("suspension recovery journal changed")
+                _apply(root, directory, record)
+        else:
+            _apply(root, directory, record)
         return True
