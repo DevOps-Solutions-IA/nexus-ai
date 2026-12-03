@@ -21,6 +21,8 @@ Planned commercial operational controls (P24-P32), including telemetry, recovery
 
 Market-specific provider/data-route eligibility, recovery, capacity and controlled activation are planned in [international strategy](../docs/product/international-market-strategy.md); no geographic residency or live provider claim.
 
+Future fleet lifecycle, initial bootstrap, shared-service capacity and Cell expansion are governed by [fleet roadmap](../docs/product/solo-owner-fleet-operations.md) and ADR-0106. No live provider or automatic failover claim.
+
 <!-- NXS:DOC_STATUS_START -->
 > Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
 

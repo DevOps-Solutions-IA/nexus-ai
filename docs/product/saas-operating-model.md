@@ -38,6 +38,8 @@ Maintain a node/service inventory, environment ownership, release SHA/digest, re
 
 Roles are operational functions, not invented staff: platform administrator, release approver, security reviewer, support operator, commercial administrator, billing reconciler, organization owner and delegated partner. Enforce least privilege and separation of duties; log privileged changes and financial adjustments. Support access must be explicitly scoped and time-limited; avoid viewing tenant contents by default. Define incident severity, escalation, communication, backup verification and change management. Publish response windows only after staffing and tested runbooks. Define SLA vs internal SLO, recovery time and recovery point objectives during P24–P29; use measurements rather than speculative numbers.
 
+The target is a single-owner operation with independently recoverable infrastructure bootstrap, typed fleet provisioning, capacity-aware tenant admission and automated routine tasks. A logical Cell, compute node and customer Organization are distinct. Shared-service growth must be evaluated independently. See [single-owner fleet operations](solo-owner-fleet-operations.md) and [ADR-0106](../adr/0106-governed-fleet-and-single-owner-operations.md).
+
 ## Commercial readiness gates
 1. P23: authoritative meters, costs, plans/subscriptions, quota and billing sandbox.
 2. P24–P29: monitoring, privacy, reconciled recovery, restore, security and measured capacity.

@@ -20,5 +20,7 @@ Suggested public message (use only after the corresponding launch gates): **Auto
 
 - [Direct stablecoin settlement](stablecoin-settlement.md): USDT/USDC candidates, invoice reconciliation, treasury controls and jurisdiction approval gates.
 
+- [Single-owner fleet operations](solo-owner-fleet-operations.md): Master Owner commercial/technical control, infrastructure growth, self-service and exception operations.
+
 ## Product governance
 Before promising a feature, consult the catalog, canonical registry, relevant requirement and exact implementation evidence. READY/GO establishes phase closure, not general commercial availability. Provider contracts, capacity, deployed release, support readiness and end-to-end acceptance remain independent conditions. P12 contract evidence is not live ElevenLabs certification; P19 laboratory SIP is not live PSTN proof. No customer frontend exists today. Commercial launch requires explicit approval and separate market, compliance and operational evidence.
