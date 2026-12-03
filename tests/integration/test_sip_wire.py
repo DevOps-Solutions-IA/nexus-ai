@@ -5,6 +5,7 @@ import base64
 import json
 import secrets
 import socket
+import sys
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -1041,22 +1042,34 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
                 await tenant.session.execute(text("SELECT cell_id FROM sip_route_authorizations"))
             ).scalar_one() == other_cell
     finally:
+        primary_failure = sys.exception()
+        cleanup_failures: list[Exception] = []
         release_response.set()
         print("bounded resolver outcomes", resolver_results)
         edge_output = ""
         try:
             if edge_started:
-                edge_output = await docker("logs", name)
-                print(edge_output)
-                await docker("stop", "--time", "5", name)
-                stopped = json.loads(await docker("inspect", name))[0]["State"]
-                assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
-                await docker("rm", "-f", name)
+                try:
+                    edge_output = await docker("logs", name)
+                    print(edge_output)
+                except Exception as failure:
+                    cleanup_failures.append(failure)
+                owned_names = [name]
                 if second_configuration.exists():
-                    await docker("stop", "--time", "5", second_name)
-                    stopped = json.loads(await docker("inspect", second_name))[0]["State"]
-                    assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
-                    await docker("rm", "-f", second_name)
+                    owned_names.append(second_name)
+                for owned_name in owned_names:
+                    try:
+                        try:
+                            await docker("stop", "--time", "5", owned_name)
+                            stopped = json.loads(await docker("inspect", owned_name))[0]["State"]
+                            assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
+                        except Exception as failure:
+                            cleanup_failures.append(failure)
+                    finally:
+                        try:
+                            await docker("rm", "-f", owned_name)
+                        except Exception as failure:
+                            cleanup_failures.append(failure)
         finally:
             server.should_exit = True
             try:
@@ -1069,6 +1082,14 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
                 http_listener.close()
                 configuration.unlink(missing_ok=True)
                 second_configuration.unlink(missing_ok=True)
+        if cleanup_failures:
+            failure = primary_failure if primary_failure is not None else cleanup_failures[0]
+            for cleanup_failure in cleanup_failures:
+                if cleanup_failure is not failure:
+                    failure.add_note(
+                        "SIP container cleanup failure: " + type(cleanup_failure).__name__
+                    )
+            raise failure
         if edge_started:
             assert confidential_marker not in edge_output
             assert number.e164 not in edge_output
