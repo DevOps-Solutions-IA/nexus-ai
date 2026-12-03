@@ -57,7 +57,7 @@ def test_transition_requires_bounded_expected_generation(operation: PlacementOpe
 @pytest.mark.parametrize(
     "field,value",
     [
-        ("organization_id", str(uuid4())),
+        pytest.param("organization_id", str(uuid4()), id="organization-id-spoofed"),
         ("url", "https://example.test"),
         ("idempotency_key", "x" * 129),
         ("reason_code", "unsafe\nreason"),
