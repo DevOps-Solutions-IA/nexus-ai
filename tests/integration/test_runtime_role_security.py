@@ -5,6 +5,9 @@ from __future__ import annotations
 from typing import Any
 
 import pytest
+from sqlalchemy.engine import make_url
+
+from tests.conftest import SUPERUSER_DSN
 
 pytestmark = [pytest.mark.anyio, pytest.mark.integration]
 
@@ -76,9 +79,9 @@ async def test_startup_fails_closed_when_role_can_bypass_rls(
     # Point the runtime DSN at the superuser role and require verification: startup must refuse.
     settings = integration_env(
         NXS_ENVIRONMENT="staging",
-        NXS_DATABASE__DSN=(
-            "postgresql+asyncpg://nexus_local:local-development-only@127.0.0.1:15432/nexus_local"
-        ),
+        NXS_DATABASE__DSN=make_url(SUPERUSER_DSN)
+        .set(drivername="postgresql+asyncpg")
+        .render_as_string(hide_password=False),
         NXS_CACHE__REQUIRED="false",
         NXS_MESSAGING__REQUIRED="false",
         NXS_TENANCY__HEADER_RESOLVER_ENABLED="false",
