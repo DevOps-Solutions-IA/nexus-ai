@@ -18,6 +18,7 @@ from scripts.nxs_control.core import (
     write_json,
 )
 from scripts.nxs_control.obligations import require_closure_obligations
+from scripts.nxs_control.transaction_scope import controlled
 
 
 def _apply_reopen(root: Path, phase_id: str, state: dict[str, Any]) -> None:
@@ -39,6 +40,7 @@ def _apply_reopen(root: Path, phase_id: str, state: dict[str, Any]) -> None:
     write_json(readiness_path, readiness)
 
 
+@controlled(write=True)
 def transition(phase_id: str, target: str, *, root: Path | None = None) -> None:
     root = root or repository_root()
     validate_invariants(root)

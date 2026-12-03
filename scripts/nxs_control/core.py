@@ -63,8 +63,11 @@ def repository_root(start: Path | None = None) -> Path:
 
 
 def load_json(path: Path) -> dict[str, Any]:
+    from scripts.nxs_control.transaction_scope import staged_read
+
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        staged = staged_read(path)
+        value = json.loads(staged if staged is not None else path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ControlError(f"cannot read valid JSON from {path}: {exc}") from exc
     if not isinstance(value, dict):
@@ -73,7 +76,10 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def write_json(path: Path, value: dict[str, Any]) -> None:
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    from scripts.nxs_control.transaction_scope import stage_write
+
+    if not stage_write(path, value):
+        path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def utc_now() -> datetime:
@@ -117,7 +123,11 @@ def validate_all_schemas(root: Path) -> None:
     ]
     for document, schema in pairs:
         validate_document(nxs / document, nxs / schema)
-    for manifest in sorted((nxs / "phases").glob("NXS-P*.json")):
+    from scripts.nxs_control.transaction_scope import staged_paths
+
+    for manifest in sorted(
+        set((nxs / "phases").glob("NXS-P*.json")) | set(staged_paths(nxs / "phases"))
+    ):
         validate_document(manifest, nxs / "phase-manifest.schema.json")
 
 
@@ -131,7 +141,7 @@ def indexed(items: list[dict[str, Any]], label: str) -> dict[str, dict[str, Any]
     return result
 
 
-def validate_invariants(root: Path) -> None:
+def _validate_invariants(root: Path) -> None:
     validate_all_schemas(root)
     nxs = root / ".nxs"
     state = load_json(nxs / "project-state.json")
@@ -177,7 +187,12 @@ def validate_invariants(root: Path) -> None:
     from scripts.nxs_control.obligations import validate_obligations
 
     validate_obligations(root, phases)
-    manifests = {path.stem: load_json(path) for path in (nxs / "phases").glob("NXS-P*.json")}
+    from scripts.nxs_control.transaction_scope import staged_paths
+
+    manifests = {
+        path.stem: load_json(path)
+        for path in set((nxs / "phases").glob("NXS-P*.json")) | set(staged_paths(nxs / "phases"))
+    }
     for phase_id, manifest in manifests.items():
         registry_phase = phases.get(phase_id)
         if registry_phase is None:
@@ -215,7 +230,7 @@ def transition_allowed(current: str, target: str) -> bool:
     return target in TRANSITIONS.get(current, set())
 
 
-def evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
+def _evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
     try:
         validate_invariants(root)
         nxs = root / ".nxs"
@@ -367,3 +382,15 @@ def mandatory_requirements_for(root: Path, phase_id: str) -> list[str]:
         for item in requirements
         if item["target_phase"] == phase_id and item["mandatory"]
     )
+
+
+def validate_invariants(root: Path) -> None:
+    from scripts.nxs_control.transaction_scope import controlled
+
+    controlled(write=False)(_validate_invariants)(root)
+
+
+def evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
+    from scripts.nxs_control.transaction_scope import controlled
+
+    return controlled(write=False)(_evaluate_guard)(root, phase_id, branch)

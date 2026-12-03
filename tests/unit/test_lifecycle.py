@@ -48,9 +48,9 @@ def _advance_to_ready(
 ) -> str:
     checkout(PHASE_BRANCH[phase_id])
     start(phase_id, "codex", root=repo)
-    seed_evidence(phase_id)
     transition(phase_id, "VALIDATING", root=repo)
     sha = commit_all(f"impl {phase_id}")
+    seed_evidence(phase_id)
     close(phase_id, sha, root=repo)
     return sha
 
@@ -96,9 +96,9 @@ def test_scenario_4_closure(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01", passed=120)
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
     sha = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01", passed=120)
     result = close("NXS-P01", sha, root=lifecycle_repo)
     assert result["decision"] == "GO"
     registry = _registry(lifecycle_repo)
@@ -121,9 +121,10 @@ def test_scenario_5_next_phase_is_p02(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     nae = _state(lifecycle_repo)["next_allowed_execution"]
     assert nae == {"phase": "NXS-P02", "condition": "DEPENDENCIES_READY"}
     assert next_eligible_phase(lifecycle_repo) == "NXS-P02"
@@ -192,9 +193,10 @@ def test_scenario_10_ready_restart_blocked(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     with pytest.raises(ControlError, match="guard blocks start"):
         start("NXS-P01", "codex", root=lifecycle_repo)
     guard = evaluate_guard(lifecycle_repo, "NXS-P01", "feat/nxs-p01-backend-core")
@@ -434,9 +436,10 @@ def test_reopen_closed_phase_for_corrective_delta(
 ) -> None:
     # Close NXS-P01.
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     assert _registry(lifecycle_repo)["NXS-P01"]["status"] == "READY"
 
     # Reopen it (audit finding) — READY -> VALIDATING clears the closure state.
@@ -459,8 +462,9 @@ def test_reopen_closed_phase_for_corrective_delta(
     validate_invariants(lifecycle_repo)
 
     # Re-close with a corrective commit.
+    implementation = commit_all("corrective NXS-P01")
     seed_evidence("NXS-P01", passed=99)
-    close("NXS-P01", commit_all("corrective NXS-P01"), root=lifecycle_repo)
+    close("NXS-P01", implementation, root=lifecycle_repo)
     reclosed = _registry(lifecycle_repo)["NXS-P01"]
     assert reclosed["status"] == "READY"
     assert reclosed["decision"] == "GO"

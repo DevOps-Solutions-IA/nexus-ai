@@ -5,6 +5,8 @@ import sys
 from pathlib import Path
 from typing import Any, cast
 
+from scripts.nxs_control.closure_authority import require_github_authority
+from scripts.nxs_control.closure_evidence import require_candidate_tree, require_local_evidence
 from scripts.nxs_control.core import (
     ControlError,
     commit_exists,
@@ -17,17 +19,13 @@ from scripts.nxs_control.core import (
     validate_invariants,
     write_json,
 )
+from scripts.nxs_control.evidence_integrity import require_evidence_integrity
 from scripts.nxs_control.obligations import require_closure_obligations
+from scripts.nxs_control.transaction_scope import controlled
 from scripts.nxs_guard.lock import release_if_held
 
 
-def _require_all_pass(evidence: dict[str, Any], label: str) -> None:
-    if evidence.get("result") != "PASS" or any(
-        value != "PASS" for value in evidence.get("gates", {}).values()
-    ):
-        raise ControlError(f"{label} is absent or failing")
-
-
+@controlled(write=True)
 def close(
     phase_id: str,
     implementation_commit: str,
@@ -49,15 +47,28 @@ def close(
         raise ControlError(f"implementation commit {implementation_commit} is not present in Git")
 
     evidence_path = root / f".nxs/evidence/{phase_id}/quality-gates.json"
-    _require_all_pass(load_json(evidence_path), "mandatory quality gate evidence")
+    gate_evidence = load_json(evidence_path)
     matrix_path = root / f".nxs/evidence/{phase_id}/quality-matrix.json"
     matrix = load_json(matrix_path)
-    _require_all_pass(matrix, "complete quality matrix")
+    test_evidence = load_json(root / f".nxs/evidence/{phase_id}/tests.json")
 
     manifest_path = root / f".nxs/phases/{phase_id}.json"
     manifest = load_json(manifest_path)
     if manifest["status"] != "VALIDATING":
         raise ControlError("phase must be VALIDATING before closure")
+
+    require_candidate_tree(root, phase_id, implementation_commit)
+    require_local_evidence(
+        phase_id,
+        implementation_commit,
+        manifest["mandatory_gates"],
+        gate_evidence,
+        matrix,
+        test_evidence,
+    )
+
+    require_evidence_integrity(evidence_path.parent, phase_id, implementation_commit)
+    require_github_authority(root, phase_id, implementation_commit)
 
     requirements_path = root / ".nxs/requirements.json"
     requirements_doc = load_json(requirements_path)
@@ -113,7 +124,6 @@ def close(
 
     readiness_path = root / ".nxs/readiness.json"
     readiness = load_json(readiness_path)
-    test_evidence = load_json(root / f".nxs/evidence/{phase_id}/tests.json")
     retained = [entry for entry in readiness["phases"] if entry["phase"] != phase_id]
     readiness["phases"] = [
         *retained,

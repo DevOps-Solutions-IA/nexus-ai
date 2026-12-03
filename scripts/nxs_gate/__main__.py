@@ -1,13 +1,17 @@
 from __future__ import annotations
 
 import argparse
-import json
+import shutil
 import subprocess
 import sys
+import tempfile
 from datetime import UTC, datetime
 from pathlib import Path
 
-from scripts.nxs_control.core import repository_root
+from scripts.nxs_control import transaction as tx
+from scripts.nxs_control.closure_evidence import require_candidate_tree
+from scripts.nxs_control.core import ControlError, git, repository_root, write_json
+from scripts.nxs_control.test_results import summarize_reports
 
 COMMANDS: tuple[tuple[str, tuple[str, ...]], ...] = (
     ("repository_integrity", ("uv", "run", "python", "-m", "scripts.nxs_validate")),
@@ -32,9 +36,30 @@ _COMMAND_TIMEOUT_SECONDS = 1800
 
 
 def run_gate(root: Path, phase: str) -> dict[str, object]:
+    candidate = git(root, "rev-parse", "HEAD")
+    directory = root / f".nxs/evidence/{phase}"
+    with tx.fence(root, shared=True):
+        require_candidate_tree(root, phase, candidate)
+        before = {
+            f".nxs/evidence/{phase}/{name}": tx._read(directory / name)
+            for name in ("quality-gates.json", "tests.json")
+        }
+    runs = directory / "runs"
+    runs.mkdir(parents=True, exist_ok=True)
+    run = Path(tempfile.mkdtemp(prefix="gate-", dir=runs))
+    xml = run / "pytest.xml"
+    coverage = run / "coverage.json"
+    test_summary: dict[str, object] = {
+        "phase": phase,
+        "implementation_commit": candidate,
+        "result": "FAIL",
+        "artifacts": [str(xml.relative_to(directory)), str(coverage.relative_to(directory))],
+    }
     gates: dict[str, str] = {}
     details: dict[str, dict[str, object]] = {}
     for name, command in COMMANDS:
+        if name == "tests":
+            command = (*command, f"--junitxml={xml}", f"--cov-report=json:{coverage}")
         completed = subprocess.run(
             command,
             cwd=root,
@@ -44,26 +69,55 @@ def run_gate(root: Path, phase: str) -> dict[str, object]:
             timeout=_COMMAND_TIMEOUT_SECONDS,
         )
         gates[name] = "PASS" if completed.returncode == 0 else "FAIL"
+        if name == "tests":
+            test_summary["exit_code"] = completed.returncode
+            try:
+                summary = summarize_reports(xml, coverage)
+                test_summary.update(summary)
+                if (
+                    completed.returncode == 0
+                    and summary["passed"] > 0
+                    and all(summary[k] == 0 for k in ("failed", "errors", "skipped"))
+                    and summary["coverage_percent"] >= 90
+                ):
+                    test_summary["result"] = "PASS"
+                else:
+                    gates[name] = "FAIL"
+            except ControlError as exc:
+                test_summary["report_error"] = str(exc)
+                gates[name] = "FAIL"
         details[name] = {
             "command": list(command),
             "exit_code": completed.returncode,
             "output_tail": (completed.stdout + completed.stderr)[-2000:],
         }
+    require_candidate_tree(root, phase, candidate)
     result = "PASS" if all(value == "PASS" for value in gates.values()) else "FAIL"
     evidence: dict[str, object] = {
         "schema_version": "1.0.0",
         "phase": phase,
+        "implementation_commit": candidate,
         "result": result,
         "decision_eligibility": "GO" if result == "PASS" else "NO_GO",
         "executed_at": datetime.now(UTC).replace(microsecond=0).isoformat().replace("+00:00", "Z"),
         "gates": gates,
         "details": details,
     }
-    evidence_path = root / f".nxs/evidence/{phase}/quality-gates.json"
-    evidence_path.parent.mkdir(parents=True, exist_ok=True)
-    evidence_path.write_text(
-        json.dumps(evidence, indent=2, sort_keys=True) + "\n", encoding="utf-8"
-    )
+    # Publish the two pointers in one recoverable transaction, without holding a
+    # writer lock while pytest subprocesses execute their own validation.
+    with tx.fence(root) as journal:
+        require_candidate_tree(root, phase, candidate)
+        after = {}
+        for filename, value in (("quality-gates.json", evidence), ("tests.json", test_summary)):
+            name = f".nxs/evidence/{phase}/{filename}"
+            path = directory / filename
+            if tx._read(path) != before[name]:
+                raise ControlError("gate evidence changed during execution")
+            if before[name] is not None:
+                shutil.copy2(path, run / f"previous-{filename}")
+            write_json(run / filename, value)
+            after[name] = tx._encode(value)
+        tx.publish_locked(root, journal, before, after, expected_head=candidate)
     return evidence
 
 

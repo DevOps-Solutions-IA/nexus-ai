@@ -392,22 +392,84 @@ def checkout(lifecycle_repo: Path) -> Callable[[str], None]:
 
 
 @pytest.fixture
-def seed_evidence(lifecycle_repo: Path) -> Callable[..., None]:
-    """Create passing gate + matrix + test evidence for a phase so closure can proceed."""
+def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    """Synthetic Stage B evidence, bound to the existing implementation commit."""
+    from scripts.nxs_control.closure_evidence import LOCAL_GATES
+    from scripts.nxs_control.evidence_integrity import RECEIPT, assemble_matrix, seal
+
+    # Explicit test-only authority double; production has no offline bypass.
+    monkeypatch.setattr("scripts.nxs_close.__main__.require_github_authority", lambda *_: None)
 
     def _seed(phase_id: str, *, passed: int = 42) -> None:
         directory = lifecycle_repo / ".nxs/evidence" / phase_id
         directory.mkdir(parents=True, exist_ok=True)
-        gates = {"repository_integrity": "PASS", "tests": "PASS", "lint": "PASS"}
+        candidate = _git(lifecycle_repo, "rev-parse", "HEAD")
+        mandatory = _read(lifecycle_repo / f".nxs/phases/{phase_id}.json")["mandatory_gates"]
+        base = {
+            "schema_version": "1.0.0",
+            "phase": phase_id,
+            "result": "PASS",
+            "implementation_commit": candidate,
+            "provenance": "SYNTHETIC_TEST_FIXTURE",
+        }
         _write(
             directory / "quality-gates.json",
-            {"schema_version": "1.0.0", "phase": phase_id, "result": "PASS", "gates": gates},
+            {
+                **base,
+                "gates": dict.fromkeys(LOCAL_GATES, "PASS"),
+                "details": {key: {"exit_code": 0} for key in LOCAL_GATES},
+            },
         )
+        assessment = {
+            **base,
+            "assessments": {
+                key: {"result": "PASS", "evidence_sources": ["quality-gates.json"]}
+                for key in mandatory
+            },
+        }
+        _write(directory / "gate-assessments.json", assessment)
         _write(
             directory / "quality-matrix.json",
-            {"schema_version": "1.0.0", "phase": phase_id, "result": "PASS", "gates": gates},
+            assemble_matrix(phase_id, candidate, mandatory, assessment),
         )
-        _write(directory / "tests.json", {"passed": passed, "failed": 0})
+        _write(
+            directory / "tests.json",
+            {
+                **base,
+                "passed": passed,
+                "failed": 0,
+                "errors": 0,
+                "skipped": 0,
+                "exit_code": 0,
+                "coverage_percent": 91.0,
+                "artifacts": ["synthetic-tests.xml", "synthetic-coverage.json"],
+            },
+        )
+
+        (directory / "synthetic-tests.xml").write_text(
+            f'<testsuite tests="{passed}" failures="0" errors="0" skipped="0">'
+            + '<testcase name="synthetic"/>' * passed
+            + "</testsuite>",
+            encoding="utf-8",
+        )
+        _write(
+            directory / "synthetic-coverage.json",
+            {
+                "meta": {"branch_coverage": True},
+                "totals": {
+                    "covered_lines": 90,
+                    "num_statements": 99,
+                    "covered_branches": 1,
+                    "num_branches": 1,
+                    "percent_covered": 91.0,
+                },
+            },
+        )
+        _write(
+            directory / "github-exact-head.json",
+            {"phase": phase_id, "candidate_sha": candidate, "pr": 1},
+        )
+        _write(directory / RECEIPT, seal(directory, phase_id, candidate))
 
     return _seed
 

@@ -120,9 +120,9 @@ def test_resolution_binds_completed_owner_commit_and_evidence(
     lifecycle_repo, seed_evidence, commit_all
 ):
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
     implementation = commit_all("fixture implementation")
+    seed_evidence("NXS-P01")
     close("NXS-P01", implementation, root=lifecycle_repo)
     path = lifecycle_repo / ".nxs/deferred-obligations.json"
     document = load_json(path)

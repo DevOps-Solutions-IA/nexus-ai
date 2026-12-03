@@ -1,0 +1,113 @@
+"""Synthetic closure custody tests, including rejection before writes."""
+
+import pytest
+
+from scripts.nxs_control.closure_evidence import require_candidate_tree
+from scripts.nxs_control.core import ControlError, load_json, write_json
+from scripts.nxs_control.evidence_integrity import require_evidence_integrity
+from scripts.nxs_start.__main__ import start
+from scripts.nxs_state.__main__ import transition
+
+
+def test_stage_b_manifest_cannot_weaken_gates(lifecycle_repo, commit_all):
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    candidate = commit_all("implementation")
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    require_candidate_tree(lifecycle_repo, "NXS-P01", candidate)
+    path = lifecycle_repo / ".nxs/phases/NXS-P01.json"
+    manifest = load_json(path)
+    manifest["mandatory_gates"].pop()
+    write_json(path, manifest)
+    with pytest.raises(ControlError, match="Stage B"):
+        require_candidate_tree(lifecycle_repo, "NXS-P01", candidate)
+
+
+@pytest.mark.parametrize(
+    "mutation", ["tamper", "missing", "traversal", "fragment", "symlink", "stale"]
+)
+def test_digest_receipt_rejects_changed_evidence(
+    lifecycle_repo, seed_evidence, commit_all, mutation
+):
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    candidate = commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    require_evidence_integrity(directory, "NXS-P01", candidate)
+    path = directory / "quality-gates.json"
+    if mutation == "tamper":
+        path.write_text(path.read_text() + " ")
+    elif mutation == "missing":
+        path.unlink()
+    elif mutation == "symlink":
+        saved = directory / "saved.json"
+        path.rename(saved)
+        path.symlink_to(saved)
+    elif mutation == "stale":
+        candidate = "b" * 40
+    else:
+        matrix_path = directory / "quality-matrix.json"
+        matrix = load_json(matrix_path)
+        key = next(iter(matrix["gates"]))
+        matrix["evidence_sources"][key] = [
+            "../outside.json" if mutation == "traversal" else "quality-gates.json#unknown"
+        ]
+        write_json(matrix_path, matrix)
+    with pytest.raises(ControlError):
+        require_evidence_integrity(directory, "NXS-P01", candidate)
+
+
+def test_raw_counts_must_agree_even_if_receipt_is_resealed(
+    lifecycle_repo, seed_evidence, commit_all
+):
+    from scripts.nxs_control.evidence_integrity import seal
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    candidate = commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "tests.json"
+    doc = load_json(path)
+    doc["passed"] += 1
+    write_json(path, doc)
+    with pytest.raises(ControlError, match="disagrees with raw"):
+        seal(directory, "NXS-P01", candidate)
+
+
+def test_matrix_producer_preserves_previous_records(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    candidate = commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    before = (directory / "quality-matrix.json").read_bytes()
+    result = record_matrix(lifecycle_repo, "NXS-P01")
+    assert result["mandatory_gate_count"] == 45
+    assert any(
+        path.read_bytes() == before
+        for path in (directory / "runs").glob("matrix-*/previous-quality-matrix.json")
+    )
+    require_evidence_integrity(directory, "NXS-P01", candidate)
+
+
+def test_matrix_producer_rejects_missing_assessment_without_writes(
+    lifecycle_repo, seed_evidence, commit_all
+):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    data = load_json(path)
+    data["assessments"].pop(next(iter(data["assessments"])))
+    write_json(path, data)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="exactly cover"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert all(p.read_bytes() == value for p, value in before.items())
