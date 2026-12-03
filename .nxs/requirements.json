@@ -2245,7 +2245,8 @@
         "NXS-COM-014",
         "NXS-MKT-010",
         "NXS-PAY-009",
-        "NXS-STABLE-004"
+        "NXS-STABLE-004",
+        "NXS-FLEET-010"
       ],
       "implementation_evidence": [],
       "validation_evidence": []
@@ -2963,6 +2964,203 @@
       "dependencies": [
         "NXS-STABLE-004",
         "NXS-PAY-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-001",
+      "category": "COMMERCIAL",
+      "title": "Self-service onboarding and capacity admission",
+      "description": "Design durable self-service signup, verified owner, approved market, contract and settled payment, entitlement and capacity reservation before activating new organizations. Reuse P05 and P18 authority, never create duplicate tenant or placement. Until P28 certification, synthetic capacity only; waitlist if no proven capacity, no automatic charge for unavailable service. Cancellation, grace, renewal and scoped support exceptions are auditable.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-MKT-002",
+        "NXS-PAY-002",
+        "NXS-SCALE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-002",
+      "category": "PLATFORM",
+      "title": "Global fleet inventory and resource identity",
+      "description": "Distinguish provider account, environment, region, physical/virtual node, workload, shared control/data-plane service, logical Cell and tenant placement. Maintain versioned desired/observed inventory, immutable identities, topology, dependencies, architecture, release digest, health, quota and provider-cost provenance. A node may serve multiple bounded workloads; a Cell is not a VM and a tenant is not a node. Inventory discovery does not grant execution authority.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-001",
+        "NXS-OBS-002",
+        "NXS-SRE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-003",
+      "category": "OBSERVABILITY",
+      "title": "Solo-owner exception center and service operations",
+      "description": "Provide bounded Master Owner operational summaries, customer onboarding/support queues, service/Cell/node health, actual usage/cost, cash/reconciliation exceptions, backup freshness, release state and correlated incident inbox with deduplication, severity, escalation and acknowledgment. Separate platform metrics from tenant content; no invented telemetry. Routine tasks automated where certified, decision-required queue for owner; notifications and read-only reporting remain useful without AI provider.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-002",
+        "NXS-COM-008",
+        "NXS-PAY-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-004",
+      "category": "RESILIENCE",
+      "title": "Durable fleet lifecycle and exception recovery",
+      "description": "Specify provider-neutral typed job state machine for plan/reserve/approve/apply/reconcile/verify/admit/rollback or quarantine, using mock adapters until authorized deployment. Persist idempotency, fencing, leases, quotas and operation receipts; ambiguous provider create/delete never blindly retried. Separate shared-service expansion, Cell resource expansion and new tenant provisioning. Pause admission safely if control/data dependencies fail. No automatic cross-Cell tenant movement, infrastructure deletion or unbounded remediation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-SRE-002",
+        "NXS-RES-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Solo-owner recoverability and continuity",
+      "description": "Automate approved backup schedules, freshness alerts, isolated restore verification and owner-visible recovery evidence for authoritative state, fleet inventory, configs and financial records. Document offline access and recovery kit, encrypted independent backup, emergency access with strong authentication and expiry, incident contacts and owner-unavailable safe degradation. No unreviewed destructive restore or same-host-only backup assumption.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-FLEET-004",
+        "NXS-DR-001",
+        "NXS-PAY-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-006",
+      "category": "SECURITY",
+      "title": "Infrastructure execution and owner approval boundary",
+      "description": "Separate control plane proposal from dedicated provisioner identity. Source-registered typed provider adapters, least privilege, scoped short-lived credentials via broker, provider/account/region/architecture allowlist, immutable plan hash with cost/expiry and explicit owner step-up approval for paid resources, deployments, security changes and high-impact operations. No raw shell, arbitrary API or secrets for Sentinel/model/browser. No fabricated second reviewer: independent review required when policy demands; single-owner recovery and external specialist escalation documented.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-FLEET-005",
+        "NXS-SEC-002",
+        "NXS-SEC-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-007",
+      "category": "CAPACITY",
+      "title": "Whole-platform capacity and economic scaling planner",
+      "description": "Measure shared control/data plane bottlenecks independently of Cell execution capacity: CPU, RAM, disk, IOPS, queues, connections, media, latency, concurrency, reservations, headroom and provider quota. Produce forecast and costed alternatives for worker, database, cache, messaging, edge and new Cells; never infer 30 tenants as universal capacity. Compare free quota, paid and dedicated options with confirmed eligibility, egress, backup, taxes, overage and recurring total; unknown cost is not zero. Safe admission/waitlist on saturation, no capacity oversell or promise of automatic database sharding.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-CAP-001",
+        "NXS-CAP-002",
+        "NXS-CAP-003",
+        "NXS-COM-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-008",
+      "category": "CAPACITY",
+      "title": "Bounded scaling policy and provider budget",
+      "description": "Model approved budgets, free-tier quota and rate/expiry, maximum nodes/jobs, cooldown, forecast and reserve floors, cost alerts, quote validity and owner-visible plan. Free-only default forbids paid resources or automatic free-to-paid conversion; future named preapproved no-cost low-risk actions require separate certification and explicit bounded policy. On quota exhaustion, pause growth or request owner authorization; never create accounts to evade quotas.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-009",
+      "category": "CERTIFICATION",
+      "title": "Fleet provisioning and control-plane fault certification",
+      "description": "Exercise synthetic provider and isolated lab plans including duplicate requests, stale approval, quota exhaustion, unexpected cost, partial node bootstrap, failed attestation, ambiguous create, shared database/cache/message/edge failure, saturation and owner offline. Verify no unapproved expense, no duplicate node/tenant, no arbitrary credentials, existing placements preserved, quarantine and recovery. Native performance evidence distinct from emulation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-FLEET-006",
+        "NXS-FLEET-008",
+        "NXS-CHAOS-001",
+        "NXS-FAILOVER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-010",
+      "category": "CERTIFICATION",
+      "title": "Single-owner operations acceptance",
+      "description": "Certify exact backend for routine commercial and technical operations via bounded APIs and exception workflows; test customer self-service, provisioning plans, approval/denial, inventory and audit, alerts, recovery and measured operator workload under defined scenarios. Record limits requiring human/external specialist coverage; no guarantee of zero-touch operation or 24/7 human SLA. Frontend certification and live provider admission remain separate.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-FLEET-009",
+        "NXS-PAY-009",
+        "NXS-MKT-010",
+        "NXS-COM-014"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-011",
+      "category": "RELEASE",
+      "title": "Immutable infrastructure templates and operator package",
+      "description": "Publish versioned declarative infrastructure plans, reviewed provider adapters, configuration/secret-reference schema, node bootstrap and attestation, release/rollback and backup runbooks, operational API contracts and owner recovery playbook. Choose tooling after technical review; no infrastructure credentials, live deployment or unapproved provider in artifacts.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-FLEET-010",
+        "NXS-COM-015",
+        "NXS-MKT-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-012",
+      "category": "DEPLOYMENT",
+      "title": "Governed bootstrap and fleet expansion in production",
+      "description": "Establish initial NEXUS infrastructure through separately authorized bootstrap and external recovery access; then allow dashboard/API-driven plans via certified dedicated provisioner for shared platform services and Cell worker capacity. Bind provider eligibility, actual budget, immutable release, region/network, capacity, health, security and rollback/compensation evidence to each operation. Admit a new Cell or new capacity only after verified readiness; do not silently reassign tenants, replace authoritative data services, delete resources or bypass approvals. No actual deployment during roadmap planning.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-FLEET-011",
+        "NXS-DEPLOY-001",
+        "NXS-DEPLOY-002",
+        "NXS-COM-016"
       ],
       "implementation_evidence": [],
       "validation_evidence": []

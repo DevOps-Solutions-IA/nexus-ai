@@ -102,3 +102,32 @@ def test_stablecoin_scope_is_planned_and_certification_bound():
         assert req["target_phase"] == f"NXS-P{phase:02d}"
     assert "NXS-STABLE-004" in requirements["NXS-CERT-002"]["dependencies"]
     assert (ROOT / "docs/product/stablecoin-settlement.md").is_file()
+
+
+def test_solo_owner_fleet_scope_is_mandatory_and_certification_bound():
+    requirements = {
+        r["id"]: r
+        for r in json.loads((ROOT / ".nxs/requirements.json").read_text())["requirements"]
+    }
+    phases = {
+        p["id"]: p for p in json.loads((ROOT / ".nxs/phase-registry.json").read_text())["phases"]
+    }
+
+    def ancestors(phase):
+        return {
+            ancestor
+            for dependency in phases[phase]["dependencies"]
+            for ancestor in {dependency, *ancestors(dependency)}
+        }
+
+    owners = [23, 24, 24, 25, 26, 27, 28, 28, 29, 30, 31, 32]
+    for number, owner in enumerate(owners, 1):
+        req = requirements[f"NXS-FLEET-{number:03d}"]
+        assert req["mandatory"]
+        assert req["target_phase"] == f"NXS-P{owner:02d}"
+        for dependency in req["dependencies"]:
+            target = requirements[dependency]["target_phase"]
+            assert target == req["target_phase"] or target in ancestors(req["target_phase"])
+    assert "NXS-FLEET-010" in requirements["NXS-CERT-002"]["dependencies"]
+    assert (ROOT / "docs/product/solo-owner-fleet-operations.md").is_file()
+    assert (ROOT / "docs/adr/0106-governed-fleet-and-single-owner-operations.md").is_file()

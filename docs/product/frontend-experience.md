@@ -22,6 +22,8 @@ Onboard organization -> assign versioned subscription -> configure approved capa
 
 International views must expose only approved market/offer, locale, policy revision and channel eligibility from backend APIs; display consent/disclosure, privacy request and approval states where authorized. See [international strategy](international-market-strategy.md).
 
+The Master Owner uses one shell with separate Business Control and Technical Control modules and a shared exception/approval inbox. Technical actions include costed infrastructure plans, node/Cell inventory, verification and rollback evidence, not a raw command terminal. Use backend authority for every operation. See [single-owner fleet operations](solo-owner-fleet-operations.md).
+
 ## Frontend acceptance before launch
 A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.
 

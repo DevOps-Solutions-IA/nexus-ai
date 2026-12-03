@@ -132,6 +132,8 @@ See the [product dossier](docs/product/README.md) for enterprise positioning, ta
 
 International expansion planning: [market strategy](docs/product/international-market-strategy.md), [ADR-0105](docs/adr/0105-international-market-admission.md). Markets and price hypotheses are not live offers.
 
+Single-owner operation and governed infrastructure expansion: [fleet roadmap](docs/product/solo-owner-fleet-operations.md), [ADR-0106](docs/adr/0106-governed-fleet-and-single-owner-operations.md). Planning only.
+
 ## Product capabilities
 
 The target Nexus AI platform includes:

@@ -45,6 +45,8 @@ Payment procurement, transparent fee recovery, provider compliance and approval 
 
 Optional direct stablecoin receipt for own SaaS invoices is mandatory future backend scope NXS-STABLE-001..005 (all live rails disabled); see [stablecoin strategy](../product/stablecoin-settlement.md).
 
+NXS-FLEET-001..012 adds mandatory future single-owner operations and fleet growth contracts, P23–P32. See [single-owner fleet operations](../product/solo-owner-fleet-operations.md); no live provisioning or expansion of existing Sentinel authority.
+
 ## Non-negotiable lifecycle
 
 One writer per worktree; no destructive history changes. Start only on registered branch with controlled lock and passing preflight, close with local and exact GitHub gates, independent review, evidence and formal READY/GO. No merge or production deployment without explicit authorization. Keep this roadmap synchronized with canonical requirements; no new requirement may be silently deferred or marked validated. No real customer data, secrets or live financial transactions in certification.
