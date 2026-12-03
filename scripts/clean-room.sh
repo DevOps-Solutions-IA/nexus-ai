@@ -3,6 +3,9 @@ set -euo pipefail
 
 repository_root="$(git rev-parse --show-toplevel)"
 cd "$repository_root"
+
+# Install and verify the pinned ARM64 emulator before any fixture build or test.
+bash scripts/prepare-arm64-emulation.sh
 rm -rf .venv .pytest_cache .mypy_cache .ruff_cache .coverage
 
 runtime_dsn='postgresql+asyncpg://nexus_runtime:local-runtime-only@127.0.0.1:15432/nexus_local'
@@ -38,7 +41,6 @@ docker build --pull -t nexus-ai:clean-room . \
 test "$(docker image inspect nexus-ai:clean-room --format '{{.Config.User}}')" = "65532:65532"
 
 # Multi-architecture build (no push). Needs a container-driver builder + arm64 emulation.
-docker run --privileged --rm tonistiigi/binfmt --install arm64 >/dev/null 2>&1 || true
 if docker buildx version >/dev/null 2>&1; then
   buildx() { docker buildx "$@"; }
 else
