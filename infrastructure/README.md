@@ -15,6 +15,8 @@ and deployment remain P32; no capacity or failover certification is implied.
 
 See `docs/adr/0100-sip-edge-routing-authority.md` and
 `docs/engineering/nxs-p19-sip-edge-scaling-design.md` for the P19 contract.
+The [SaaS operating model](../docs/product/saas-operating-model.md) classifies logical infrastructure, tenant boundaries, provider obligations, cost and commercial readiness gates. Physical sizing and production topology remain subject to measured evidence.
+
 Planned commercial operational controls (P24-P32), including telemetry, recovery, capacity and deployment verification: [commercial roadmap](../docs/engineering/commercial-control-plane-roadmap.md). No commercial readiness or provider activation is implied.
 
 <!-- NXS:DOC_STATUS_START -->
