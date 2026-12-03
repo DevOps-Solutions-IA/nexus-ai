@@ -41,6 +41,8 @@ Start with retrieval, tools and evals. If a measured gap remains, build a curate
 ## Dashboard: Owner AI and learning center
 Unified chat and evidence-backed daily brief; commercial/technical context, exception and approval queue, ticket inbox, recurring complaints, product backlog, knowledge revisions and candidate lessons, evaluations, model/version status, automation policies, action audit, budgets, drift/rollback and stop controls. Display which facts are verified, hypotheses, proposed actions, executed results and pending approval. No fictitious statistics, unrestricted agent tools or hidden charges. The owner should see only meaningful exceptions; actual operator workload is measured during certification. Customer-facing support remains separately scoped. Frontend is developed after backend certification.
 
+See [A10 implementation design](../engineering/preparation/A10-owner-ai-architecture.md), [evaluation cases](../engineering/preparation/A10-evaluation-cases.json) and [requirement register](../engineering/preparation/A10-owner-ai-contracts.json). All cases are proposed and NOT_RUN; no model certification.
+
 ## Phase traceability
 | Phase | Operations and learning scope |
 |---|---|
