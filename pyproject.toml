@@ -25,10 +25,10 @@ dependencies = [
   "cryptography==50.0.1",
   "pyjwt==2.15.0",
   "structlog==26.1.0",
-  "opentelemetry-api==1.44.0",
-  "opentelemetry-sdk==1.44.0",
-  "opentelemetry-exporter-otlp-proto-http==1.44.0",
-  "opentelemetry-instrumentation-fastapi==0.65b0",
+  "opentelemetry-api==1.45.3",
+  "opentelemetry-sdk==1.45.3",
+  "opentelemetry-exporter-otlp-proto-http==1.45.3",
+  "opentelemetry-instrumentation-fastapi==0.66b3",
   "tzdata==2026.3",
 ]
 
