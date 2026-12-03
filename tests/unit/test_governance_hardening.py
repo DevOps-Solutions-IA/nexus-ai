@@ -179,7 +179,11 @@ def test_certification_policy_cannot_be_weakened(lifecycle_repo, mutation):
         registry = load_json(registry_path)
         phase = next(item for item in registry["phases"] if item["id"] == "NXS-P30")
         if mutation == "remove_ancestor":
-            phase["dependencies"].remove("NXS-P22")
+            # P22 is now also required through P23. Remove every incoming edge
+            # to model an actual bypass of the required certification ancestor.
+            for item in registry["phases"]:
+                if "NXS-P22" in item["dependencies"]:
+                    item["dependencies"].remove("NXS-P22")
         else:
             phase["dependencies"].append("NXS-P30")
         write_json(registry_path, registry)
@@ -278,3 +282,21 @@ def test_historical_readiness_preserved_and_future_contracts_complete():
         }
         assert required_ids <= mandatory_ids
         assert phase_id in phases
+
+
+def test_commercial_roadmap_requires_certified_audit_and_backend_gates():
+    root = Path(__file__).parents[2]
+    phases = registry_phases(root)
+    requirements = {r["id"]: r for r in load_json(root / ".nxs/requirements.json")["requirements"]}
+    expected = {i: "NXS-P23" for i in range(1, 8)}
+    expected.update({i: f"NXS-P{i + 16}" for i in range(8, 17)})
+    for number, phase in expected.items():
+        requirement = requirements[f"NXS-COM-{number:03d}"]
+        assert requirement["mandatory"] and requirement["target_phase"] == phase
+        for dep in requirement["dependencies"]:
+            owner = requirements[dep]["target_phase"]
+            assert owner == phase or owner in dependency_closure(phases, phase)
+    assert "NXS-P22" in dependency_closure(phases, "NXS-P23")
+    assert "NXS-P23" in dependency_closure(phases, "NXS-P24")
+    assert "NXS-COM-014" in requirements["NXS-CERT-002"]["dependencies"]
+    assert "NXS-P23" in dependency_closure(phases, "NXS-P30")

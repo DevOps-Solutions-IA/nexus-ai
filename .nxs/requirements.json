@@ -2023,7 +2023,7 @@
       "id": "NXS-METER-001",
       "category": "METERING",
       "title": "Durable usage metering",
-      "description": "Durable tenant-scoped usage receipts from registered subsystem authorities, bounded and idempotent across retries and ambiguous outcomes.",
+      "description": "Durable tenant-scoped usage receipts from registered subsystem authorities, bounded and idempotent across retries and ambiguous outcomes. Meter registered provider-confirmed quantities such as model input/output tokens, voice/telephony duration, messaging events and other defined resources; retain provenance, unit, period and reconciliation state, distinguishing estimates from confirmed usage.",
       "mandatory": true,
       "status": "PLANNED",
       "target_phase": "NXS-P23",
@@ -2038,7 +2038,7 @@
       "id": "NXS-COST-001",
       "category": "COST",
       "title": "Deterministic/versioned cost attribution",
-      "description": "Immutable versioned rate definitions and deterministic currency/unit-aware cost attribution bind durable usage to exact revisions without model authority.",
+      "description": "Immutable versioned rate definitions and deterministic currency/unit-aware cost attribution bind durable usage to exact revisions without model authority. Separate actual provider cost from customer prices; record effective rates, provider/model/channel/destination dimensions, currency and explicit conversion/rounding policy with historical reproducibility.",
       "mandatory": true,
       "status": "PLANNED",
       "target_phase": "NXS-P23",
@@ -2241,7 +2241,8 @@
       "dependencies": [
         "NXS-CERT-001",
         "NXS-AGENT-002",
-        "NXS-RES-003"
+        "NXS-RES-003",
+        "NXS-COM-014"
       ],
       "implementation_evidence": [],
       "validation_evidence": []
@@ -2285,6 +2286,250 @@
       "target_phase": "NXS-P32",
       "dependencies": [
         "NXS-DEPLOY-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-001",
+      "category": "COMMERCIAL",
+      "title": "Versioned commercial catalog",
+      "description": "Create dynamic immutable published plan and price revisions; effective dates, currency, billing interval, included entitlements, add-ons, discounts and negotiated contracts. Starter, Business, Enterprise and White Label are configurable examples, never hard-coded product tiers. Preserve historical pricing and audit privileged changes.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COST-001",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-002",
+      "category": "COMMERCIAL",
+      "title": "Organization subscription lifecycle",
+      "description": "Bind organizations to exact plan revisions and effective periods; explicit activation, renewal, upgrade, downgrade, suspension, cancellation and reactivation. Define proration, grace periods, and scheduled transitions; preserve existing data and historic invoices, never silently delete resources on downgrade.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-001",
+        "NXS-TENANT-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-003",
+      "category": "COMMERCIAL",
+      "title": "Server-side entitlements and resource quotas",
+      "description": "Enforce registered capabilities and durable organization limits for agents, users, workflows, channels, lines, integrations and permitted API features at authoritative operation boundaries, including workers and API bypass attempts. Atomic reservation and concurrency-safe admission; RBAC and entitlements are separate mandatory checks. Security and tenant isolation cannot be sold as optional features.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-AUTH-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-004",
+      "category": "COMMERCIAL",
+      "title": "Usage budgets and overage controls",
+      "description": "Versioned included allowances, spend caps, configurable 80/90/100 percent alerts, authorized top-ups and overage policies. Reserve, settle, reconcile and expire usage without duplicate charges; handle unknown or ambiguous external cost conservatively, with explicit suspension and recovery policies.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-003",
+        "NXS-METER-001",
+        "NXS-COST-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-005",
+      "category": "COMMERCIAL",
+      "title": "Billing ledger and payment reconciliation",
+      "description": "Separate provider cost from customer charge, subscription, usage, discounts, credits and adjustments; immutable invoice and payment ledger, deterministic currency rounding and proration, idempotent authenticated payment-event reconciliation. Provide sandbox/provider-neutral payment adapter and manual reconciliation; live payment processor, taxes and statutory electronic invoicing require separately approved jurisdiction/provider configuration. No live money movement during tests.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-006",
+      "category": "COMMERCIAL",
+      "title": "Scoped partner and White Label administration",
+      "description": "Model partner relationships, delegated administration, allowed organizations, reseller contracts, negotiated prices and branding metadata. Each customer remains a separate tenant and retains cell-placement boundaries. No implicit cross-tenant access, inherited superuser, or access to customer content; revoke delegation and audit every privileged action.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-007",
+      "category": "COMMERCIAL",
+      "title": "Commercial control-plane API contracts",
+      "description": "Provide versioned bounded APIs for platform commercial administrators, Organization Owner and delegated Partner: organizations, plans, subscriptions, quotas, usage, invoices, payments, discounts, partner margins and audit views. Platform aggregate costs/revenue must be role-scoped with minimal exposure, distinct from tenant data. Stable documented contracts and pagination; no visual frontend in this phase.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-005",
+        "NXS-COM-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-008",
+      "category": "OBSERVABILITY",
+      "title": "Commercial telemetry and reconciliation alerts",
+      "description": "Monitor receipt lag, duplicate/conflicting events, quota reservations, budget thresholds, billing reconciliation, cost and revenue aggregates, subscription lifecycle and payment adapter health. Bounded cardinality, privacy-safe traces, defined SLOs and alert routing; no customer payloads or secrets in telemetry.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-COM-007",
+        "NXS-OBS-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-009",
+      "category": "RESILIENCE",
+      "title": "Commercial recovery and exactly-once logical effects",
+      "description": "Recover interrupted meter ingestion, quota reservations, renewals, invoice finalization, payment callbacks and provider ambiguity with durable identity, fencing and reconciliation. Never double bill or blindly retry external financial effects; define bounded degraded mode and fail-closed authorization.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-COM-008",
+        "NXS-RES-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-010",
+      "category": "DISASTER_RECOVERY",
+      "title": "Commercial data backup and reconciliation",
+      "description": "Restore plan revisions, subscriptions, usage, entitlements, ledger, payment reconciliation and partner delegations consistently; verify financial balances, receipts and immutable audit history against declared RPO/RTO. Test encrypted backups and safe replay without duplicate charges.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-COM-009",
+        "NXS-DR-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-011",
+      "category": "SECURITY",
+      "title": "Commercial authority and fraud-resistance certification",
+      "description": "Certify platform/tenant/partner authority, forced RLS, least privilege, price/discount tamper resistance, webhook authenticity and replay resistance, concurrency-safe quotas, privacy and credential isolation. No model-generated price or authorization; segregate approvals for financial adjustments.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-COM-009",
+        "NXS-SEC-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-012",
+      "category": "CAPACITY",
+      "title": "Commercial capacity and noisy-neighbor envelope",
+      "description": "Measure concurrent metering, entitlement decisions, reservations, billing runs and partner queries across certified cells; demonstrate bounded latency, throughput, fairness and correctness at declared resource and plan envelopes. Commercial plans cannot promise unmeasured capacity.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-COM-008",
+        "NXS-CAP-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-013",
+      "category": "CERTIFICATION",
+      "title": "Commercial fault-injection and recovery",
+      "description": "Inject duplicate/delayed/out-of-order events, provider outages, cell and database failure, crashes at reservation/settlement and invoice/payment boundaries. Prove no unauthorized access, lost committed ledger events, double charge or unsafe replay, and measured recovery against objectives.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-COM-010",
+        "NXS-COM-012",
+        "NXS-FAILOVER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-014",
+      "category": "CERTIFICATION",
+      "title": "Commercial backend production-readiness",
+      "description": "Bind complete commercial acceptance, tenant and partner isolation, contract tests, pricing reproducibility, reconciliation, security, load and recovery to exact certified commit. All mandatory commercial requirements validated; no frontend, statutory invoicing or live provider certification implied.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-COM-007",
+        "NXS-COM-011",
+        "NXS-COM-013",
+        "NXS-CERT-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-015",
+      "category": "RELEASE",
+      "title": "Commercial release and operator documentation",
+      "description": "Include versioned API contracts, migrations, configuration schemas, operator guides, sandbox onboarding, reconciliation and rollback runbooks in immutable release. Preserve historical price and ledger semantics across upgrades; no embedded credentials or fictitious production plans.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-COM-014",
+        "NXS-RELEASE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-016",
+      "category": "DEPLOYMENT",
+      "title": "Commercial deployment and operational verification",
+      "description": "Verify actual deployment with authorized synthetic organizations and sandbox payment flows, usage limits, reconciliation, partner access, audit and alerts. Real customer charging and live provider activation require explicit authorization and applicable jurisdiction/provider compliance, separately verified. Document rollback and financial continuity.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-COM-015",
+        "NXS-DEPLOY-002"
       ],
       "implementation_evidence": [],
       "validation_evidence": []

@@ -340,6 +340,8 @@ P32 Production Deployment
 
 Frontend development follows backend certification.
 
+Planned commercial control-plane scope (P23-P32) and future role-specific frontend panels: [commercial implementation roadmap](docs/engineering/commercial-control-plane-roadmap.md) and [ADR-0104](docs/adr/0104-commercial-control-plane-roadmap.md). This is planning only, not implemented functionality.
+
 ## Project maturity
 
 Nexus AI is under active development and is not production-deployed. Canonical `main` at `b605fcad98cba09cf44a9d12769803f3e7142e38` contains product phases through NXS-P21 READY/GO and subsequent governance hardening. P21 merged through PR #48 at `53149934906d0d243cb3f593efc8a5bbf74bd793`, with successful exact-merge CI/Security, and binds audited implementation `856bd14efe9f5394cd59fe882e89719d4bd428cf`. P22 is BUILDING/PENDING on its separate implementation branch, not validated or merged; this reconciliation is pending review. Historical implementation, closure and corrective evidence remains preserved. P18/P19/P20/P21 correctness certification does not certify capacity, automatic failover, cross-Cell relocation or deployment. P21 does not claim legal or regulatory certification. Cell architecture does not establish production readiness.

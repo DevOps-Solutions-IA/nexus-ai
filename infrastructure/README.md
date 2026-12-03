@@ -15,6 +15,8 @@ and deployment remain P32; no capacity or failover certification is implied.
 
 See `docs/adr/0100-sip-edge-routing-authority.md` and
 `docs/engineering/nxs-p19-sip-edge-scaling-design.md` for the P19 contract.
+Planned commercial operational controls (P24-P32), including telemetry, recovery, capacity and deployment verification: [commercial roadmap](../docs/engineering/commercial-control-plane-roadmap.md). No commercial readiness or provider activation is implied.
+
 <!-- NXS:DOC_STATUS_START -->
 > Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
 
