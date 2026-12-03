@@ -203,3 +203,56 @@ def test_reseal_rejects_unrelated_regression_reference(lifecycle_repo, seed_evid
     with pytest.raises(ControlError, match="regression gate source mismatch"):
         record_matrix(lifecycle_repo, "NXS-P01")
     assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+@pytest.mark.parametrize("gate", ["docker_build", "non_root_runtime", "container_scan"])
+def test_reseal_rejects_unrelated_container_reference(
+    lifecycle_repo, seed_evidence, commit_all, checkout, gate
+):
+    from scripts.nxs_close.__main__ import close
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    # P03 is the first real manifest with all three image controls.
+    for phase, branch in (
+        ("NXS-P01", "feat/nxs-p01-backend-core"),
+        ("NXS-P02", "feat/nxs-p02-tenancy"),
+    ):
+        checkout(branch)
+        start(phase, "codex", root=lifecycle_repo)
+        transition(phase, "VALIDATING", root=lifecycle_repo)
+        candidate = commit_all(f"implementation {phase}")
+        seed_evidence(phase)
+        close(phase, candidate, root=lifecycle_repo)
+    phase = "NXS-P03"
+    checkout("feat/nxs-p03-security-auth")
+    start(phase, "codex", root=lifecycle_repo)
+    transition(phase, "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation P03")
+    seed_evidence(phase)
+    directory = lifecycle_repo / ".nxs/evidence" / phase
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"][gate]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="container gate source mismatch"):
+        record_matrix(lifecycle_repo, phase)
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_requires_both_architectures(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "container-qualification.json"
+    receipt = load_json(path)
+    receipt["architectures"].pop("arm64")
+    write_json(path, receipt)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="both container architectures required"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before

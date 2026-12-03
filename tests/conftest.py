@@ -526,6 +526,74 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
         )
         gate_sources["secret_scan"] = SECRET_RECEIPT
         gate_sources["regression"] = f"{prefix}/regression-verification.json"
+        from scripts.nxs_control.container_producer import (
+            GATES as CONTAINER_GATES,
+        )
+        from scripts.nxs_control.container_producer import (
+            MACHINES,
+            MULTIARCH_RECEIPT,
+        )
+        from scripts.nxs_control.container_producer import (
+            _commands as container_commands,
+        )
+        from scripts.nxs_control.container_producer import (
+            _identity as container_identity,
+        )
+
+        container_refs = {}
+        for arch, machine in MACHINES.items():
+            container_prefix = f"runs/container-{arch}-synthetic"
+            container_directory = directory / container_prefix
+            container_directory.mkdir(parents=True, exist_ok=True)
+            image = "sha256:" + ("a" if arch == "amd64" else "b") * 64
+            tag = container_identity(candidate, arch, "synthetic")
+            container_outputs = [
+                "SYNTHETIC_BUILD",
+                json.dumps(
+                    {
+                        "Id": image,
+                        "Architecture": arch,
+                        "Os": "linux",
+                        "Config": {"User": "65532:65532"},
+                    }
+                ),
+                f"{machine} 65532 65532",
+                json.dumps(
+                    {
+                        "Metadata": {"ImageID": image},
+                        "ArtifactType": "container_image",
+                        "Results": [
+                            {"Class": "os-pkgs", "Type": "wolfi"},
+                            {"Class": "lang-pkgs", "Type": "python-pkg"},
+                        ],
+                    }
+                ),
+            ]
+            container_rows = []
+            for i, (command, output) in enumerate(
+                zip(container_commands(tag, arch, image), container_outputs, strict=True)
+            ):
+                logs = {}
+                for stream in ("stdout", "stderr"):
+                    name = f"{i}.{stream}.log"
+                    raw = output.encode() if stream == "stdout" else b""
+                    (container_directory / name).write_bytes(raw)
+                    logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                container_rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+            _write(
+                container_directory / "receipt.json",
+                {
+                    **base,
+                    "architecture": arch,
+                    "run_id": "synthetic",
+                    "image": image,
+                    "tag": tag,
+                    "commands": container_rows,
+                },
+            )
+            container_refs[arch] = f"{container_prefix}/receipt.json"
+        _write(directory / MULTIARCH_RECEIPT, {**base, "architectures": container_refs})
+        gate_sources.update(dict.fromkeys(CONTAINER_GATES, MULTIARCH_RECEIPT))
         assessment = {
             **base,
             "assessments": {

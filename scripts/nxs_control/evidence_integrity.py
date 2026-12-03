@@ -174,6 +174,14 @@ def collect_digests(
         if ref not in assessment["assessments"]["regression"]["evidence_sources"]:
             raise ControlError("regression gate source mismatch")
         producer_digests.update(verify_archived_regression(directory, prefix, phase, candidate))
+    from scripts.nxs_control.container_producer import GATES as CONTAINER_GATES
+    from scripts.nxs_control.container_producer import MULTIARCH_RECEIPT, verify_multiarch
+
+    for gate in set(gates) & CONTAINER_GATES:
+        if MULTIARCH_RECEIPT not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"container gate source mismatch: {gate}")
+    if set(gates) & CONTAINER_GATES:
+        producer_digests.update(verify_multiarch(directory, phase, candidate))
     names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()
