@@ -163,26 +163,41 @@ def test_nested_cooperating_command_holds_lease(lifecycle_repo):
     from scripts.nxs_control.worker_custody import run_worker_command
 
     source = Path(__file__).resolve().parents[2]
+    # Start the real Python children in the source checkout, while retaining
+    # the independent fixture repository as the lease scope. Coverage's
+    # relative omit patterns are resolved at interpreter startup.
     grandchild = (
         "import sys; from pathlib import Path; "
         "sys.path.insert(0,sys.argv[1]); "
         "from scripts.nxs_control.worker_custody import "
         "repository_worker_lease,CustodyBlocked; "
-        "root=Path(sys.argv[2]); "
+        "root=Path(sys.argv[2]); assert Path.cwd()==Path(sys.argv[1]); "
         "exec('try:\\n with repository_worker_lease(root,exclusive=True): pass"
         '\\nexcept CustodyBlocked: print("BLOCKED")'
         '\\nelse: raise AssertionError("lease missing")\')'
     )
     child = (
         "import sys; from pathlib import Path; sys.path.insert(0,sys.argv[1]); "
+        "assert Path.cwd()==Path(sys.argv[1]); "
         "from scripts.nxs_control.worker_custody import run_worker_command; "
         "r=run_worker_command(Path(sys.argv[2]),"
-        "(sys.executable,'-c',sys.argv[3],sys.argv[1],sys.argv[2]),timeout=10); "
+        "('/usr/bin/env','-C',sys.argv[1],sys.executable,'-c',"
+        "sys.argv[3],sys.argv[1],sys.argv[2]),timeout=10); "
         "print(r.stdout); sys.exit(r.returncode)"
     )
     result = run_worker_command(
         lifecycle_repo,
-        (sys.executable, "-c", child, str(source), str(lifecycle_repo), grandchild),
+        (
+            "/usr/bin/env",
+            "-C",
+            str(source),
+            sys.executable,
+            "-c",
+            child,
+            str(source),
+            str(lifecycle_repo),
+            grandchild,
+        ),
         timeout=15,
     )
     assert result.returncode == 0, result.stderr
