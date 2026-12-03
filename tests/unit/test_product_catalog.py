@@ -53,3 +53,52 @@ def test_saas_product_dossier_is_discoverable():
         "capability-catalog.json",
     ):
         assert (ROOT / "docs/product" / file).is_file()
+
+
+def test_international_market_candidates_do_not_grant_activation():
+    data = json.loads((ROOT / "docs/product/market-candidates.json").read_text())
+    requirements = {
+        r["id"]: r
+        for r in json.loads((ROOT / ".nxs/requirements.json").read_text())["requirements"]
+    }
+    assert {m["country"] for m in data["markets"]} == {"CO", "MX", "CL", "PE", "ES", "US", "AE"}
+    assert len(data["markets"]) == 7
+    for market in data["markets"]:
+        assert market["status"] == "DISABLED_PENDING_REVIEW"
+        assert market["approved_policy_revision"] is None
+        assert market["approved_release"] is None
+        assert not market["approval_evidence"]
+    owners = [23, 23, 24, 25, 26, 27, 27, 28, 29, 30, 31, 32]
+    assert set(data["requirements"]) == {f"NXS-MKT-{i:03d}" for i in range(1, 13)}
+    for number, owner in enumerate(owners, 1):
+        req = requirements[f"NXS-MKT-{number:03d}"]
+        assert req["mandatory"]
+        assert req["target_phase"] == f"NXS-P{owner:02d}"
+    assert "NXS-MKT-010" in requirements["NXS-CERT-002"]["dependencies"]
+
+
+def test_payment_planning_is_mandatory_and_bound_to_certification():
+    requirements = {
+        r["id"]: r
+        for r in json.loads((ROOT / ".nxs/requirements.json").read_text())["requirements"]
+    }
+    owners = [23, 23, 24, 25, 26, 27, 28, 29, 30, 31, 32]
+    for number, owner in enumerate(owners, 1):
+        req = requirements[f"NXS-PAY-{number:03d}"]
+        assert req["mandatory"]
+        assert req["target_phase"] == f"NXS-P{owner:02d}"
+    assert "NXS-PAY-009" in requirements["NXS-CERT-002"]["dependencies"]
+    assert (ROOT / "docs/product/payment-provider-strategy.md").is_file()
+
+
+def test_stablecoin_scope_is_planned_and_certification_bound():
+    requirements = {
+        r["id"]: r
+        for r in json.loads((ROOT / ".nxs/requirements.json").read_text())["requirements"]
+    }
+    for number, phase in enumerate([23, 27, 29, 30, 32], 1):
+        req = requirements[f"NXS-STABLE-{number:03d}"]
+        assert req["mandatory"]
+        assert req["target_phase"] == f"NXS-P{phase:02d}"
+    assert "NXS-STABLE-004" in requirements["NXS-CERT-002"]["dependencies"]
+    assert (ROOT / "docs/product/stablecoin-settlement.md").is_file()

@@ -14,5 +14,11 @@ Suggested public message (use only after the corresponding launch gates): **Auto
 - [Capability classification](capability-catalog.json): machine-readable coverage of all backend phases, canonical requirements and owning source directories. It intentionally stores no duplicated lifecycle status; evaluate against the current registry and evidence.
 - [Engineering commercial roadmap](../engineering/commercial-control-plane-roadmap.md) and [ADR-0104](../adr/0104-commercial-control-plane-roadmap.md): mandatory implementation scope P23–P32, not overwritten by product documents.
 
+- [International strategy and market admission](international-market-strategy.md): pricing hypotheses, countries, regulatory research and phase ownership; [candidate inventory](market-candidates.json) is disabled planning only.
+
+- [Payment provider research and fee recovery](payment-provider-strategy.md): country shortlist, costs, compliance and payment phase requirements.
+
+- [Direct stablecoin settlement](stablecoin-settlement.md): USDT/USDC candidates, invoice reconciliation, treasury controls and jurisdiction approval gates.
+
 ## Product governance
 Before promising a feature, consult the catalog, canonical registry, relevant requirement and exact implementation evidence. READY/GO establishes phase closure, not general commercial availability. Provider contracts, capacity, deployed release, support readiness and end-to-end acceptance remain independent conditions. P12 contract evidence is not live ElevenLabs certification; P19 laboratory SIP is not live PSTN proof. No customer frontend exists today. Commercial launch requires explicit approval and separate market, compliance and operational evidence.

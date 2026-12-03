@@ -39,6 +39,12 @@ Requirement IDs in this table carry the canonical NXS- prefix. The registry is a
 - Partner / White Label: delegated organization portfolio, brand settings, authorized subscriptions and pricing, partner commissions/margins and scoped audits; revocation and tenant isolation always apply.
 - These are separate role-specific surfaces; frontend must not implement business authority, pricing or quota logic. Future frontend plan requires accessibility, responsive design, secure sessions, RBAC and entitlement negative tests, contract compatibility, and end-to-end acceptance per role. No frontend phase has been activated or added to the 33-phase backend registry.
 
+International commercial extension NXS-MKT-001..012 is mandatory future scope, allocated by phase in [international strategy](../product/international-market-strategy.md) and [ADR-0105](../adr/0105-international-market-admission.md). P27 depends on P26 for privacy/restore evidence. All countries remain disabled until individually approved.
+
+Payment procurement, transparent fee recovery, provider compliance and approval are mandatory future scope NXS-PAY-001..011; see [payment provider strategy](../product/payment-provider-strategy.md). No gateway integration is authorized by this planning change.
+
+Optional direct stablecoin receipt for own SaaS invoices is mandatory future backend scope NXS-STABLE-001..005 (all live rails disabled); see [stablecoin strategy](../product/stablecoin-settlement.md).
+
 ## Non-negotiable lifecycle
 
 One writer per worktree; no destructive history changes. Start only on registered branch with controlled lock and passing preflight, close with local and exact GitHub gates, independent review, evidence and formal READY/GO. No merge or production deployment without explicit authorization. Keep this roadmap synchronized with canonical requirements; no new requirement may be silently deferred or marked validated. No real customer data, secrets or live financial transactions in certification.
