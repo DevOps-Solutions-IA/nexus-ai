@@ -1,0 +1,5836 @@
+{
+  "status": "STATIC_SOURCE_INVENTORY",
+  "baseline": "93fae47fb61ed1bfa79d086b4a62c2b593d82e9d",
+  "routes": [
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/model-accounts",
+      "handler": "create_model_account",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RegisterModelProviderAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProviderAccountView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/model-accounts",
+      "handler": "list_model_accounts",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[ModelProviderAccountView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/model-accounts/{account_id}",
+      "handler": "get_model_account",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProviderAccountView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/agents/model-accounts/{account_id}",
+      "handler": "update_model_account",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateModelProviderAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProviderAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/model-accounts/{account_id}/credentials",
+      "handler": "store_model_credential",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StoreModelCredentialRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "None"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/model-profiles",
+      "handler": "create_model_profile",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateModelProfileRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProfileView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/model-profiles",
+      "handler": "list_model_profiles",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[ModelProfileView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/model-profiles/{profile_id}",
+      "handler": "get_model_profile",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "profile_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProfileView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/agents/model-profiles/{profile_id}",
+      "handler": "update_model_profile",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "profile_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateModelProfileRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ModelProfileView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents",
+      "handler": "create_agent",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateAgentRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents",
+      "handler": "list_agents",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[AgentView]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/sessions",
+      "handler": "start_session",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "StartAgentSessionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentSessionView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/sessions",
+      "handler": "list_sessions",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "agent_id",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[AgentSessionView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/sessions/{session_id}",
+      "handler": "get_session",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentSessionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/sessions/{session_id}/turns",
+      "handler": "submit_turn",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SubmitTurnRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentResponse"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/sessions/{session_id}/turns",
+      "handler": "list_turns",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[AgentTurnView]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/sessions/{session_id}/stop",
+      "handler": "stop_session",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StopAgentSessionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentSessionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/agents/sessions/{session_id}/cancel",
+      "handler": "cancel_session",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentSessionView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/agents/{agent_id}",
+      "handler": "get_agent",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/agents/{agent_id}",
+      "handler": "update_agent",
+      "source": "src/nexus_ai/api/agents.py",
+      "router": "agents_router",
+      "parameters": [
+        {
+          "name": "agent_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateAgentRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "AiConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/records",
+      "handler": "records",
+      "source": "src/nexus_ai/api/audit.py",
+      "router": "audit_router",
+      "parameters": [
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "query",
+          "annotation": "Annotated[AuditQuery, Query()]"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/records/{identity}",
+      "handler": "record",
+      "source": "src/nexus_ai/api/audit.py",
+      "router": "audit_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/audit/verify",
+      "handler": "verify",
+      "source": "src/nexus_ai/api/audit.py",
+      "router": "audit_router",
+      "parameters": [
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "start",
+          "annotation": "Annotated[int, Query(ge=1, le=2 ** 63 - 1001)]"
+        },
+        {
+          "name": "limit",
+          "annotation": "Annotated[int, Query(ge=1, le=1000)]"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/login",
+      "handler": "login",
+      "source": "src/nexus_ai/api/auth.py",
+      "router": "auth_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "LoginRequest"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, object]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/refresh",
+      "handler": "refresh",
+      "source": "src/nexus_ai/api/auth.py",
+      "router": "auth_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RefreshRequest"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, object]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/auth/logout",
+      "handler": "logout",
+      "source": "src/nexus_ai/api/auth.py",
+      "router": "auth_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "LogoutRequest"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/me",
+      "handler": "me",
+      "source": "src/nexus_ai/api/auth.py",
+      "router": "auth_router",
+      "parameters": [
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "SessionView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/auth/memberships",
+      "handler": "memberships",
+      "source": "src/nexus_ai/api/auth.py",
+      "router": "auth_router",
+      "parameters": [
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "list[MembershipView]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns",
+      "handler": "create_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateCampaignRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns",
+      "handler": "list_campaigns",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[Campaign]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}",
+      "handler": "get_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/campaigns/{campaign_id}",
+      "handler": "update_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateCampaignRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/prepare",
+      "handler": "prepare_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/schedule",
+      "handler": "schedule_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ScheduleCampaignRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/start",
+      "handler": "start_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "metadata",
+          "annotation": "RequestMetadataDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CampaignRun"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/pause",
+      "handler": "pause_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/resume",
+      "handler": "resume_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaigns/{campaign_id}/cancel",
+      "handler": "cancel_campaign",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Campaign"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}/audience",
+      "handler": "campaign_audience",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[CampaignRecipient]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}/recipients",
+      "handler": "campaign_audience",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[CampaignRecipient]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}/runs",
+      "handler": "campaign_runs",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[CampaignRun]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/campaigns/{campaign_id}/transitions",
+      "handler": "campaign_transitions",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "campaign_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[CampaignTransition]"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/campaign-contact-preferences",
+      "handler": "set_campaign_contact_preference",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "ContactPreferenceRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, int]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/campaign-suppressions",
+      "handler": "create_campaign_suppression",
+      "source": "src/nexus_ai/api/campaigns.py",
+      "router": "campaigns_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "SuppressionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CampaignConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, int]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cells",
+      "handler": "register_cell",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RegisterCellRequest"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CellView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cells",
+      "handler": "list_cells",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "Annotated[int, Query(ge=1, le=100)]"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[CellView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cells/{cell_id}",
+      "handler": "inspect_cell",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "cell_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CellView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cells/retire",
+      "handler": "retire_cell",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RetireCellRequest"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CellView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/cell-placement/current",
+      "handler": "inspect_placement",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "PlacementSnapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/cell-placement/current",
+      "handler": "mutate_placement",
+      "source": "src/nexus_ai/api/cells.py",
+      "router": "cells_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "PlacementMutation"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "PlacementSnapshot"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/policies",
+      "handler": "create_policy",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "PolicyInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/policies/{identity}/activate",
+      "handler": "activate_policy",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/policies/{identity}/retire",
+      "handler": "retire_policy",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/holds",
+      "handler": "create_hold",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "HoldInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/holds/{identity}/release",
+      "handler": "release_hold",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/requests",
+      "handler": "create_request",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "SubjectRequestInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/compliance/requests",
+      "handler": "list_requests",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "after",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "limit",
+          "annotation": "Annotated[int, Query(ge=1, le=100)]"
+        }
+      ],
+      "return_annotation": "list[dict[str, Any]]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/compliance/requests/{identity}",
+      "handler": "get_request",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/requests/{identity}/verify",
+      "handler": "verify_request",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "VerificationInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/requests/{identity}/plan",
+      "handler": "plan_request",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/requests/{identity}/decisions/{decision}",
+      "handler": "end_request",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "decision",
+          "annotation": "Literal['DENIED', 'CANCELLED', 'EXPIRED']"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/retention/evaluate",
+      "handler": "evaluate_retention",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RetentionInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/plans/{identity}/approve",
+      "handler": "approve",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ApprovalInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/plans/{identity}/claim",
+      "handler": "claim",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ClaimInput"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/compliance/plans/{identity}/execute",
+      "handler": "execute",
+      "source": "src/nexus_ai/api/compliance.py",
+      "router": "compliance_router",
+      "parameters": [
+        {
+          "name": "identity",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ExecutionFence"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/conversations",
+      "handler": "open_conversation",
+      "source": "src/nexus_ai/api/conversations.py",
+      "router": "conversations_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateConversationRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ConversationCreateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/conversations/{conversation_id}",
+      "handler": "read_conversation",
+      "source": "src/nexus_ai/api/conversations.py",
+      "router": "conversations_router",
+      "parameters": [
+        {
+          "name": "conversation_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ConversationReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ConversationView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/conversations/{conversation_id}/close",
+      "handler": "close_conversation",
+      "source": "src/nexus_ai/api/conversations.py",
+      "router": "conversations_router",
+      "parameters": [
+        {
+          "name": "conversation_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ConversationCloseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ConversationView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/customers",
+      "handler": "create_customer",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateCustomerRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CustomerCreateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customers/{customer_id}",
+      "handler": "read_customer",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "customer_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CustomerReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CustomerView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customers",
+      "handler": "resolve_customer",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CustomerReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "identity_type",
+          "annotation": "str"
+        },
+        {
+          "name": "identity",
+          "annotation": "str"
+        }
+      ],
+      "return_annotation": "list[CustomerView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customers/{customer_id}/identities",
+      "handler": "list_customer_identities",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "customer_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CustomerReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "list[CustomerIdentityView]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/customers/{customer_id}/identities",
+      "handler": "link_customer_identity",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "customer_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "LinkIdentityRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "CustomerIdentityLinkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CustomerIdentityView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customers/{customer_id}/conversations",
+      "handler": "list_customer_conversations",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "customer_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ConversationReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[ConversationView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/customers/{customer_id}/timeline",
+      "handler": "read_customer_timeline",
+      "source": "src/nexus_ai/api/customers.py",
+      "router": "customers_router",
+      "parameters": [
+        {
+          "name": "customer_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TimelineReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "after_occurred_at",
+          "annotation": "dt.datetime | None"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[TimelineActivityView]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-queues",
+      "handler": "create_queue",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateQueueRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanQueue"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-queues",
+      "handler": "list_queues",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[HumanQueue]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-queues/{queue_id}",
+      "handler": "get_queue",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "queue_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanQueue"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/human-queues/{queue_id}",
+      "handler": "update_queue",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "queue_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateQueueRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanQueue"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/human-agents/me/presence",
+      "handler": "set_my_presence",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "SetPresenceRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentPresence"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/human-agents/{agent_user_id}/presence",
+      "handler": "set_agent_presence",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "agent_user_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SetPresenceRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanSuperviseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "AgentPresence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-agents/presence",
+      "handler": "list_presence",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[AgentPresence]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-work-items",
+      "handler": "queue_work",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "QueueHumanWorkRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-work-items",
+      "handler": "list_work",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "queue_id",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[HumanWorkItem]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-work-items/{work_item_id}",
+      "handler": "get_work",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "work_item_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-work-items/claim",
+      "handler": "claim_work",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "ClaimWorkRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ClaimResult"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/accept",
+      "handler": "accept",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "AssignmentActionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/complete",
+      "handler": "complete",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "AssignmentActionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/transfer/queue",
+      "handler": "transfer_queue",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "TransferToQueueRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/transfer/agent",
+      "handler": "transfer_agent",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "TransferToAgentRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ClaimResult"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/supervisor-release",
+      "handler": "supervisor_release",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SupervisorActionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanSuperviseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/supervisor-transfer/agent",
+      "handler": "supervisor_transfer_agent",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SupervisorTransferToAgentRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanSuperviseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ClaimResult"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-work-items/{work_item_id}/cancel",
+      "handler": "cancel_work",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "work_item_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SupervisorActionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanSuperviseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "HumanWorkItem"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/return-to-ai",
+      "handler": "return_to_ai",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ReturnToAiRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ConversationOwnership"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/messages",
+      "handler": "send_message",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "HumanSendRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ActionAuthorization"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/human-assignments/{assignment_id}/copilot",
+      "handler": "copilot",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "assignment_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "CopilotRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanWorkDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CopilotSuggestion"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-assignments",
+      "handler": "list_assignments",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[HumanAssignment]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/conversations/{conversation_id}/ownership",
+      "handler": "ownership",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "conversation_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ConversationOwnership"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/human-entities/{entity_id}/transitions",
+      "handler": "transitions",
+      "source": "src/nexus_ai/api/humans.py",
+      "router": "humans_router",
+      "parameters": [
+        {
+          "name": "entity_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "HumanReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[HumanTransition]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations",
+      "handler": "create_integration",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateIntegrationRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationCreateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations",
+      "handler": "list_integrations",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[IntegrationView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/{integration_id}",
+      "handler": "get_integration",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/integrations/{integration_id}",
+      "handler": "update_integration",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateIntegrationRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationUpdateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/enable",
+      "handler": "enable_integration",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationDisableDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/disable",
+      "handler": "disable_integration",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationDisableDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/integrations/{integration_id}/operations",
+      "handler": "list_operations",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "list[IntegrationOperationView]"
+    },
+    {
+      "method": "PUT",
+      "path": "/api/v1/integrations/{integration_id}/operations",
+      "handler": "set_operation",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SetOperationRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationOperationManageDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IntegrationOperationView"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/integrations/{integration_id}/operations/{operation_key}",
+      "handler": "remove_operation",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "operation_key",
+          "annotation": "str"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationOperationManageDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/credentials",
+      "handler": "store_credential",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StoreCredentialRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationCredentialManageDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/integrations/{integration_id}/credentials/{credential_ref}",
+      "handler": "delete_credential",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "credential_ref",
+          "annotation": "str"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationCredentialManageDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/execute",
+      "handler": "execute_operation",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ExecutionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Any"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/test",
+      "handler": "test_operation",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "ExecutionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationTestDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Any"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/openapi/import",
+      "handler": "import_openapi",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationCreateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "OpenApiImportView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/{integration_id}/webhooks",
+      "handler": "register_webhook",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "integration_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "RegisterWebhookRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "IntegrationWebhookManageDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WebhookEndpointView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/integrations/webhooks/{token}",
+      "handler": "receive_webhook",
+      "source": "src/nexus_ai/api/integrations.py",
+      "router": "integrations_router",
+      "parameters": [
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messaging/accounts",
+      "handler": "create_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessagingAccountView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/messaging/accounts",
+      "handler": "list_accounts",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[MessagingAccountView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/messaging/accounts/{account_id}",
+      "handler": "get_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessagingAccountView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/messaging/accounts/{account_id}",
+      "handler": "update_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessagingAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messaging/accounts/{account_id}/enable",
+      "handler": "enable_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessagingAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messaging/accounts/{account_id}/disable",
+      "handler": "disable_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessagingAccountView"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/messaging/accounts/{account_id}",
+      "handler": "delete_account",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messaging/accounts/{account_id}/credentials",
+      "handler": "store_account_credential",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StoreAccountCredentialRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/messaging/accounts/{account_id}/credentials",
+      "handler": "delete_account_credential",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingManageAccountsDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/messaging/messages",
+      "handler": "send_message",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "SendMessageRequest"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingSendDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessageView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/messaging/messages/{message_id}",
+      "handler": "get_message",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "message_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "MessageView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/messaging/messages",
+      "handler": "list_messages",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "MessagingReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "conversation_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[MessageView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks/messaging/{provider}/{token}",
+      "handler": "receive_webhook_challenge",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_webhooks_router",
+      "parameters": [
+        {
+          "name": "provider",
+          "annotation": "str"
+        },
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Any"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/messaging/{provider}/{token}",
+      "handler": "receive_webhook",
+      "source": "src/nexus_ai/api/messaging.py",
+      "router": "messaging_webhooks_router",
+      "parameters": [
+        {
+          "name": "provider",
+          "annotation": "str"
+        },
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/organizations/current",
+      "handler": "read_current_organization",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OrgReadDep"
+        },
+        {
+          "name": "service",
+          "annotation": "OrganizationServiceDep"
+        }
+      ],
+      "return_annotation": "OrganizationView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/organizations/current",
+      "handler": "update_current_organization",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "OrganizationProfileUpdate"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OrgWriteDep"
+        },
+        {
+          "name": "service",
+          "annotation": "OrganizationServiceDep"
+        }
+      ],
+      "return_annotation": "OrganizationView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/organizations",
+      "handler": "create_organization",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "OnboardingRequest"
+        },
+        {
+          "name": "principal",
+          "annotation": "LivePrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ProvisioningResult"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/organizations/current/provisioning",
+      "handler": "read_provisioning_status",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OrgProvisionReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ProvisioningStatusView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/organizations/current/settings",
+      "handler": "read_organization_settings",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OrgSettingsReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "OrganizationSettingsView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/organizations/current/dashboard-schema",
+      "handler": "read_dashboard_schema",
+      "source": "src/nexus_ai/api/organizations.py",
+      "router": "organizations_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "DashboardReadDep"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "DashboardSchema"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/otp/challenges",
+      "handler": "issue_challenge",
+      "source": "src/nexus_ai/api/otp.py",
+      "router": "otp_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "IssueOtpRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OtpIssueDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IssueOtpResult"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/otp/challenges/{challenge_id}",
+      "handler": "get_challenge",
+      "source": "src/nexus_ai/api/otp.py",
+      "router": "otp_router",
+      "parameters": [
+        {
+          "name": "challenge_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OtpReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "OtpChallengeView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/otp/challenges/{challenge_id}/verify",
+      "handler": "verify_challenge",
+      "source": "src/nexus_ai/api/otp.py",
+      "router": "otp_router",
+      "parameters": [
+        {
+          "name": "challenge_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "VerifyOtpRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OtpVerifyDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VerifyOtpResult"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/otp/challenges/{challenge_id}/resend",
+      "handler": "resend_challenge",
+      "source": "src/nexus_ai/api/otp.py",
+      "router": "otp_router",
+      "parameters": [
+        {
+          "name": "challenge_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "OtpIssueDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "IssueOtpResult"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules",
+      "handler": "create_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateScheduleRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules",
+      "handler": "list_schedules",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[Schedule]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules/{schedule_id}",
+      "handler": "get_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/schedules/{schedule_id}",
+      "handler": "update_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateScheduleRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/{schedule_id}/activate",
+      "handler": "activate_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/{schedule_id}/pause",
+      "handler": "pause_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/{schedule_id}/resume",
+      "handler": "resume_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedules/{schedule_id}/cancel",
+      "handler": "cancel_schedule",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Schedule"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules/{schedule_id}/occurrences",
+      "handler": "list_occurrences",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "schedule_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[ScheduleOccurrence]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedule-occurrences/{occurrence_id}",
+      "handler": "get_occurrence",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "occurrence_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ScheduleOccurrence"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/schedule-occurrences/{occurrence_id}/cancel",
+      "handler": "cancel_occurrence",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "occurrence_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ScheduleOccurrence"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/schedules/{entity_id}/transitions",
+      "handler": "schedule_transitions",
+      "source": "src/nexus_ai/api/schedules.py",
+      "router": "schedules_router",
+      "parameters": [
+        {
+          "name": "entity_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ScheduleReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[ScheduleTransition]"
+    },
+    {
+      "method": "GET",
+      "path": "/health/live",
+      "handler": "liveness",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "probes_router",
+      "parameters": [],
+      "return_annotation": "LivenessResponse"
+    },
+    {
+      "method": "GET",
+      "path": "/health/ready",
+      "handler": "readiness",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "probes_router",
+      "parameters": [
+        {
+          "name": "report",
+          "annotation": "ReadinessDep"
+        },
+        {
+          "name": "response",
+          "annotation": "Response"
+        }
+      ],
+      "return_annotation": "ReadinessResponse"
+    },
+    {
+      "method": "GET",
+      "path": "/health",
+      "handler": "legacy_health",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "probes_router",
+      "parameters": [],
+      "return_annotation": "LegacyHealthResponse"
+    },
+    {
+      "method": "GET",
+      "path": "/version",
+      "handler": "legacy_version",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "probes_router",
+      "parameters": [
+        {
+          "name": "settings",
+          "annotation": "BootstrapSettingsDep"
+        }
+      ],
+      "return_annotation": "LegacyVersionResponse"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/version",
+      "handler": "service_version",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "system_router",
+      "parameters": [
+        {
+          "name": "metadata",
+          "annotation": "MetadataDep"
+        }
+      ],
+      "return_annotation": "ServiceMetadata"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/system/health",
+      "handler": "system_health",
+      "source": "src/nexus_ai/api/system.py",
+      "router": "system_router",
+      "parameters": [
+        {
+          "name": "report",
+          "annotation": "ReadinessDep"
+        },
+        {
+          "name": "response",
+          "annotation": "Response"
+        }
+      ],
+      "return_annotation": "ReadinessResponse"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/accounts",
+      "handler": "create_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "TelephonyAccountView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/accounts",
+      "handler": "list_accounts",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[TelephonyAccountView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/accounts/{account_id}",
+      "handler": "get_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "TelephonyAccountView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/telephony/accounts/{account_id}",
+      "handler": "update_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "TelephonyAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/accounts/{account_id}/disable",
+      "handler": "disable_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "TelephonyAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/accounts/{account_id}/enable",
+      "handler": "enable_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "TelephonyAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/accounts/{account_id}/credentials",
+      "handler": "store_account_credential",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StoreAccountCredentialRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/telephony/accounts/{account_id}",
+      "handler": "delete_account",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/numbers",
+      "handler": "register_number",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RegisterPhoneNumberRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "PhoneNumberView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/numbers",
+      "handler": "list_numbers",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[PhoneNumberView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/numbers/{number_id}",
+      "handler": "get_number",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "number_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "PhoneNumberView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/numbers/{number_id}/verify",
+      "handler": "verify_number",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "number_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "PhoneNumberView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/calls",
+      "handler": "create_call",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateCallRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyCallDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CallView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/calls",
+      "handler": "list_calls",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "account_id",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[CallView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/telephony/calls/{call_id}",
+      "handler": "get_call",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "call_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CallView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/calls/{call_id}/hangup",
+      "handler": "hangup_call",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "call_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "HangupCallRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyHangupDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "CallView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/telephony/calls/{call_id}/dtmf",
+      "handler": "send_dtmf",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_router",
+      "parameters": [
+        {
+          "name": "call_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "SendDtmfRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "TelephonyCallDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "DtmfResult"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/webhooks/telephony/{provider}/{token}",
+      "handler": "receive_webhook_challenge",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_webhooks_router",
+      "parameters": [
+        {
+          "name": "provider",
+          "annotation": "str"
+        },
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Any"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/telephony/{provider}/{token}",
+      "handler": "receive_webhook",
+      "source": "src/nexus_ai/api/telephony.py",
+      "router": "telephony_webhooks_router",
+      "parameters": [
+        {
+          "name": "provider",
+          "annotation": "str"
+        },
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tools",
+      "handler": "register_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "RegisterToolRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolCreateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ToolDefinitionView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tools",
+      "handler": "list_tools",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "after_id",
+          "annotation": "UUID | None"
+        }
+      ],
+      "return_annotation": "list[ToolDefinitionView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/tools/{tool_id}",
+      "handler": "get_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "tool_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ToolDefinitionView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/tools/{tool_id}",
+      "handler": "update_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "tool_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateToolRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolUpdateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ToolDefinitionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tools/{tool_id}/enable",
+      "handler": "enable_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "tool_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolDisableDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ToolDefinitionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tools/{tool_id}/disable",
+      "handler": "disable_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "tool_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolDisableDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "ToolDefinitionView"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/tools/{tool_id}",
+      "handler": "remove_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "tool_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolUpdateDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/tools/invoke",
+      "handler": "invoke_tool",
+      "source": "src/nexus_ai/api/tools.py",
+      "router": "tools_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "ToolInvocation"
+        },
+        {
+          "name": "principal",
+          "annotation": "PrincipalDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "ToolInvokeDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Any"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/accounts",
+      "handler": "create_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateVoiceAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProviderAccountView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/accounts",
+      "handler": "list_accounts",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[VoiceProviderAccountView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/accounts/{account_id}",
+      "handler": "get_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProviderAccountView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/voice/accounts/{account_id}",
+      "handler": "update_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateVoiceAccountRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProviderAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/accounts/{account_id}/disable",
+      "handler": "disable_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProviderAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/accounts/{account_id}/enable",
+      "handler": "enable_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProviderAccountView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/accounts/{account_id}/credentials",
+      "handler": "store_account_credential",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StoreVoiceCredentialRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "DELETE",
+      "path": "/api/v1/voice/accounts/{account_id}",
+      "handler": "delete_account",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "account_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "Response"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/profiles",
+      "handler": "create_profile",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateVoiceProfileRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProfileView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/profiles",
+      "handler": "list_profiles",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[VoiceProfileView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/profiles/{profile_id}",
+      "handler": "get_profile",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "profile_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProfileView"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/voice/profiles/{profile_id}",
+      "handler": "update_profile",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "profile_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateVoiceProfileRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProfileView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/profiles/{profile_id}/disable",
+      "handler": "disable_profile",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "profile_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceProfileView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/sessions",
+      "handler": "start_session",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "StartVoiceSessionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceSessionView"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/sessions",
+      "handler": "list_sessions",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "account_id",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "call_id",
+          "annotation": "UUID | None"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[VoiceSessionView]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/voice/sessions/{session_id}",
+      "handler": "get_session",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceSessionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/sessions/{session_id}/stop",
+      "handler": "stop_session",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "StopVoiceSessionRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceSessionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/voice/sessions/{session_id}/handoff",
+      "handler": "request_handoff",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_router",
+      "parameters": [
+        {
+          "name": "session_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "RequestHandoffRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "VoiceUseDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "VoiceSessionView"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/webhooks/voice/{provider}/{token}",
+      "handler": "receive_webhook",
+      "source": "src/nexus_ai/api/voice.py",
+      "router": "voice_webhooks_router",
+      "parameters": [
+        {
+          "name": "provider",
+          "annotation": "str"
+        },
+        {
+          "name": "token",
+          "annotation": "str"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "dict[str, Any]"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows",
+      "handler": "create_workflow",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "CreateWorkflowRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowDefinition"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflows",
+      "handler": "list_workflows",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[WorkflowDefinition]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflows/{definition_id}",
+      "handler": "get_workflow",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "definition_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowDefinition"
+    },
+    {
+      "method": "PATCH",
+      "path": "/api/v1/workflows/{definition_id}",
+      "handler": "update_workflow",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "definition_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "payload",
+          "annotation": "UpdateWorkflowRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowDefinition"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflows/{definition_id}/publish",
+      "handler": "publish_workflow",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "definition_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowConfigureDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowVersion"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflows/{definition_id}/versions",
+      "handler": "list_workflow_versions",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "definition_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[WorkflowVersion]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflows/{definition_id}/versions/{version_id}",
+      "handler": "get_workflow_version",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "definition_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "version_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowVersion"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflow-runs",
+      "handler": "start_workflow_run",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "payload",
+          "annotation": "StartWorkflowRunRequest"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowRun"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflow-runs",
+      "handler": "list_workflow_runs",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        },
+        {
+          "name": "offset",
+          "annotation": "_Offset"
+        }
+      ],
+      "return_annotation": "list[WorkflowRun]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflow-runs/{run_id}",
+      "handler": "get_workflow_run",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowRun"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflow-runs/{run_id}/pause",
+      "handler": "pause_workflow_run",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowRun"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflow-runs/{run_id}/resume",
+      "handler": "resume_workflow_run",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowRun"
+    },
+    {
+      "method": "POST",
+      "path": "/api/v1/workflow-runs/{run_id}/cancel",
+      "handler": "cancel_workflow_run",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowExecuteDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "WorkflowRun"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflow-runs/{run_id}/steps",
+      "handler": "list_workflow_run_steps",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        }
+      ],
+      "return_annotation": "list[WorkflowStepRun]"
+    },
+    {
+      "method": "GET",
+      "path": "/api/v1/workflow-runs/{run_id}/transitions",
+      "handler": "list_workflow_transitions",
+      "source": "src/nexus_ai/api/workflows.py",
+      "router": "workflows_router",
+      "parameters": [
+        {
+          "name": "run_id",
+          "annotation": "UUID"
+        },
+        {
+          "name": "context",
+          "annotation": "TenantContextDep"
+        },
+        {
+          "name": "_authorized",
+          "annotation": "WorkflowReadDep"
+        },
+        {
+          "name": "request",
+          "annotation": "Request"
+        },
+        {
+          "name": "limit",
+          "annotation": "_Limit"
+        }
+      ],
+      "return_annotation": "list[WorkflowTransition]"
+    }
+  ]
+}
