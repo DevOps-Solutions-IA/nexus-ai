@@ -5,7 +5,9 @@ import uuid
 
 import pytest
 from sqlalchemy import func, select, text
+from sqlalchemy.dialects.postgresql import Insert
 from sqlalchemy.exc import DBAPIError
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus_ai.compliance.contracts import (
     ApprovalInput,
@@ -19,7 +21,13 @@ from nexus_ai.compliance.contracts import (
     SubjectRequestInput,
     VerificationInput,
 )
-from nexus_ai.domain.compliance.models import ComplianceExecution, ComplianceHold, CompliancePolicy
+from nexus_ai.domain.compliance.models import (
+    ComplianceControl,
+    ComplianceExecution,
+    ComplianceHold,
+    CompliancePolicy,
+    ComplianceRequest,
+)
 from nexus_ai.domain.customers.models import CustomerRecord
 from tests.compliance_helpers import approved, claimed, planned, policy, request
 
@@ -407,3 +415,33 @@ async def test_lease_expiry_during_target_lock_wait_blocks_effect(compliance_env
         await execution
     async with env.database.tenant_transaction(env.organization.id) as tenant:
         assert (await tenant.session.get(CustomerRecord, env.customer.id)).version == 1
+
+
+@pytest.mark.parametrize("_trial", range(12))
+async def test_initial_control_insert_converges_across_unique_indexes(
+    compliance_env, monkeypatch, _trial
+):
+    """Align real first-use inserts, not merely the HTTP/service entry point."""
+    env = compliance_env
+    async with env.database.tenant_transaction(env.organization.id) as tenant:
+        assert await tenant.session.scalar(select(func.count()).select_from(ComplianceControl)) == 0
+    barrier = asyncio.Barrier(4)
+    original_execute = AsyncSession.execute
+
+    async def aligned_execute(session, statement, *args, **kwargs):
+        if isinstance(statement, Insert) and statement.table.name == "compliance_controls":
+            await asyncio.wait_for(barrier.wait(), timeout=10)
+        return await original_execute(session, statement, *args, **kwargs)
+
+    monkeypatch.setattr(AsyncSession, "execute", aligned_execute)
+    payload = SubjectRequestInput(
+        subject_id=env.customer.id, kind=RequestKind.ACCESS, idempotency_key="first-use"
+    )
+    results = await race(
+        *(lambda: env.service.create_request(env.principal, payload) for _ in range(4))
+    )
+    assert len(successes(results)) == 4
+    assert len({row["id"] for row in results}) == 1
+    async with env.database.tenant_transaction(env.organization.id) as tenant:
+        assert await tenant.session.scalar(select(func.count()).select_from(ComplianceControl)) == 1
+        assert await tenant.session.scalar(select(func.count()).select_from(ComplianceRequest)) == 1
