@@ -245,7 +245,8 @@
       "branch": "feat/nxs-p23-metering",
       "decision": "PENDING",
       "dependencies": [
-        "NXS-P18"
+        "NXS-P18",
+        "NXS-P22"
       ],
       "id": "NXS-P23",
       "status": "PLANNED",
@@ -255,7 +256,8 @@
       "branch": "feat/nxs-p24-observability",
       "decision": "PENDING",
       "dependencies": [
-        "NXS-P18"
+        "NXS-P18",
+        "NXS-P23"
       ],
       "id": "NXS-P24",
       "status": "PLANNED",
