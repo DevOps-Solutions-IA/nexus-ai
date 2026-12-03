@@ -1,0 +1,1034 @@
+{
+  "status": "DESIGN_ONLY",
+  "source_baseline": "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+  "phases": [
+    {
+      "phase": "NXS-P24",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/core/health.py",
+        "src/nexus_ai/core/config.py",
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/events/registry.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/domain/dashboard/service.py",
+        "src/nexus_ai/audit/platform/worker.py",
+        "src/nexus_ai/agents/models/registry.py",
+        "src/nexus_ai/sentinel/service.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-OBS-002",
+          "dependencies": [
+            "NXS-SCALE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-COM-008",
+          "dependencies": [
+            "NXS-COM-007",
+            "NXS-OBS-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-FLEET-002",
+          "dependencies": [
+            "NXS-FLEET-001",
+            "NXS-OBS-002",
+            "NXS-SRE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-MKT-003",
+          "dependencies": [
+            "NXS-MKT-001",
+            "NXS-COM-008"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-PAY-003",
+          "dependencies": [
+            "NXS-PAY-002",
+            "NXS-MKT-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-FLEET-003",
+          "dependencies": [
+            "NXS-FLEET-002",
+            "NXS-COM-008",
+            "NXS-PAY-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-OPS-003",
+          "dependencies": [
+            "NXS-OPS-002",
+            "NXS-FLEET-003",
+            "NXS-SRE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-OPS-004",
+          "dependencies": [
+            "NXS-OPS-001",
+            "NXS-FLEET-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-LEARN-001",
+          "dependencies": [
+            "NXS-OPS-002",
+            "NXS-OPS-004"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-INFER-001",
+          "dependencies": [
+            "NXS-OPS-003",
+            "NXS-LEARN-001"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P25",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/agents/service.py",
+        "src/nexus_ai/domain/agents/models.py",
+        "src/nexus_ai/workflows/service.py",
+        "src/nexus_ai/domain/workflows/repository.py",
+        "src/nexus_ai/scheduler/service.py",
+        "src/nexus_ai/humans/service.py",
+        "src/nexus_ai/sentinel/service.py",
+        "src/nexus_ai/sentinel/policy.py",
+        "src/nexus_ai/integrations/executor.py",
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/cells/admission.py"
+      ],
+      "owned_obligations": [
+        "NXS-DEFER-AGENT-001",
+        "NXS-DEFER-WORKFLOW-001",
+        "NXS-DEFER-SCHEDULER-001",
+        "NXS-DEFER-HUMAN-001",
+        "NXS-DEFER-SENTINEL-001"
+      ],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-AGENT-002",
+          "dependencies": [
+            "NXS-AGENT-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-HUMAN-002",
+          "dependencies": [
+            "NXS-HUMAN-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-RES-002",
+          "dependencies": [
+            "NXS-OBS-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-SRE-002",
+          "dependencies": [
+            "NXS-SRE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-WF-002",
+          "dependencies": [
+            "NXS-WF-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-SCHED-002",
+          "dependencies": [
+            "NXS-SCHED-001",
+            "NXS-WF-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-RES-003",
+          "dependencies": [
+            "NXS-AGENT-002",
+            "NXS-WF-002",
+            "NXS-SCHED-002",
+            "NXS-HUMAN-002",
+            "NXS-SRE-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-COM-009",
+          "dependencies": [
+            "NXS-COM-008",
+            "NXS-RES-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-FLEET-004",
+          "dependencies": [
+            "NXS-FLEET-003",
+            "NXS-SRE-002",
+            "NXS-RES-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-MKT-004",
+          "dependencies": [
+            "NXS-MKT-002",
+            "NXS-MKT-003",
+            "NXS-COM-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 11,
+          "requirement": "NXS-OPS-005",
+          "dependencies": [
+            "NXS-OPS-003",
+            "NXS-FLEET-004",
+            "NXS-SRE-002",
+            "NXS-RES-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 12,
+          "requirement": "NXS-PAY-004",
+          "dependencies": [
+            "NXS-PAY-003",
+            "NXS-COM-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 13,
+          "requirement": "NXS-OPS-006",
+          "dependencies": [
+            "NXS-OPS-004",
+            "NXS-OPS-005"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 14,
+          "requirement": "NXS-LEARN-002",
+          "dependencies": [
+            "NXS-LEARN-001",
+            "NXS-OPS-006"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P26",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/domain/registry.py",
+        "src/nexus_ai/infrastructure/database.py",
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/domain/audit/models.py",
+        "src/nexus_ai/domain/platform_audit/models.py",
+        "src/nexus_ai/domain/compliance/models.py",
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/core/config.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-DR-001",
+          "dependencies": [
+            "NXS-RES-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-COM-010",
+          "dependencies": [
+            "NXS-COM-009",
+            "NXS-DR-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-MKT-005",
+          "dependencies": [
+            "NXS-MKT-004",
+            "NXS-COM-010"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-PAY-005",
+          "dependencies": [
+            "NXS-PAY-004",
+            "NXS-MKT-005"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-FLEET-005",
+          "dependencies": [
+            "NXS-FLEET-004",
+            "NXS-DR-001",
+            "NXS-PAY-005"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-OPS-007",
+          "dependencies": [
+            "NXS-OPS-005",
+            "NXS-FLEET-005",
+            "NXS-DR-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-LEARN-003",
+          "dependencies": [
+            "NXS-LEARN-002",
+            "NXS-OPS-007"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P27",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/domain/auth/rbac.py",
+        "src/nexus_ai/domain/auth/administration.py",
+        "src/nexus_ai/api/auth_deps.py",
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/integrations/executor.py",
+        "src/nexus_ai/tools/service.py",
+        "src/nexus_ai/sentinel/policy.py",
+        "src/nexus_ai/audit/platform/producer.py",
+        "src/nexus_ai/cells/admission.py"
+      ],
+      "owned_obligations": [
+        "NXS-HARDEN-CONCURRENCY-001",
+        "NXS-HARDEN-SUPPLY-001",
+        "NXS-HARDEN-SIP-001"
+      ],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-SEC-002",
+          "dependencies": [
+            "NXS-TOOL-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-SUPPLY-001",
+          "dependencies": [
+            "NXS-CICD-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-SEC-004",
+          "dependencies": [
+            "NXS-SEC-002",
+            "NXS-AUTH-006",
+            "NXS-SRE-001",
+            "NXS-AUDIT-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-COM-011",
+          "dependencies": [
+            "NXS-COM-009",
+            "NXS-SEC-004"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-FLEET-006",
+          "dependencies": [
+            "NXS-FLEET-005",
+            "NXS-SEC-002",
+            "NXS-SEC-004"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-MKT-006",
+          "dependencies": [
+            "NXS-MKT-002",
+            "NXS-MKT-004",
+            "NXS-COM-011",
+            "NXS-COMP-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-MKT-007",
+          "dependencies": [
+            "NXS-MKT-006",
+            "NXS-MKT-005"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-OPS-008",
+          "dependencies": [
+            "NXS-OPS-007",
+            "NXS-FLEET-006",
+            "NXS-SEC-002",
+            "NXS-SEC-004",
+            "NXS-MKT-007"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-PAY-006",
+          "dependencies": [
+            "NXS-PAY-005",
+            "NXS-MKT-007"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-LEARN-004",
+          "dependencies": [
+            "NXS-LEARN-003",
+            "NXS-OPS-008"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 11,
+          "requirement": "NXS-STABLE-002",
+          "dependencies": [
+            "NXS-STABLE-001",
+            "NXS-PAY-006",
+            "NXS-MKT-007"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P28",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/cells/admission.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/sip_edge/runtime.py",
+        "src/nexus_ai/telephony/admission.py",
+        "src/nexus_ai/agents/runtime.py",
+        "src/nexus_ai/core/health.py",
+        "src/nexus_ai/scheduler/service.py",
+        "src/nexus_ai/domain/dashboard/service.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-CAP-001",
+          "dependencies": [
+            "NXS-SCALE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-CAP-002",
+          "dependencies": [
+            "NXS-CAP-001",
+            "NXS-OBS-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-CAP-003",
+          "dependencies": [
+            "NXS-CAP-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-COM-012",
+          "dependencies": [
+            "NXS-COM-008",
+            "NXS-CAP-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-FLEET-007",
+          "dependencies": [
+            "NXS-FLEET-003",
+            "NXS-CAP-001",
+            "NXS-CAP-002",
+            "NXS-CAP-003",
+            "NXS-COM-012"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-MKT-008",
+          "dependencies": [
+            "NXS-MKT-003",
+            "NXS-COM-012"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-FLEET-008",
+          "dependencies": [
+            "NXS-FLEET-007"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-PAY-007",
+          "dependencies": [
+            "NXS-PAY-003",
+            "NXS-MKT-008"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-OPS-009",
+          "dependencies": [
+            "NXS-OPS-003",
+            "NXS-FLEET-007",
+            "NXS-FLEET-008"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-LEARN-005",
+          "dependencies": [
+            "NXS-LEARN-001",
+            "NXS-OPS-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 11,
+          "requirement": "NXS-INFER-002",
+          "dependencies": [
+            "NXS-INFER-001",
+            "NXS-LEARN-005",
+            "NXS-OPS-009",
+            "NXS-FLEET-008"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P29",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/cells/admission.py",
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/domain/workflows/repository.py",
+        "src/nexus_ai/scheduler/service.py",
+        "src/nexus_ai/sentinel/service.py",
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/audit/repository.py",
+        "src/nexus_ai/core/health.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-CHAOS-001",
+          "dependencies": [
+            "NXS-RES-003",
+            "NXS-CAP-003"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-FAILOVER-001",
+          "dependencies": [
+            "NXS-CHAOS-001",
+            "NXS-DR-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-COM-013",
+          "dependencies": [
+            "NXS-COM-010",
+            "NXS-COM-012",
+            "NXS-FAILOVER-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-FLEET-009",
+          "dependencies": [
+            "NXS-FLEET-006",
+            "NXS-FLEET-008",
+            "NXS-CHAOS-001",
+            "NXS-FAILOVER-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-MKT-009",
+          "dependencies": [
+            "NXS-MKT-005",
+            "NXS-MKT-008",
+            "NXS-COM-013"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-OPS-010",
+          "dependencies": [
+            "NXS-OPS-006",
+            "NXS-OPS-008",
+            "NXS-OPS-009",
+            "NXS-FLEET-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-LEARN-006",
+          "dependencies": [
+            "NXS-LEARN-004",
+            "NXS-LEARN-005",
+            "NXS-OPS-010"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-PAY-008",
+          "dependencies": [
+            "NXS-PAY-005",
+            "NXS-PAY-007",
+            "NXS-MKT-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-INFER-003",
+          "dependencies": [
+            "NXS-INFER-002",
+            "NXS-LEARN-006",
+            "NXS-OPS-010"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-STABLE-003",
+          "dependencies": [
+            "NXS-STABLE-002",
+            "NXS-PAY-008"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P30",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/audit/repository.py",
+        "src/nexus_ai/audit/platform/producer.py",
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/cells/admission.py",
+        "src/nexus_ai/domain/auth/rbac.py",
+        "src/nexus_ai/core/health.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-CERT-001",
+          "dependencies": [
+            "NXS-AUDIT-002",
+            "NXS-SEC-004",
+            "NXS-SUPPLY-001",
+            "NXS-FAILOVER-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-COM-014",
+          "dependencies": [
+            "NXS-COM-007",
+            "NXS-COM-011",
+            "NXS-COM-013",
+            "NXS-CERT-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-MKT-010",
+          "dependencies": [
+            "NXS-MKT-007",
+            "NXS-MKT-009",
+            "NXS-COM-014"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-PAY-009",
+          "dependencies": [
+            "NXS-PAY-006",
+            "NXS-PAY-008",
+            "NXS-MKT-010"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-FLEET-010",
+          "dependencies": [
+            "NXS-FLEET-009",
+            "NXS-PAY-009",
+            "NXS-MKT-010",
+            "NXS-COM-014"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-STABLE-004",
+          "dependencies": [
+            "NXS-STABLE-003",
+            "NXS-PAY-009"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-OPS-011",
+          "dependencies": [
+            "NXS-OPS-010",
+            "NXS-FLEET-010",
+            "NXS-AUDIT-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-LEARN-007",
+          "dependencies": [
+            "NXS-LEARN-006",
+            "NXS-OPS-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-INFER-004",
+          "dependencies": [
+            "NXS-INFER-003",
+            "NXS-LEARN-007",
+            "NXS-OPS-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-CERT-002",
+          "dependencies": [
+            "NXS-CERT-001",
+            "NXS-AGENT-002",
+            "NXS-RES-003",
+            "NXS-COM-014",
+            "NXS-MKT-010",
+            "NXS-PAY-009",
+            "NXS-STABLE-004",
+            "NXS-FLEET-010",
+            "NXS-OPS-011",
+            "NXS-LEARN-007",
+            "NXS-INFER-004"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P31",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/core/config.py",
+        "src/nexus_ai/core/health.py",
+        "src/nexus_ai/domain/registry.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/domain/auth/rbac.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-RELEASE-001",
+          "dependencies": [
+            "NXS-CERT-001",
+            "NXS-CERT-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-COM-015",
+          "dependencies": [
+            "NXS-COM-014",
+            "NXS-RELEASE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-MKT-011",
+          "dependencies": [
+            "NXS-MKT-010",
+            "NXS-COM-015"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-FLEET-011",
+          "dependencies": [
+            "NXS-FLEET-010",
+            "NXS-COM-015",
+            "NXS-MKT-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-PAY-010",
+          "dependencies": [
+            "NXS-PAY-009",
+            "NXS-MKT-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-OPS-012",
+          "dependencies": [
+            "NXS-OPS-011",
+            "NXS-FLEET-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-LEARN-008",
+          "dependencies": [
+            "NXS-LEARN-007",
+            "NXS-OPS-012"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-INFER-005",
+          "dependencies": [
+            "NXS-INFER-004",
+            "NXS-LEARN-008"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    },
+    {
+      "phase": "NXS-P32",
+      "status": "DESIGN_ONLY",
+      "existing_authority_files": [
+        "src/nexus_ai/core/health.py",
+        "src/nexus_ai/cells/admission.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/domain/provisioning/service.py",
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/audit/platform/producer.py",
+        "src/nexus_ai/sentinel/policy.py"
+      ],
+      "owned_obligations": [],
+      "work_packages": [
+        {
+          "order": 1,
+          "requirement": "NXS-DEPLOY-001",
+          "dependencies": [
+            "NXS-RELEASE-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 2,
+          "requirement": "NXS-DEPLOY-002",
+          "dependencies": [
+            "NXS-DEPLOY-001"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 3,
+          "requirement": "NXS-COM-016",
+          "dependencies": [
+            "NXS-COM-015",
+            "NXS-DEPLOY-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 4,
+          "requirement": "NXS-FLEET-012",
+          "dependencies": [
+            "NXS-FLEET-011",
+            "NXS-DEPLOY-001",
+            "NXS-DEPLOY-002",
+            "NXS-COM-016"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 5,
+          "requirement": "NXS-MKT-012",
+          "dependencies": [
+            "NXS-MKT-011",
+            "NXS-COM-016"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 6,
+          "requirement": "NXS-OPS-013",
+          "dependencies": [
+            "NXS-OPS-012",
+            "NXS-FLEET-012",
+            "NXS-DEPLOY-002"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 7,
+          "requirement": "NXS-PAY-011",
+          "dependencies": [
+            "NXS-PAY-010",
+            "NXS-MKT-012"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 8,
+          "requirement": "NXS-LEARN-009",
+          "dependencies": [
+            "NXS-LEARN-008",
+            "NXS-OPS-013"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 9,
+          "requirement": "NXS-STABLE-005",
+          "dependencies": [
+            "NXS-STABLE-004",
+            "NXS-PAY-011"
+          ],
+          "status": "DESIGN_ONLY"
+        },
+        {
+          "order": 10,
+          "requirement": "NXS-INFER-006",
+          "dependencies": [
+            "NXS-INFER-005",
+            "NXS-LEARN-009",
+            "NXS-FLEET-012"
+          ],
+          "status": "DESIGN_ONLY"
+        }
+      ]
+    }
+  ]
+}
