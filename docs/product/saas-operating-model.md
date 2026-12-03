@@ -40,6 +40,8 @@ Roles are operational functions, not invented staff: platform administrator, rel
 
 The target is a single-owner operation with independently recoverable infrastructure bootstrap, typed fleet provisioning, capacity-aware tenant admission and automated routine tasks. A logical Cell, compute node and customer Organization are distinct. Shared-service growth must be evaluated independently. See [single-owner fleet operations](solo-owner-fleet-operations.md) and [ADR-0106](../adr/0106-governed-fleet-and-single-owner-operations.md).
 
+Future owner assistant, subscriber support, bounded remediation and verified continuous learning are governed by [ADR-0107](../adr/0107-owner-ai-support-and-continuous-learning.md) and [Owner AI and continuous learning](owner-ai-and-continuous-learning.md). No automatic production model or code changes.
+
 ## Commercial readiness gates
 1. P23: authoritative meters, costs, plans/subscriptions, quota and billing sandbox.
 2. P24–P29: monitoring, privacy, reconciled recovery, restore, security and measured capacity.
