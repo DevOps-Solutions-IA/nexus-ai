@@ -5,6 +5,7 @@ import base64
 import json
 import secrets
 import socket
+import sys
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -25,6 +26,7 @@ from nexus_ai.sip_edge.peer_registry import PeerRegistry
 from nexus_ai.sip_edge.peers import PeerPolicy, PeerProfile
 from nexus_ai.sip_edge.security import EdgeCredential
 from nexus_ai.sip_edge.targets import TargetNetworkPolicy, TargetRegistry
+from tests.integration.sip_readiness import wait_resolver_ready
 from tests.integration.sip_tls import edge_tls_mounts, resolver_certificate
 from tests.integration.test_sip_did_locator import discovery_database as discovery_database
 from tests.integration.test_sip_did_locator import provision
@@ -358,7 +360,6 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
             ssl_keyfile=str(key_path),
         )
     )
-    server_task = asyncio.create_task(server.serve(sockets=[http_listener]))
     configuration = tmp_path / "edge.json"
     configuration.write_text(
         json.dumps(
@@ -388,7 +389,17 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
     confidential_marker = secrets.token_hex(32)
     loop = asyncio.get_running_loop()
     config_directory = await asyncio.to_thread(Path("infrastructure/kamailio").resolve)
+    edge_started = False
+    server_task = asyncio.create_task(server.serve(sockets=[http_listener]))
     try:
+        await wait_resolver_ready(
+            server,
+            server_task,
+            gateway,
+            http_listener.getsockname()[1],
+            certificate_path,
+            mode="tls_identity_mismatch" if failure_mode == "tls" else "verified_identity",
+        )
         await docker(
             "run",
             "-d",
@@ -418,6 +429,7 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
             "-f",
             "/etc/nxs/kamailio.cfg",
         )
+        edge_started = True
         container = json.loads(await docker("inspect", name))[0]
         destination = (container["NetworkSettings"]["IPAddress"], 5060)
         call_id = uuid4().hex
@@ -1030,30 +1042,55 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
                 await tenant.session.execute(text("SELECT cell_id FROM sip_route_authorizations"))
             ).scalar_one() == other_cell
     finally:
+        primary_failure = sys.exception()
+        cleanup_failures: list[Exception] = []
         release_response.set()
         print("bounded resolver outcomes", resolver_results)
-        edge_output = await docker("logs", name)
-        print(edge_output)
-        await docker("stop", "--time", "5", name)
-        stopped = json.loads(await docker("inspect", name))[0]["State"]
-        assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
-        await docker("rm", "-f", name)
-        if second_configuration.exists():
-            await docker("stop", "--time", "5", second_name)
-            stopped = json.loads(await docker("inspect", second_name))[0]["State"]
-            assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
-            await docker("rm", "-f", second_name)
-        server.should_exit = True
+        edge_output = ""
         try:
-            await server_task
+            if edge_started:
+                try:
+                    edge_output = await docker("logs", name)
+                    print(edge_output)
+                except Exception as failure:
+                    cleanup_failures.append(failure)
+                owned_names = [name]
+                if second_configuration.exists():
+                    owned_names.append(second_name)
+                for owned_name in owned_names:
+                    try:
+                        try:
+                            await docker("stop", "--time", "5", owned_name)
+                            stopped = json.loads(await docker("inspect", owned_name))[0]["State"]
+                            assert stopped["ExitCode"] == 0 and stopped["OOMKilled"] is False
+                        except Exception as failure:
+                            cleanup_failures.append(failure)
+                    finally:
+                        try:
+                            await docker("rm", "-f", owned_name)
+                        except Exception as failure:
+                            cleanup_failures.append(failure)
         finally:
-            uas.close()
-            replacement_uas.close()
-            other_cell_uas.close()
-            caller.close()
-            http_listener.close()
-            configuration.unlink(missing_ok=True)
-            second_configuration.unlink(missing_ok=True)
-        assert confidential_marker not in edge_output
-        assert number.e164 not in edge_output
-        assert "nxs_edge_denied status=" in edge_output
+            server.should_exit = True
+            try:
+                await server_task
+            finally:
+                uas.close()
+                replacement_uas.close()
+                other_cell_uas.close()
+                caller.close()
+                http_listener.close()
+                configuration.unlink(missing_ok=True)
+                second_configuration.unlink(missing_ok=True)
+        if cleanup_failures:
+            failure = primary_failure if primary_failure is not None else cleanup_failures[0]
+            for cleanup_failure in cleanup_failures:
+                if cleanup_failure is not failure:
+                    failure.add_note(
+                        "SIP container cleanup failure: " + type(cleanup_failure).__name__
+                    )
+            raise failure
+        if edge_started:
+            assert confidential_marker not in edge_output
+            assert number.e164 not in edge_output
+            assert "nxs_edge_denied status=" in edge_output
