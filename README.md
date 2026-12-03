@@ -126,6 +126,18 @@ Cross-cutting platform layers include:
 - Explicit concurrency fencing and bounded work loops.
 - Evidence-driven phase closure and release readiness.
 
+## SaaS product and operating model
+
+See the [product dossier](docs/product/README.md) for enterprise positioning, target customers, configurable commercial packages, unit economics, operating model, future frontend and machine-readable capability classification. This is strategy and planned scope, not a claim of launch or commercial availability.
+
+International expansion planning: [market strategy](docs/product/international-market-strategy.md), [ADR-0105](docs/adr/0105-international-market-admission.md). Markets and price hypotheses are not live offers.
+
+Single-owner operation and governed infrastructure expansion: [fleet roadmap](docs/product/solo-owner-fleet-operations.md), [ADR-0106](docs/adr/0106-governed-fleet-and-single-owner-operations.md). Planning only.
+
+Owner AI, subscriber feedback and controlled continuous learning: [product roadmap](docs/product/owner-ai-and-continuous-learning.md), [ADR-0107](docs/adr/0107-owner-ai-support-and-continuous-learning.md). Planning only.
+
+Free-first CPU-only Owner AI inference: [model evaluation roadmap](docs/product/free-first-owner-ai-inference.md), [ADR-0108](docs/adr/0108-free-first-cpu-owner-inference.md). Planning only.
+
 ## Product capabilities
 
 The target Nexus AI platform includes:
@@ -339,6 +351,8 @@ P32 Production Deployment
 ```
 
 Frontend development follows backend certification.
+
+Planned commercial control-plane scope (P23-P32) and future role-specific frontend panels: [commercial implementation roadmap](docs/engineering/commercial-control-plane-roadmap.md) and [ADR-0104](docs/adr/0104-commercial-control-plane-roadmap.md). This is planning only, not implemented functionality.
 
 ## Project maturity
 

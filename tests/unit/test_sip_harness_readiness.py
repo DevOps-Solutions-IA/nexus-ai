@@ -118,3 +118,44 @@ async def test_resolver_started_flag_has_bounded_watchdog(
     finally:
         serving.cancel()
         await asyncio.gather(serving, return_exceptions=True)
+
+
+@pytest.mark.parametrize("status", [403, 200, 503, None])
+async def test_startup_read_timeout_requires_verified_denial_before_deadline(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, status: int | None
+) -> None:
+    """A transient read timeout is not readiness; only a verified denial is."""
+    certificate, _ = resolver_certificate(tmp_path, "127.0.0.1")
+    server = uvicorn.Server(uvicorn.Config(FastAPI(), interface="asgi3"))
+    server.started = True
+    attempts = 0
+
+    async def post(_client, url, **kwargs):
+        nonlocal attempts
+        attempts += 1
+        assert url == "https://127.0.0.1:1/internal/sip/inbound"
+        assert kwargs == {"content": b"{}"}
+        if attempts == 1 or status is None:
+            raise httpx.ReadTimeout("injected transient startup read timeout")
+        return httpx.Response(status)
+
+    monkeypatch.setattr(httpx.AsyncClient, "post", post)
+    serving = asyncio.create_task(asyncio.Event().wait())
+    try:
+        if status == 403:
+            await wait_resolver_ready(server, serving, "127.0.0.1", 1, certificate, timeout=2)
+            assert attempts == 2
+        elif status is None:
+            with pytest.raises(TimeoutError):
+                await wait_resolver_ready(
+                    server, serving, "127.0.0.1", 1, certificate, timeout=0.25
+                )
+            assert attempts >= 2
+        else:
+            with pytest.raises(AssertionError, match=str(status)):
+                await wait_resolver_ready(server, serving, "127.0.0.1", 1, certificate, timeout=2)
+            assert attempts == 2
+        assert not serving.done()
+    finally:
+        serving.cancel()
+        await asyncio.gather(serving, return_exceptions=True)

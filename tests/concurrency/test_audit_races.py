@@ -8,6 +8,8 @@ from itertools import pairwise
 import pytest
 from pydantic import ValidationError
 from sqlalchemy import func, select, text
+from sqlalchemy.dialects.postgresql import Insert
+from sqlalchemy.ext.asyncio import AsyncSession
 
 from nexus_ai.audit.consumer import AuditReceiptStore, consume_intent, register_audit_consumer
 from nexus_ai.audit.contracts import (
@@ -424,3 +426,38 @@ async def test_c20_ledger_append_does_not_reemit_audit(tenant_database, make_org
         after = await tenant.session.scalar(select(func.count()).select_from(EventOutboxRecord))
         assert before == after
     await verify(tenant_database, organization.id, 1)
+
+
+@pytest.mark.parametrize("_trial", range(12))
+async def test_initial_audit_head_insert_converges_across_unique_indexes(
+    tenant_database, make_organization, monkeypatch, _trial
+):
+    """Align four actual first-use inserts; the durable chain must remain valid."""
+    organization = await make_organization()
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        assert await tenant.session.scalar(select(func.count()).select_from(AuditHead)) == 0
+    barrier = asyncio.Barrier(4)
+    original_execute = AsyncSession.execute
+
+    async def aligned_execute(session, statement, *args, **kwargs):
+        if isinstance(statement, Insert) and statement.table.name == "audit_heads":
+            await asyncio.wait_for(barrier.wait(), timeout=10)
+        return await original_execute(session, statement, *args, **kwargs)
+
+    monkeypatch.setattr(AsyncSession, "execute", aligned_execute)
+    intents = [intent_for(organization.id) for _ in range(4)]
+    results = await asyncio.wait_for(
+        asyncio.gather(
+            *(append(tenant_database, intent) for intent in intents), return_exceptions=True
+        ),
+        timeout=20,
+    )
+    # Drain every contender even on a regression, so fixture teardown cannot
+    # race an unfinished database transaction and obscure the original error.
+    assert not any(isinstance(result, BaseException) for result in results), repr(results)
+    rows = results
+    assert {row.sequence for row in rows} == {1, 2, 3, 4}
+    assert len({row.id for row in rows}) == 4
+    await verify(tenant_database, organization.id, 4)
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        assert await tenant.session.scalar(select(func.count()).select_from(AuditHead)) == 1
