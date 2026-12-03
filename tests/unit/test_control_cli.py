@@ -90,22 +90,30 @@ def test_run_gate_aggregates(
         if command[0] == "git":
             return real_run(command, **_kwargs)
         calls.append(command)
+        from scripts.nxs_control.family_assessments import FAMILIES
+
+        nodes = [f"{prefix}test_synthetic.py::synthetic" for prefix in FAMILIES.values()]
+        classes = [node.split("::")[0].removesuffix(".py").replace("/", ".") for node in nodes]
         for arg in command:
             if arg.startswith("--junitxml="):
                 Path(arg.split("=", 1)[1]).write_text(
-                    '<testsuite tests="1" failures="0" errors="0" skipped="0">'
-                    '<testcase classname="tests.unit.test_synthetic" name="synthetic"/></testsuite>'
+                    f'<testsuite tests="{len(nodes)}" failures="0" errors="0" skipped="0">'
+                    + "".join(
+                        f'<testcase classname="{name}" name="synthetic"/>' for name in classes
+                    )
+                    + "</testsuite>"
                 )
             elif arg.startswith("--nxs-family-report=") and capture_mode != "missing":
-                node = "tests/unit/test_synthetic.py::synthetic"
                 Path(arg.split("=", 1)[1]).write_text(
                     json.dumps(
                         {
-                            "collected": [node],
+                            "collected": nodes,
                             "deselected": [],
                             "collection_errors": [],
                             "exit_code": 0,
-                            "reports": [
+                            "reports": []
+                            if "--collect-only" in command
+                            else [
                                 {
                                     "nodeid": node,
                                     "when": stage,
@@ -114,6 +122,7 @@ def test_run_gate_aggregates(
                                     else "passed",
                                     "xfail": False,
                                 }
+                                for node in nodes
                                 for stage in ("setup", "call", "teardown")
                             ],
                         }

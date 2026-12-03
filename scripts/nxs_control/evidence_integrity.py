@@ -167,6 +167,13 @@ def collect_digests(
         if SECRET_RECEIPT not in assessment["assessments"]["secret_scan"]["evidence_sources"]:
             raise ControlError("secret scan source mismatch")
         producer_digests.update(verify_secret(directory, phase, candidate))
+    from scripts.nxs_control.regression_producer import verify_archived_regression
+
+    if "regression" in gates:
+        ref = f"{prefix}/regression-verification.json"
+        if ref not in assessment["assessments"]["regression"]["evidence_sources"]:
+            raise ControlError("regression gate source mismatch")
+        producer_digests.update(verify_archived_regression(directory, prefix, phase, candidate))
     names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()

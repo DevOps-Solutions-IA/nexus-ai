@@ -185,3 +185,21 @@ def test_reseal_rejects_unrelated_secret_reference(lifecycle_repo, seed_evidence
     with pytest.raises(ControlError, match="secret scan source mismatch"):
         record_matrix(lifecycle_repo, "NXS-P01")
     assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_rejects_unrelated_regression_reference(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"]["regression"]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="regression gate source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before

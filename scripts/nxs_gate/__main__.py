@@ -13,6 +13,7 @@ from scripts.nxs_control.closure_evidence import require_candidate_tree
 from scripts.nxs_control.core import ControlError, git, load_json, repository_root, write_json
 from scripts.nxs_control.family_assessments import reconcile_families
 from scripts.nxs_control.local_assessments import local_assessment_report
+from scripts.nxs_control.regression_producer import collection_command, verify_regression
 from scripts.nxs_control.test_results import summarize_reports
 from scripts.nxs_control.worker_custody import repository_worker_lease, run_worker_command
 
@@ -60,6 +61,27 @@ def _run_gate(root: Path, phase: str) -> dict[str, object]:
     xml = run / "pytest.xml"
     coverage = run / "coverage.json"
     family_capture = run / "test-family-capture.json"
+    collection = run / "collection.json"
+    mandatory = load_json(root / f".nxs/phases/{phase}.json")["mandatory_gates"]
+    needs_regression = "regression" in mandatory
+    collection_detail: dict[str, object] = {}
+    if needs_regression:
+        command = collection_command(collection)
+        completed = run_worker_command(root, command, timeout=_COMMAND_TIMEOUT_SECONDS)
+        collection_logs = {}
+        for stream in ("stdout", "stderr"):
+            path = run / f"collection.{stream}.log"
+            data = getattr(completed, stream).encode("utf-8")
+            path.write_bytes(data)
+            collection_logs[stream] = {
+                "path": str(path.relative_to(directory)),
+                "sha256": hashlib.sha256(data).hexdigest(),
+            }
+        collection_detail = {
+            "command": list(command),
+            "exit_code": completed.returncode,
+            "logs": collection_logs,
+        }
     test_summary: dict[str, object] = {
         "phase": phase,
         "implementation_commit": candidate,
@@ -133,6 +155,24 @@ def _run_gate(root: Path, phase: str) -> dict[str, object]:
             "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
         },
     )
+    if needs_regression:
+        try:
+            if collection_detail["exit_code"] != 0:
+                raise ControlError("regression collection command failed")
+            regression = verify_regression(collection, family_capture, xml, coverage)
+        except (ControlError, OSError, ValueError) as exc:
+            regression = {"result": "FAIL", "reason": str(exc), "certification_claim": False}
+            gates["tests"] = "FAIL"
+            test_summary["result"] = "FAIL"
+        write_json(
+            run / "regression-verification.json",
+            {
+                **regression,
+                "phase": phase,
+                "implementation_commit": candidate,
+                "collection_command": collection_detail,
+            },
+        )
     require_candidate_tree(root, phase, candidate)
     result = "PASS" if all(value == "PASS" for value in gates.values()) else "FAIL"
     evidence: dict[str, object] = {

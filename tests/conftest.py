@@ -401,6 +401,7 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
     from scripts.nxs_control.operational_producers import COMMANDS as OPS_COMMANDS
     from scripts.nxs_control.operational_producers import RECEIPT as OPS_RECEIPT
     from scripts.nxs_control.producer_binding import local_gate_sources
+    from scripts.nxs_control.regression_producer import collection_command, verify_regression
     from scripts.nxs_gate.__main__ import COMMANDS
 
     # Explicit test-only authority double; production has no offline bypass.
@@ -524,6 +525,7 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
             },
         )
         gate_sources["secret_scan"] = SECRET_RECEIPT
+        gate_sources["regression"] = f"{prefix}/regression-verification.json"
         assessment = {
             **base,
             "assessments": {
@@ -600,6 +602,27 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
                 "phase": phase_id,
                 "implementation_commit": candidate,
                 "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
+            },
+        )
+        collection = run / "collection.json"
+        _write(collection, {**_read(capture), "reports": []})
+        collection_logs = {}
+        for stream in ("stdout", "stderr"):
+            name = f"{prefix}/collection.{stream}.log"
+            raw = b"SYNTHETIC_TEST_FIXTURE"
+            (directory / name).write_bytes(raw)
+            collection_logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+        _write(
+            run / "regression-verification.json",
+            {
+                **verify_regression(collection, capture, xml, coverage),
+                "phase": phase_id,
+                "implementation_commit": candidate,
+                "collection_command": {
+                    "command": list(collection_command(collection)),
+                    "exit_code": 0,
+                    "logs": collection_logs,
+                },
             },
         )
         for name in ("quality-gates.json", "tests.json"):
