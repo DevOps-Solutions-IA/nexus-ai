@@ -5,7 +5,7 @@ RUN apk add --no-cache build-base=1-r9 pkgconf=3.0.7-r0 curl=8.22.0-r2 \
     libxcrypt-dev=4.5.2-r5 linux-headers=7.2.6-r0 patch=2.8-r10 bash=5.3-r13 bzip2=1.0.8-r24
 WORKDIR /build
 RUN curl --fail --show-error --location --proto '=https' --tlsv1.2 \
-    https://downloads.asterisk.org/pub/telephony/asterisk/asterisk-22.11.0.tar.gz -o source.tar.gz \
+    https://downloads.asterisk.org/pub/telephony/asterisk/old-releases/asterisk-22.11.0.tar.gz -o source.tar.gz \
     && echo '3bd5ee040509a3d3cd9b1ba9520c18e6ec0a7e7981ca68c457dcd36ba3c54d94  source.tar.gz' | sha256sum -c - \
     && tar -xzf source.tar.gz
 WORKDIR /build/asterisk-22.11.0
