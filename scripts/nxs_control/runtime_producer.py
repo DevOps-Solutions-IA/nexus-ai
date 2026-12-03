@@ -122,7 +122,12 @@ def verify_runtime(
         raise ControlError("invalid raw runtime evidence") from exc
     if hashes != {name: _digest(_file(directory, name)) for name in RAW}:
         raise ControlError("runtime evidence changed during verification")
-    return {"receipt.json": _digest(_file(directory, "receipt.json")), **hashes}
+    from scripts.nxs_control.runtime_commands import verify_commands
+
+    command_digests = verify_commands(directory, phase, candidate, image, arch)
+    if any(name in hashes and hashes[name] != digest for name, digest in command_digests.items()):
+        raise ControlError("runtime command evidence differs from raw receipt")
+    return {"receipt.json": _digest(_file(directory, "receipt.json")), **hashes, **command_digests}
 
 
 def verify_multiarch_runtime(directory: Path, phase: str, candidate: str) -> dict[str, str]:

@@ -414,9 +414,9 @@ def _seed_synthetic_runtime(directory, base, container_refs):
             "health-state.json": json.dumps(
                 {"Status": "healthy", "FailingStreak": 0, "Log": [{"ExitCode": 0}]}
             ),
-            "live.code": "200",
+            "live.code": "200\n",
             "live.json": json.dumps({"status": "alive"}),
-            "ready.code": "200",
+            "ready.code": "200\n",
             "ready.json": json.dumps(
                 {
                     "status": "READY",
@@ -452,6 +452,44 @@ def _seed_synthetic_runtime(directory, base, container_refs):
                 "sha256": {
                     name: hashlib.sha256((runtime / name).read_bytes()).hexdigest() for name in RAW
                 },
+            },
+        )
+        from scripts.nxs_control.runtime_commands import TRACE, plan
+
+        project = f"nxs-runtime-synthetic-{arch}"
+        rows = []
+        for i, (name, command) in enumerate(plan(project, image, arch).items()):
+            if name in {"live.response", "ready.response"}:
+                label = name.split(".")[0]
+                stdout = (runtime / f"{label}.code").read_text() + (
+                    runtime / f"{label}.json"
+                ).read_text()
+            elif name in values:
+                stdout = values[name]
+            else:
+                if name in {"container.id", "container-inspect-id.txt"}:
+                    stdout = "a" * 64 + "\n"
+                elif name == "head-after.sha":
+                    stdout = base["implementation_commit"] + "\n"
+                else:
+                    stdout = "SYNTHETIC_TEST_FIXTURE\n"
+                (runtime / name).write_text(stdout)
+            row = {"name": name, "command": list(command), "exit_code": 0}
+            for stream, content in (("stdout", stdout), ("stderr", "")):
+                ref = f"command-{i}.{stream}.log"
+                (runtime / ref).write_text(content)
+                row[stream] = {"path": ref, "sha256": hashlib.sha256(content.encode()).hexdigest()}
+            rows.append(row)
+        write_json(
+            runtime / TRACE,
+            {
+                "phase": base["phase"],
+                "implementation_commit": base["implementation_commit"],
+                "architecture": arch,
+                "image": image,
+                "project": project,
+                "scope": "RUNTIME_COMMAND_CONSISTENCY_NOT_AUTHORITY",
+                "commands": rows,
             },
         )
         refs[arch] = f"{prefix}/receipt.json"

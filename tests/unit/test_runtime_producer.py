@@ -24,7 +24,12 @@ def runtime_evidence(lifecycle_repo, seed_evidence, commit_all, tmp_path):
 
 def test_both_runtime_architectures(runtime_evidence):
     directory, candidate = runtime_evidence
-    assert len(verify_multiarch_runtime(directory, "NXS-P01", candidate)) == 60
+    digests = verify_multiarch_runtime(directory, "NXS-P01", candidate)
+    assert len(digests) == 158
+    for arch in ("amd64", "arm64"):
+        prefix = f"runs/runtime-{arch}-synthetic"
+        for name in ("runtime-commands.json", "head-after.sha", "container-inspect-id.txt"):
+            assert f"{prefix}/{name}" in digests
 
 
 @pytest.mark.parametrize(
@@ -50,5 +55,44 @@ def test_resealed_bad_runtime_rejected(runtime_evidence, name, value):
     receipt = load_json(runtime / "receipt.json")
     receipt["sha256"][name] = hashlib.sha256((runtime / name).read_bytes()).hexdigest()
     write_json(runtime / "receipt.json", receipt)
+    with pytest.raises(ControlError):
+        verify_multiarch_runtime(directory, "NXS-P01", candidate)
+
+
+@pytest.mark.parametrize(
+    "mutation", ["missing", "command", "exit", "log", "raw", "container", "inspect", "head_after"]
+)
+def test_runtime_command_provenance_rejected(runtime_evidence, mutation):
+    directory, candidate = runtime_evidence
+    runtime = directory / "runs/runtime-amd64-synthetic"
+    path = runtime / "runtime-commands.json"
+    doc = load_json(path)
+    if mutation == "missing":
+        path.rename(runtime / "original-command-receipt.json")
+    elif mutation == "command":
+        doc["commands"][0]["command"] = ["echo", candidate]
+        write_json(path, doc)
+    elif mutation == "exit":
+        doc["commands"][0]["exit_code"] = 1
+        write_json(path, doc)
+    elif mutation == "log":
+        (runtime / "command-0.stdout.log").write_text("foreign")
+    elif mutation == "raw":
+        name = "upgrade.log"
+        (runtime / name).write_text("other migration")
+        receipt = load_json(runtime / "receipt.json")
+        receipt["sha256"][name] = hashlib.sha256((runtime / name).read_bytes()).hexdigest()
+        write_json(runtime / "receipt.json", receipt)
+    else:
+        name, value = {
+            "container": ("container.id", "invalid"),
+            "inspect": ("container-inspect-id.txt", "b" * 64),
+            "head_after": ("head-after.sha", "b" * 40),
+        }[mutation]
+        row = next(row for row in doc["commands"] if row["name"] == name)
+        (runtime / name).write_text(value)
+        (runtime / row["stdout"]["path"]).write_text(value)
+        row["stdout"]["sha256"] = hashlib.sha256(value.encode()).hexdigest()
+        write_json(path, doc)
     with pytest.raises(ControlError):
         verify_multiarch_runtime(directory, "NXS-P01", candidate)
