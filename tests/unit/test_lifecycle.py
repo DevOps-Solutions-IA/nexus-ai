@@ -474,3 +474,49 @@ def test_reopen_is_the_only_transition_out_of_ready() -> None:
     assert transition_allowed("READY", "VALIDATING")
     for target in ("READY", "BUILDING", "FAILED", "BLOCKED", "READY_TO_EXECUTE"):
         assert not transition_allowed("READY", target)
+
+
+def test_reopen_rejects_conflicting_active_phase_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    checkout(PHASE_BRANCH["NXS-P02"])
+    start("NXS-P02", "codex", root=lifecycle_repo)
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="conflicting active phase NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
+
+
+def test_reopen_rejects_held_lock_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    lock_module.acquire(lifecycle_repo, "NXS-P02", "other-actor")
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="execution lock is held by NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
+
+
+def test_reopen_rejects_ready_dependent_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    _advance_to_ready(lifecycle_repo, "NXS-P02", checkout, seed_evidence, commit_all)
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="READY dependent NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
