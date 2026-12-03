@@ -1,0 +1,183 @@
+{
+  "phase": "NXS-P23",
+  "status": "DESIGN_ONLY",
+  "source_baseline": "d85d93fec0675ce607b719d4007a010ccea5169a",
+  "work_packages": [
+    {
+      "order": 1,
+      "name": "Usage receipts",
+      "requirements": [
+        "NXS-METER-001"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/domain/agents/models.py",
+        "src/nexus_ai/domain/voice/models.py",
+        "src/nexus_ai/domain/messaging/models.py",
+        "src/nexus_ai/domain/telephony/models.py",
+        "src/nexus_ai/infrastructure/event_outbox.py"
+      ],
+      "proposed_acceptance": "Cumulative versus delta, source identity, duplicate/out-of-order, missing versus zero, source transaction rollback.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 2,
+      "name": "Versioned costs",
+      "requirements": [
+        "NXS-COST-001"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/agents/service.py",
+        "src/nexus_ai/voice/service.py",
+        "src/nexus_ai/telephony/events.py",
+        "src/nexus_ai/audit/producer.py"
+      ],
+      "proposed_acceptance": "Exact rates, effective period, currency/FX provenance, unknown cost, deterministic rounding and corrections.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 3,
+      "name": "Commercial catalog",
+      "requirements": [
+        "NXS-COM-001"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/domain/auth/rbac.py",
+        "src/nexus_ai/audit/platform/producer.py"
+      ],
+      "proposed_acceptance": "Immutable published revision, concurrent publication, historic price and unauthorized mutation.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 4,
+      "name": "Subscription",
+      "requirements": [
+        "NXS-COM-002"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/domain/organizations/service.py",
+        "src/nexus_ai/domain/provisioning/service.py"
+      ],
+      "proposed_acceptance": "Effective period, transition fence, renewal replay, grace, suspension and downgrade preserving data.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 5,
+      "name": "Entitlements and budgets",
+      "requirements": [
+        "NXS-COM-003",
+        "NXS-COM-004"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/cells/admission.py",
+        "src/nexus_ai/domain/auth/administration.py",
+        "src/nexus_ai/agents/service.py",
+        "src/nexus_ai/workflows/service.py",
+        "src/nexus_ai/messaging/service.py",
+        "src/nexus_ai/telephony/service.py",
+        "src/nexus_ai/voice/service.py"
+      ],
+      "proposed_acceptance": "Concurrent reservation; API/worker parity; revoked membership; stale placement; unknown external outcome; no overrun.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 6,
+      "name": "Ledger and partner",
+      "requirements": [
+        "NXS-COM-005",
+        "NXS-COM-006"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/domain/auth/rbac.py",
+        "src/nexus_ai/audit/platform/producer.py"
+      ],
+      "proposed_acceptance": "Immutable invoice, exact minor units, sandbox callback replay, allocation conservation; delegated scope/revocation.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 7,
+      "name": "Commercial APIs",
+      "requirements": [
+        "NXS-COM-007"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/api/router.py",
+        "src/nexus_ai/api/auth_deps.py",
+        "src/nexus_ai/api/authorization.py"
+      ],
+      "proposed_acceptance": "Versioned bounded contracts, pagination, forbidden role/tenant, worker authority independent of UI.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 8,
+      "name": "Regional policy and enrollment",
+      "requirements": [
+        "NXS-MKT-001",
+        "NXS-MKT-002"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/domain/organizations/service.py",
+        "src/nexus_ai/domain/provisioning/service.py",
+        "src/nexus_ai/audit/platform/producer.py"
+      ],
+      "proposed_acceptance": "Disabled market, approved quote revision, FX/rounding, expired eligibility and no unauthorized activation.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 9,
+      "name": "Payment provider quotes and adapter",
+      "requirements": [
+        "NXS-PAY-001",
+        "NXS-PAY-002"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/events/registry.py"
+      ],
+      "proposed_acceptance": "Unknown fee, exact gross-up/minimum, hosted sandbox, signature/replay, no PAN/CVV, no unapproved surcharge.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 10,
+      "name": "Stablecoin contracts",
+      "requirements": [
+        "NXS-STABLE-001"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/infrastructure/event_outbox.py",
+        "src/nexus_ai/audit/producer.py"
+      ],
+      "proposed_acceptance": "Synthetic native asset receipt, wrong chain/asset, duplicate transfer index, under/over/late and reorg.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 11,
+      "name": "Self-service admission",
+      "requirements": [
+        "NXS-FLEET-001"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/domain/provisioning/service.py",
+        "src/nexus_ai/cells/service.py",
+        "src/nexus_ai/cells/admission.py"
+      ],
+      "proposed_acceptance": "Verified owner; approved policy; reserve before collect; payment/capacity race; no duplicate organization or placement; waitlist.",
+      "status": "DESIGN_ONLY"
+    },
+    {
+      "order": 12,
+      "name": "Subscriber support and knowledge",
+      "requirements": [
+        "NXS-OPS-001",
+        "NXS-OPS-002"
+      ],
+      "existing_authority_files": [
+        "src/nexus_ai/compliance/service.py",
+        "src/nexus_ai/audit/producer.py",
+        "src/nexus_ai/domain/auth/rbac.py"
+      ],
+      "proposed_acceptance": "Tenant isolation, ticket/reopen, scoped support, attachment trust, verified knowledge and owner escalation.",
+      "status": "DESIGN_ONLY"
+    }
+  ]
+}
