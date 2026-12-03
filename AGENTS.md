@@ -6,6 +6,20 @@ This file is the mandatory universal entrypoint for Codex, Claude Code, DeepSeek
 
 Do not trust conversational memory. GitHub, Git history, and machine-readable NXS state are authoritative, in that order. Never infer a READY state or fabricate evidence.
 
+## Mandatory continuity and sequential delivery
+
+Read [permanent engineering handoff](docs/engineering/agent-continuity.md) and
+[phase execution plans](docs/engineering/phase-plans/README.md) before any phase
+work, including resuming interrupted execution. Fetch and reconcile approved
+stacked changes, preserve all worktrees and evidence, and read the current phase's
+manifest and implementation plan. Map every mandatory requirement to actual
+implementation and acceptance tests before coding. Do not start P23 with missing
+approved scope. No next phase until actual READY/GO, complete mandatory local
+and exact-head GitHub gates, review and separate closure commit are verified.
+Use the official lock and lifecycle; a failing gate is NO_GO/PENDING, not a waiver.
+Do not confuse a planning PR, generated manifest or isolated test with delivery.
+No main merge or production deployment without explicit owner authorization.
+
 ## Documentation synchronization — mandatory, fail-closed
 
 `README.md` and `infrastructure/README.md` **must remain synchronized** with

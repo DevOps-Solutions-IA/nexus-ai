@@ -1,0 +1,72 @@
+{
+  "$schema": "../phase-manifest.schema.json",
+  "schema_version": "1.0.0",
+  "id": "NXS-P28",
+  "title": "Capacity Certification",
+  "objective": "Deliver Capacity Certification and all mapped mandatory requirements using the ordered implementation and acceptance plan in docs/engineering/phase-plans/NXS-P28.md.",
+  "branch": "feat/nxs-p28-capacity-certification",
+  "dependencies": [
+    "NXS-P19",
+    "NXS-P23",
+    "NXS-P24"
+  ],
+  "requirements_implemented": [
+    "NXS-CAP-001",
+    "NXS-CAP-002",
+    "NXS-CAP-003",
+    "NXS-COM-012",
+    "NXS-FLEET-007",
+    "NXS-FLEET-008",
+    "NXS-INFER-002",
+    "NXS-LEARN-005",
+    "NXS-MKT-008",
+    "NXS-OPS-009",
+    "NXS-PAY-007"
+  ],
+  "non_scope": [
+    "No work belonging to a later phase, no unauthorized main merge or production action, no weakening of existing authorities or quality gates.",
+    "Phase-specific implementation boundaries are defined in the execution plan and approved ADRs."
+  ],
+  "mandatory_gates": [
+    "repository_integrity",
+    "formatting",
+    "lint",
+    "typing",
+    "unit_tests",
+    "integration_tests",
+    "contract_tests",
+    "security_tests",
+    "concurrency_tests",
+    "resilience_tests",
+    "coverage",
+    "sast",
+    "secret_scan",
+    "dependency_security",
+    "container_scan",
+    "docker_build",
+    "non_root_runtime",
+    "graceful_shutdown",
+    "migration_validation",
+    "execution_guard",
+    "generic_phase_start",
+    "generic_closure",
+    "generic_next_phase",
+    "execution_lock",
+    "phase_neutral_ci",
+    "toolchain_consistency",
+    "agent_handoff",
+    "clean_room",
+    "documentation",
+    "regression",
+    "github_ci"
+  ],
+  "status": "PLANNED",
+  "decision": "PENDING",
+  "evidence": [],
+  "implementation_commit": null,
+  "closure_commit": null,
+  "timestamps": {
+    "started_at": null,
+    "closed_at": null
+  }
+}

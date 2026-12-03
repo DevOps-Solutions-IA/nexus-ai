@@ -1,0 +1,69 @@
+{
+  "$schema": "../phase-manifest.schema.json",
+  "schema_version": "1.0.0",
+  "id": "NXS-P32",
+  "title": "Production Deployment",
+  "objective": "Deliver Production Deployment and all mapped mandatory requirements using the ordered implementation and acceptance plan in docs/engineering/phase-plans/NXS-P32.md.",
+  "branch": "release/nxs-production",
+  "dependencies": [
+    "NXS-P31"
+  ],
+  "requirements_implemented": [
+    "NXS-COM-016",
+    "NXS-DEPLOY-001",
+    "NXS-DEPLOY-002",
+    "NXS-FLEET-012",
+    "NXS-INFER-006",
+    "NXS-LEARN-009",
+    "NXS-MKT-012",
+    "NXS-OPS-013",
+    "NXS-PAY-011",
+    "NXS-STABLE-005"
+  ],
+  "non_scope": [
+    "No work belonging to a later phase, no unauthorized main merge or production action, no weakening of existing authorities or quality gates.",
+    "Phase-specific implementation boundaries are defined in the execution plan and approved ADRs."
+  ],
+  "mandatory_gates": [
+    "repository_integrity",
+    "formatting",
+    "lint",
+    "typing",
+    "unit_tests",
+    "integration_tests",
+    "contract_tests",
+    "security_tests",
+    "concurrency_tests",
+    "resilience_tests",
+    "coverage",
+    "sast",
+    "secret_scan",
+    "dependency_security",
+    "container_scan",
+    "docker_build",
+    "non_root_runtime",
+    "graceful_shutdown",
+    "migration_validation",
+    "execution_guard",
+    "generic_phase_start",
+    "generic_closure",
+    "generic_next_phase",
+    "execution_lock",
+    "phase_neutral_ci",
+    "toolchain_consistency",
+    "agent_handoff",
+    "clean_room",
+    "documentation",
+    "regression",
+    "github_ci"
+  ],
+  "status": "PLANNED",
+  "decision": "PENDING",
+  "evidence": [],
+  "implementation_commit": null,
+  "closure_commit": null,
+  "timestamps": {
+    "started_at": null,
+    "closed_at": null
+  }
+}
