@@ -1,0 +1,337 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Product classification, not a readiness authority",
+  "status_authority": [
+    ".nxs/phase-registry.json",
+    ".nxs/requirements.json",
+    ".nxs/project-state.json"
+  ],
+  "commercial_availability_requires": [
+    "exact certified capability evidence",
+    "deployed authorized release",
+    "provider-specific proof where applicable",
+    "measured limits and recovery",
+    "customer acceptance and approved offer"
+  ],
+  "capability_groups": [
+    {
+      "id": "engineering-foundation",
+      "title": "Engineering and release governance",
+      "phases": [
+        "NXS-P00",
+        "NXS-P01"
+      ],
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUDIT-001",
+        "NXS-CACHE-001",
+        "NXS-CICD-001",
+        "NXS-CONFIG-001",
+        "NXS-CTX-001",
+        "NXS-DATA-001",
+        "NXS-ERROR-001",
+        "NXS-EVENT-001",
+        "NXS-GUARD-001",
+        "NXS-GUARD-002",
+        "NXS-HEALTH-001",
+        "NXS-LOG-001",
+        "NXS-MEM-001",
+        "NXS-MEM-002",
+        "NXS-MIGRATE-001",
+        "NXS-OBS-001",
+        "NXS-PLATFORM-001",
+        "NXS-PLATFORM-002",
+        "NXS-PLATFORM-003",
+        "NXS-READY-001",
+        "NXS-READY-002",
+        "NXS-RES-001",
+        "NXS-SEC-001",
+        "NXS-TELEMETRY-001"
+      ],
+      "references": [
+        "scripts",
+        "src/nexus_ai/core",
+        "src/nexus_ai/infrastructure",
+        "migrations"
+      ],
+      "commercial_boundary": "Engineering foundation; no standalone commercial claim."
+    },
+    {
+      "id": "tenant-control",
+      "title": "Organization, identity and configuration",
+      "phases": [
+        "NXS-P02",
+        "NXS-P03",
+        "NXS-P04",
+        "NXS-P05"
+      ],
+      "requirements": [
+        "NXS-AUTH-001",
+        "NXS-AUTH-002",
+        "NXS-AUTH-003",
+        "NXS-AUTH-004",
+        "NXS-AUTH-005",
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-AUTH-008",
+        "NXS-AUTH-009",
+        "NXS-CICD-002",
+        "NXS-DASH-001",
+        "NXS-DATA-002",
+        "NXS-EVENT-002",
+        "NXS-EVENT-003",
+        "NXS-EVENT-004",
+        "NXS-EVENT-005",
+        "NXS-EVENT-006",
+        "NXS-EVENT-007",
+        "NXS-EVENT-008",
+        "NXS-EVENT-009",
+        "NXS-ORG-001",
+        "NXS-ORG-002",
+        "NXS-ORG-003",
+        "NXS-SEC-003",
+        "NXS-TENANT-001",
+        "NXS-TENANT-002",
+        "NXS-TENANT-003",
+        "NXS-TENANT-004",
+        "NXS-TENANT-005"
+      ],
+      "references": [
+        "src/nexus_ai/domain",
+        "src/nexus_ai/events",
+        "src/nexus_ai/api"
+      ],
+      "commercial_boundary": "Mandatory tenant controls for every plan; no frontend claim."
+    },
+    {
+      "id": "customer-engagement",
+      "title": "Customer identity, messaging and OTP",
+      "phases": [
+        "NXS-P06",
+        "NXS-P09",
+        "NXS-P10"
+      ],
+      "requirements": [
+        "NXS-CUSTOMER-001",
+        "NXS-EMAIL-001",
+        "NXS-OTP-001",
+        "NXS-SMS-001",
+        "NXS-WA-001"
+      ],
+      "references": [
+        "src/nexus_ai/domain",
+        "src/nexus_ai/messaging",
+        "src/nexus_ai/otp"
+      ],
+      "commercial_boundary": "Verify real channel providers and customer integration before sale."
+    },
+    {
+      "id": "integration-and-tools",
+      "title": "Registered integration and tool execution",
+      "phases": [
+        "NXS-P07",
+        "NXS-P08"
+      ],
+      "requirements": [
+        "NXS-INT-001",
+        "NXS-TOOL-001"
+      ],
+      "references": [
+        "src/nexus_ai/integrations",
+        "src/nexus_ai/tools"
+      ],
+      "commercial_boundary": "Specific external connector compatibility is separately tested."
+    },
+    {
+      "id": "voice-and-telephony",
+      "title": "Voice, telephony and SIP edge",
+      "phases": [
+        "NXS-P11",
+        "NXS-P12",
+        "NXS-P19"
+      ],
+      "requirements": [
+        "NXS-EL-001",
+        "NXS-SCALE-002",
+        "NXS-TEL-001",
+        "NXS-VOICE-001"
+      ],
+      "references": [
+        "src/nexus_ai/telephony",
+        "src/nexus_ai/voice",
+        "src/nexus_ai/sip_edge",
+        "infrastructure/kamailio"
+      ],
+      "commercial_boundary": "Contract and lab evidence are not live provider certification."
+    },
+    {
+      "id": "ai-and-automation",
+      "title": "AI agents, workflows, scheduling and campaigns",
+      "phases": [
+        "NXS-P13",
+        "NXS-P14",
+        "NXS-P15",
+        "NXS-P16"
+      ],
+      "requirements": [
+        "NXS-AGENT-001",
+        "NXS-CAMP-001",
+        "NXS-SCHED-001",
+        "NXS-WF-001"
+      ],
+      "references": [
+        "src/nexus_ai/agents",
+        "src/nexus_ai/workflows",
+        "src/nexus_ai/scheduler",
+        "src/nexus_ai/campaigns"
+      ],
+      "commercial_boundary": "Bounded authority, approved use case and external effects."
+    },
+    {
+      "id": "human-operations",
+      "title": "Human operator and escalation",
+      "phases": [
+        "NXS-P17"
+      ],
+      "requirements": [
+        "NXS-HUMAN-001"
+      ],
+      "references": [
+        "src/nexus_ai/humans"
+      ],
+      "commercial_boundary": "Future UI and end-to-end customer acceptance required."
+    },
+    {
+      "id": "cell-platform",
+      "title": "Cell placement and resource admission",
+      "phases": [
+        "NXS-P18"
+      ],
+      "requirements": [
+        "NXS-SCALE-001"
+      ],
+      "references": [
+        "src/nexus_ai/cells"
+      ],
+      "commercial_boundary": "No automatic cross-cell relocation; measured capacity required."
+    },
+    {
+      "id": "trust-and-governance",
+      "title": "Sentinel, compliance and audit",
+      "phases": [
+        "NXS-P20",
+        "NXS-P21",
+        "NXS-P22"
+      ],
+      "requirements": [
+        "NXS-AUDIT-002",
+        "NXS-COMP-001",
+        "NXS-SRE-001"
+      ],
+      "references": [
+        "src/nexus_ai/sentinel",
+        "src/nexus_ai/compliance",
+        "src/nexus_ai/audit"
+      ],
+      "commercial_boundary": "No regulatory or universal audit certification implied."
+    },
+    {
+      "id": "commercial-control",
+      "title": "Metering, costs, subscriptions and commercial API",
+      "phases": [
+        "NXS-P23"
+      ],
+      "requirements": [
+        "NXS-COM-001",
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-COM-004",
+        "NXS-COM-005",
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-COST-001",
+        "NXS-METER-001"
+      ],
+      "references": [
+        "docs/engineering/commercial-control-plane-roadmap.md"
+      ],
+      "commercial_boundary": "Planned implementation; no commercial billing authority yet."
+    },
+    {
+      "id": "operational-assurance",
+      "title": "Observability, resilience, backup and hardening",
+      "phases": [
+        "NXS-P24",
+        "NXS-P25",
+        "NXS-P26",
+        "NXS-P27"
+      ],
+      "requirements": [
+        "NXS-AGENT-002",
+        "NXS-COM-008",
+        "NXS-COM-009",
+        "NXS-COM-010",
+        "NXS-COM-011",
+        "NXS-DR-001",
+        "NXS-HUMAN-002",
+        "NXS-OBS-002",
+        "NXS-RES-002",
+        "NXS-RES-003",
+        "NXS-SCHED-002",
+        "NXS-SEC-002",
+        "NXS-SEC-004",
+        "NXS-SRE-002",
+        "NXS-SUPPLY-001",
+        "NXS-WF-002"
+      ],
+      "references": [
+        "docs/product/saas-operating-model.md"
+      ],
+      "commercial_boundary": "Target proofs; do not promise service levels before measurements."
+    },
+    {
+      "id": "capacity-and-recovery",
+      "title": "Capacity and fault-injection certification",
+      "phases": [
+        "NXS-P28",
+        "NXS-P29"
+      ],
+      "requirements": [
+        "NXS-CAP-001",
+        "NXS-CAP-002",
+        "NXS-CAP-003",
+        "NXS-CHAOS-001",
+        "NXS-COM-012",
+        "NXS-COM-013",
+        "NXS-FAILOVER-001"
+      ],
+      "references": [
+        "docs/product/saas-operating-model.md"
+      ],
+      "commercial_boundary": "Measured workload and recovery envelope only."
+    },
+    {
+      "id": "delivery-and-launch",
+      "title": "Backend certification, release and deployment",
+      "phases": [
+        "NXS-P30",
+        "NXS-P31",
+        "NXS-P32"
+      ],
+      "requirements": [
+        "NXS-CERT-001",
+        "NXS-CERT-002",
+        "NXS-COM-014",
+        "NXS-COM-015",
+        "NXS-COM-016",
+        "NXS-DEPLOY-001",
+        "NXS-DEPLOY-002",
+        "NXS-RELEASE-001"
+      ],
+      "references": [
+        "docs/runbooks/phase-lifecycle.md"
+      ],
+      "commercial_boundary": "Backend completion is distinct from frontend and market launch."
+    }
+  ]
+}

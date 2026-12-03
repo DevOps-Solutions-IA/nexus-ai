@@ -126,6 +126,10 @@ Cross-cutting platform layers include:
 - Explicit concurrency fencing and bounded work loops.
 - Evidence-driven phase closure and release readiness.
 
+## SaaS product and operating model
+
+See the [product dossier](docs/product/README.md) for enterprise positioning, target customers, configurable commercial packages, unit economics, operating model, future frontend and machine-readable capability classification. This is strategy and planned scope, not a claim of launch or commercial availability.
+
 ## Product capabilities
 
 The target Nexus AI platform includes:

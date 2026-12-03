@@ -1,0 +1,24 @@
+# Future SaaS experience and brand
+
+Planning only. No frontend implementation, screenshot or approved brand assets. ADR-0007 remains binding: backend contracts and certification precede customer frontend. Next.js is the expected stack, not an implemented app. This document adds design acceptance guidance, not an executable backend phase.
+
+## Brand and presentation
+Canonical brand: Nexus AI by DevOps Solutions IA (ADR-0001); technical prefix NXS. Present an enterprise, calm, premium and accessible interface: restrained neutral palette, legible typography, clear hierarchy, purposeful status colors, no decorative clutter or fictional operational statistics. Visual identity, domain, trademarks and exact components require owner approval. Do not describe NEXUS as a certified regulator, human replacement or unlimited autonomous service.
+
+## Information architecture
+| Surface | Intended users | Modules |
+|---|---|---|
+| Public website | Prospects | Home, solutions/use cases, platform, security/trust, plans or contact sales, docs, request demo, support and legal |
+| Master Owner | Authorized platform administrators | Overview, organizations, plans, subscriptions, costs/usage, invoices/payments, discounts, partners, infrastructure, releases, alerts, audit, access management |
+| Organization Owner | Tenant administrators | Overview, agent configuration, workflows, scheduling, campaigns, channels, integrations, customers, users/roles, budget/consumption, subscription, invoices, audit |
+| Operator workspace | Tenant human operators | Assigned conversations, queue, permitted customer context, escalation, voice/messaging and task status |
+| Partner / White Label | Authorized delegated partners | Scoped customer portfolio, branding, delegated onboarding, contracted subscriptions/prices, usage summaries, commissions/margins and support |
+| Developer experience | Authorized developers | Versioned API docs, scoped credentials, integration configuration, sandbox examples and webhooks |
+
+Master Owner is not a universal tenant-content reader; commercial administration and infrastructure/security rights are separate. Tenant and partner navigation must follow RBAC and commercial entitlements from backend contracts. Hiding a menu item never authorizes or prevents an API operation. Provider/model keys never reach browsers or model prompts.
+
+## Core flows
+Onboard organization -> assign versioned subscription -> configure approved capabilities -> connect sandbox channel -> validate agent/tool/workflow -> activate with required permission -> observe usage -> handle human handoff -> inspect audit -> reconcile invoice -> renew/change/offboard. Show actual receipt and reconciliation status; avoid displaying estimated usage as confirmed charges. Explain quota exhaustion and safe downgrade without data destruction. Use accessible loading/error/empty/permission states, predictable navigation, keyboard interaction, responsive layouts, clear data tables and export permissions. Display tenant context prominently; no shared browser cache or stale data on organization switch.
+
+## Frontend acceptance before launch
+A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.

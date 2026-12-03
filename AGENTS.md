@@ -55,6 +55,10 @@ implementation and evidence. Fixed-duration sleeps cannot prove happens-before i
 concurrency tests; use observable semantic boundaries. Dependency security is
 time-sensitive and must be checked against the candidate's resolved environment.
 
+## Product and commercial traceability
+
+Consult [the SaaS product dossier](docs/product/README.md) and its capability catalog when changing product scope, requirements, architecture or customer-facing claims. Keep the catalog mapped to every canonical phase and requirement; the product traceability test validates coverage and reference paths. The registry and evidence remain authoritative. A planned commercial offer, provider contract test or frontend concept cannot grant runtime authority or certify availability. Do not start the frontend before backend certification.
+
 ## Before implementation
 
 1. Read this file.
