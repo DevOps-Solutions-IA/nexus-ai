@@ -38,5 +38,9 @@ No free infrastructure promise: evaluate quotas, commercial-use terms, egress, s
 ## Customer journey
 Discovery and data/privacy scope -> qualified pilot and success baseline -> signed scope and service limits -> authorized organization provisioning/plan assignment -> verified integrations and test channels -> user training and human fallback -> acceptance and controlled go-live -> ongoing usage/support and renewal -> export/offboarding under approved retention policy. Commercial and technical approvals are independent. Never delete customer data simply because a subscription is downgraded or suspended.
 
+See [international strategy](international-market-strategy.md) for approved planning scope, regional price hypotheses and market entry sequence. No price has been activated.
+
+Payment economics and transparent price gross-up are defined in [payment provider strategy](payment-provider-strategy.md); separate surcharges remain disabled until expressly permitted.
+
 ## Release to market
 A commercial offer needs evidence of the deployed immutable release, live external channel/processor tests where sold, validated quotas and cost model, approved legal terms and data-processing/retention arrangements, escalation and incident response, documented support and recovery objectives, and explicit go-live authority. Establish service objectives from P24–P29 measurements; do not advertise 99.99%, unlimited traffic, guaranteed savings, regulatory certifications or global residency until proven and contracted. The frontend and buyer acceptance are additional prerequisites to a public self-service SaaS launch.

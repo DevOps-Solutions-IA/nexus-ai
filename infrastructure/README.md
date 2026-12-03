@@ -19,6 +19,8 @@ The [SaaS operating model](../docs/product/saas-operating-model.md) classifies l
 
 Planned commercial operational controls (P24-P32), including telemetry, recovery, capacity and deployment verification: [commercial roadmap](../docs/engineering/commercial-control-plane-roadmap.md). No commercial readiness or provider activation is implied.
 
+Market-specific provider/data-route eligibility, recovery, capacity and controlled activation are planned in [international strategy](../docs/product/international-market-strategy.md); no geographic residency or live provider claim.
+
 <!-- NXS:DOC_STATUS_START -->
 > Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
 

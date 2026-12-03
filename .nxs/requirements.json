@@ -2242,7 +2242,10 @@
         "NXS-CERT-001",
         "NXS-AGENT-002",
         "NXS-RES-003",
-        "NXS-COM-014"
+        "NXS-COM-014",
+        "NXS-MKT-010",
+        "NXS-PAY-009",
+        "NXS-STABLE-004"
       ],
       "implementation_evidence": [],
       "validation_evidence": []
@@ -2530,6 +2533,436 @@
       "dependencies": [
         "NXS-COM-015",
         "NXS-DEPLOY-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-001",
+      "category": "COMMERCIAL",
+      "title": "Regional offers and currency-aware commercial policy",
+      "description": "Version product bundles, country/market offers, local currency and settlement currency, negotiated contracts, usage and implementation fees, price floors and discounts. Keep provider costs distinct from prices and accounting; bind exchange rates, tax treatment and rounding to approved revisions. Quotes require measured unit costs and human-approved offer; no implicit price activation or automatic tax exemption.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-001",
+        "NXS-COM-005",
+        "NXS-COM-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-002",
+      "category": "COMMERCIAL",
+      "title": "Market enrollment and provider eligibility contracts",
+      "description": "Persist organization contracting jurisdiction, approved service markets, supported languages, billing entity, provider capability and explicit channel/sector eligibility. All markets default disabled; commercial entitlement cannot override regulatory authorization. Provide bounded APIs for market configuration and approval evidence; no real provider activation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-COM-003",
+        "NXS-COM-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-003",
+      "category": "OBSERVABILITY",
+      "title": "Market economics and service-level evidence",
+      "description": "Measure per-market provider and service cost, revenue, gross margin, retention, acquisition/onboarding/support costs and approved pilot outcome metrics with documented denominators, currency and reconciliation. Instrument channel and workload SLOs; do not infer market demand or publish unverified savings or uptime.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-COM-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-004",
+      "category": "RESILIENCE",
+      "title": "Market and provider policy continuity",
+      "description": "Recover commercial and market eligibility state and provider outages without bypassing consent, jurisdiction, channel policy or original execution identity. Stale or unavailable authorization fails closed for new external effects; reconcile in-flight ambiguous work. Provider substitution requires separately verified eligibility and no implicit data transfer.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-MKT-002",
+        "NXS-MKT-003",
+        "NXS-COM-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Jurisdiction-aware data lifecycle and restore",
+      "description": "Prove backup and restore preserve approved region, processor, retention, legal hold, privacy request and deletion policies, with reconciliation of restored records and financial/audit retention exceptions. No unauthorized regional copy or resurrection of data lawfully deleted. Document recovery objectives and approved transfer mechanisms.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-MKT-004",
+        "NXS-COM-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-006",
+      "category": "SECURITY",
+      "title": "Versioned jurisdiction policy enforcement",
+      "description": "Extend P21 compliance authority with reviewed versioned policies for contracting entity, organization/recipient jurisdiction, channel, purpose, sector, consent/revocation, suppression lists, time zone and permitted windows, AI disclosure, recording, lawful processing and cross-border routing. Re-evaluate at authoritative side-effect boundaries including scheduled work, agents, tools and partner operations; unknown or conflicting applicability denies or requires human resolution. Models and plan selection cannot grant legal authority. Require negative tests, provenance, effective dates, expiry and audit; legal review is independent.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-MKT-002",
+        "NXS-MKT-004",
+        "NXS-COM-011",
+        "NXS-COMP-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-007",
+      "category": "SECURITY",
+      "title": "Privacy operations and provider due diligence",
+      "description": "Implement authorized data-subject request workflows, access/export/correction/deletion/retention with tenant isolation, legal holds and auditable outcomes. Maintain approved subprocessors, purpose/region restrictions, data maps, sector risk classification, security incident escalation and provider contracts. No automatic activation of sensitive or regulated uses; legal/privacy review and provider terms precede each market.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-MKT-006",
+        "NXS-MKT-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-008",
+      "category": "CAPACITY",
+      "title": "Market and offer capacity qualification",
+      "description": "Measure actual workload, language/channel latency, provider limits, availability and cost envelopes by candidate region and offer. Test bounded reservations and fairness; no unlimited usage, fixed node count, residency or SLA promise without evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-MKT-003",
+        "NXS-COM-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-009",
+      "category": "CERTIFICATION",
+      "title": "Market-specific fault and policy continuity tests",
+      "description": "In disposable environments prove no unapproved routing, duplicate charges, unauthorized contact or loss of policy provenance during provider/network failures, stale config, jurisdiction change, consent revocation, restore or retries. Preserve recovery evidence and approved region restrictions.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-MKT-005",
+        "NXS-MKT-008",
+        "NXS-COM-013"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-010",
+      "category": "CERTIFICATION",
+      "title": "International commercial control certification",
+      "description": "Bind all international control implementations and negative tests to exact certified backend candidate; require complete market policy provenance, quote/ledger reconciliation, provider boundary and privacy/recovery evidence. Technical certification is not statutory compliance or approval to sell; individual markets may remain disabled pending external evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-MKT-007",
+        "NXS-MKT-009",
+        "NXS-COM-014"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-011",
+      "category": "RELEASE",
+      "title": "Market onboarding and commercial release package",
+      "description": "Publish versioned market configuration schemas, legal-review checklist, provider and data-flow inventory, pricing and support templates, localization/contract API contracts and enablement/rollback runbooks. No executable legal rule defaults, unsupported prices or live credentials in release.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-MKT-010",
+        "NXS-COM-015"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-012",
+      "category": "DEPLOYMENT",
+      "title": "Controlled market activation and launch admission",
+      "description": "Keep all countries disabled until explicit owner approval, current local legal/tax/sector review, valid processor and provider terms, tested channels/data routes, measured capacity, approved prices/contracts and sandbox smoke evidence. Bind each market activation to release and policy revisions; support revocation/suspension without data destruction. Public self-service launch additionally requires separately certified frontend, terms and customer acceptance. No obligation to activate all candidate countries.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-MKT-011",
+        "NXS-COM-016"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-001",
+      "category": "COMMERCIAL",
+      "title": "Payment provider eligibility and cost catalog",
+      "description": "Version per-entity, market, method and currency provider quotes, processing and recurring fees, fixed/minimum fees, FX, tax on fees, payout/reserve, refunds, disputes and monthly fees; compare expected total cost and net collection, not headline rate. Record official sources, date, quote expiry, contractual approval, eligibility and renewal; unknown fees never equal zero.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-COM-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-002",
+      "category": "COMMERCIAL",
+      "title": "Membership fee recovery and payment adapter contract",
+      "description": "Recover approved expected collection costs through transparent total subscription pricing, with deterministic gross-up and currency rounding. Default separate surcharges disabled; permit only with specific legal, network and acquiring-contract approval, applicable instrument and cap, prior disclosure and consent. No disguised method-dependent fees. Design provider-hosted/tokenized sandbox adapter, authorization, renewal/cancellation, mandate and ledger reconciliation; no PAN/CVV storage or live provider integration in planning.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-PAY-001",
+        "NXS-COM-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-003",
+      "category": "OBSERVABILITY",
+      "title": "Payment net yield and reconciliation metrics",
+      "description": "Measure settled net proceeds, actual fee and FX variance, payment success, churn, disputes, refunds, payout lag, reserve liquidity and effective collection cost by provider and market. Distinguish fees, recoverable input tax, tax withheld, cash and revenue; report with bounded and privacy-safe metrics. Include stablecoin network, RPC/screening, treasury and off-ramp costs, depeg/FX and settlement variance separately.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-PAY-002",
+        "NXS-MKT-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-004",
+      "category": "RESILIENCE",
+      "title": "Payment recovery and provider continuity",
+      "description": "Reconcile ambiguous charges and settlement via authenticated authoritative receipts; no cross-provider retry until outcome resolved, no duplicate debit, no token reuse outside consent or provider boundary. Preserve invoice, mandate and payment identities; use controlled manual bank transfer fallback and explicit customer reauthorization when necessary. Preserve stablecoin payment intent and chain receipt through outages and finality changes; no second credit or unsafe replay.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-PAY-003",
+        "NXS-COM-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Payment ledger and mandate restoration",
+      "description": "Prove restoration of invoice/payment/refund/dispute/fee ledger and approved mandate references, reconcile external settlements, preserve revocations and legal retention; no replayed charges or stored card credentials. Restore read-only chain reconciliation cursors and treasury references without exposing signing material or reissuing transfers.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-PAY-004",
+        "NXS-MKT-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-006",
+      "category": "SECURITY",
+      "title": "Acquirer and payment compliance approval",
+      "description": "Require per-entity provider KYB/KYC/beneficial-owner approval, bank/settlement eligibility, accurate business and MCC description, restricted-sector and sanctions review, provider licensing/contract and privacy/PCI evidence, current surcharge law and scheme rules, recurring consent, SCA/3DS where applicable, refund/chargeback terms and audit. Hosted checkout reduces but does not eliminate PCI obligations; confirm SAQ scope with acquirer. NEXUS sells its own SaaS, not custody or third-party merchant processing; reseller collection or split payouts require separate approved legal/architecture scope.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-PAY-005",
+        "NXS-MKT-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-007",
+      "category": "CAPACITY",
+      "title": "Payment cost and renewal workload qualification",
+      "description": "Measure renewal bursts, provider limits, actual approval rates, total costs, settlement delay and expected risk by payment rail; test price floor at measured volume and stress scenarios. No automatic claim of lowest-cost processor. Measure approved chain observation/finality throughput and effective stablecoin settlement costs.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-PAY-003",
+        "NXS-MKT-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-008",
+      "category": "CERTIFICATION",
+      "title": "Payment fault and duplicate-charge protection",
+      "description": "Test duplicated and out-of-order webhooks, charge timeout, processor outage, renewal races, chargebacks, refunds, stale price/consent and payout mismatch in sandbox; prove reconciliation and no duplicate charge or unsafe provider failover.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-PAY-005",
+        "NXS-PAY-007",
+        "NXS-MKT-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-009",
+      "category": "CERTIFICATION",
+      "title": "Payment backend and fee-policy certification",
+      "description": "Require exact candidate evidence for quote arithmetic, total disclosure, prohibited surcharge rejection, mandate lifecycle, provider-independent ledger and compliance gate; no live processing or statutory approval implied.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-PAY-006",
+        "NXS-PAY-008",
+        "NXS-MKT-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-010",
+      "category": "RELEASE",
+      "title": "Payment procurement and release package",
+      "description": "Publish approved adapter contracts and sandbox runbook, pricing revision and settlement reconciliation procedures, fee/contract review checklist and provider exit plan; no secrets or live configuration. Include stablecoin quote/receipt, treasury and incident/issuer-freeze runbooks with no live secrets.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-PAY-009",
+        "NXS-MKT-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-011",
+      "category": "DEPLOYMENT",
+      "title": "Payment provider admission per market",
+      "description": "Enable only explicit authorized merchant entity/provider/method/currency pair with accepted KYB, contract, current official/negotiated fee quote, legal and tax approval, PCI scope, tested sandbox, controlled live pilot approval, settlement/reconciliation evidence and rollback. All researched candidates remain disabled until then.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-PAY-010",
+        "NXS-MKT-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-001",
+      "category": "COMMERCIAL",
+      "title": "Direct stablecoin settlement contracts",
+      "description": "Optional direct USDT/USDC settlement for own SaaS invoices only. Version approved native issuer asset/network identity, fiat denomination, quote source/expiry, integer atomic units, exact payment intent and confirmed on-chain receipt; account for under/over/late/wrong-network payments and prevent duplicate invoice credit. No blanket dollar parity assumption, autonomous debit, customer custody, exchange, bridge or third-party settlement. No real wallets or funds during development.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-PAY-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-002",
+      "category": "SECURITY",
+      "title": "Stablecoin treasury and jurisdiction eligibility",
+      "description": "Require legal review of own-account merchant acceptance, sanctions/AML and risk-based source screening, issuer restrictions, permitted asset/network/market, tax/accounting, approved off-ramp, treasury key segregation and dual-control signing/refunds. Reject unknown/high-risk payments into review; no automatic service activation before verified settlement and compliance approval. Never put private keys in API/runtime/model; no evasion of issuer freezes or restrictions. UAE USD stablecoins disabled absent affirmative legal basis; EU MiCA issuer/service eligibility verified.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-STABLE-001",
+        "NXS-PAY-006",
+        "NXS-MKT-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-003",
+      "category": "CERTIFICATION",
+      "title": "Stablecoin finality and reconciliation",
+      "description": "Test synthetic transfers, failed RPC, reorg/finality, duplicate event, spoofed token/network, amount/precision, wrong destination, late/partial/overpayment, issuer freeze/depeg and unavailable screening. Reconcile authoritative receipt and invoice exactly once logically; no irreversible live transaction in tests. Demonstrate recovery and key/treasury procedures with test fixtures; no auto refund to unverified address.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-STABLE-002",
+        "NXS-PAY-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-004",
+      "category": "CERTIFICATION",
+      "title": "Stablecoin backend acceptance",
+      "description": "Bind exact candidate to stablecoin receipt integrity, treasury and policy boundaries, net cost calculations, accounting/reconciliation and synthetic fault evidence. Technical certification does not authorize live assets, wallets, markets or funds.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-STABLE-003",
+        "NXS-PAY-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-005",
+      "category": "DEPLOYMENT",
+      "title": "Controlled stablecoin method activation",
+      "description": "Default disabled. Activate only approved entity, market, native issuer asset/network, legal/accounting and sanctions review, treasury custody/segregated signer, verified receiving destination, measured fee and off-ramp cost, finality policy and explicit authorized pilot; release documentation and emergency suspension required. Never hold customer funds or offer conversion/withdrawal services.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-STABLE-004",
+        "NXS-PAY-011"
       ],
       "implementation_evidence": [],
       "validation_evidence": []

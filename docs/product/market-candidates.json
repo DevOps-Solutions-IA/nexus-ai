@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0.0",
+  "purpose": "Non-executable market research and planning; not policy or activation authority",
+  "markets": [
+    {
+      "country": "CO",
+      "priority": 1,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "MX",
+      "priority": 1,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "CL",
+      "priority": 2,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "PE",
+      "priority": 2,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "ES",
+      "priority": 3,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "US",
+      "priority": 3,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    },
+    {
+      "country": "AE",
+      "priority": 3,
+      "status": "DISABLED_PENDING_REVIEW",
+      "approved_policy_revision": null,
+      "approved_release": null,
+      "approval_evidence": []
+    }
+  ],
+  "requirements": [
+    "NXS-MKT-001",
+    "NXS-MKT-002",
+    "NXS-MKT-003",
+    "NXS-MKT-004",
+    "NXS-MKT-005",
+    "NXS-MKT-006",
+    "NXS-MKT-007",
+    "NXS-MKT-008",
+    "NXS-MKT-009",
+    "NXS-MKT-010",
+    "NXS-MKT-011",
+    "NXS-MKT-012"
+  ]
+}

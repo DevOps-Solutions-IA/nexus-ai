@@ -130,6 +130,8 @@ Cross-cutting platform layers include:
 
 See the [product dossier](docs/product/README.md) for enterprise positioning, target customers, configurable commercial packages, unit economics, operating model, future frontend and machine-readable capability classification. This is strategy and planned scope, not a claim of launch or commercial availability.
 
+International expansion planning: [market strategy](docs/product/international-market-strategy.md), [ADR-0105](docs/adr/0105-international-market-admission.md). Markets and price hypotheses are not live offers.
+
 ## Product capabilities
 
 The target Nexus AI platform includes:
