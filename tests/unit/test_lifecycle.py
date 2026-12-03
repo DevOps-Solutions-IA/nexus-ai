@@ -520,3 +520,34 @@ def test_reopen_rejects_ready_dependent_without_writes(
         transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
     assert {p: p.read_bytes() for p in before} == before
     validate_invariants(lifecycle_repo)
+
+
+def test_reopen_restores_current_phase_after_suspension_model(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    checkout(PHASE_BRANCH["NXS-P02"])
+    start("NXS-P02", "codex", root=lifecycle_repo)
+    transition("NXS-P02", "BLOCKED", root=lifecycle_repo)
+    # Model a future governed suspension; this is fixture-only, not a supported CLI.
+    state_path = lifecycle_repo / ".nxs/project-state.json"
+    state = _state(lifecycle_repo)
+    state["active_phase"] = None
+    state["next_allowed_execution"] = next_allowed_execution(lifecycle_repo, state=state)
+    write_json(state_path, state)
+    lock_module.release(lifecycle_repo, "NXS-P02")
+    validate_invariants(lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    state = _state(lifecycle_repo)
+    assert state["active_phase"] == state["current_phase"]["id"] == "NXS-P01"
+    assert state["current_phase"]["status"] == "VALIDATING"
+    assert state["current_phase"]["decision"] == "PENDING"
+    assert state["current_phase"]["branch"] == PHASE_BRANCH["NXS-P01"]
+    assert state["current_phase"]["implementation_commit"] is None
+    assert state["current_phase"]["closure_commit"] is None
+    assert _registry(lifecycle_repo)["NXS-P02"]["status"] == "BLOCKED"
+    assert evaluate_guard(lifecycle_repo, "NXS-P02", PHASE_BRANCH["NXS-P02"]).result == "BLOCK"
+    validate_invariants(lifecycle_repo)
