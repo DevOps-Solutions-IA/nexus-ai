@@ -1,0 +1,643 @@
+{
+  "status": "DESIGN_ONLY",
+  "cases": [
+    {
+      "id": "A11-001",
+      "surface": "public",
+      "scenario": "unapproved market checkout",
+      "requirements": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-MKT-012",
+        "NXS-COM-016"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-002",
+      "surface": "public",
+      "scenario": "unsupported product claim",
+      "requirements": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-MKT-012",
+        "NXS-COM-016"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-003",
+      "surface": "public",
+      "scenario": "demo vs live distinction",
+      "requirements": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-MKT-012",
+        "NXS-COM-016"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-004",
+      "surface": "public",
+      "scenario": "legal content absent",
+      "requirements": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-MKT-012",
+        "NXS-COM-016"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-005",
+      "surface": "master_owner",
+      "scenario": "platform read without tenant content",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-006",
+      "surface": "master_owner",
+      "scenario": "approval hash mismatch",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-007",
+      "surface": "master_owner",
+      "scenario": "ambiguous payment receipt",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-008",
+      "surface": "master_owner",
+      "scenario": "unknown capacity or cost",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-009",
+      "surface": "master_owner",
+      "scenario": "expired proposal",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-010",
+      "surface": "master_owner",
+      "scenario": "AI offline fallback",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-011",
+      "surface": "master_owner",
+      "scenario": "stale snapshot",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-012",
+      "surface": "master_owner",
+      "scenario": "unapproved export",
+      "requirements": [
+        "NXS-COM-007",
+        "NXS-COM-008",
+        "NXS-FLEET-003",
+        "NXS-FLEET-006",
+        "NXS-OPS-003",
+        "NXS-OPS-008"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-013",
+      "surface": "organization_owner",
+      "scenario": "cross-tenant URL",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-014",
+      "surface": "organization_owner",
+      "scenario": "stale scope response",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-015",
+      "surface": "organization_owner",
+      "scenario": "permission revoked",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-016",
+      "surface": "organization_owner",
+      "scenario": "quota exhausted",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-017",
+      "surface": "organization_owner",
+      "scenario": "lost mutation receipt",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-018",
+      "surface": "organization_owner",
+      "scenario": "conflicting revision",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-019",
+      "surface": "organization_owner",
+      "scenario": "duplicate payment",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-020",
+      "surface": "organization_owner",
+      "scenario": "currency mismatch",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007",
+        "NXS-DASH-001",
+        "NXS-COM-003",
+        "NXS-COM-005"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-021",
+      "surface": "operator",
+      "scenario": "unassigned conversation",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-022",
+      "surface": "operator",
+      "scenario": "revoked operator grant",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-023",
+      "surface": "operator",
+      "scenario": "handoff receipt absent",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-024",
+      "surface": "operator",
+      "scenario": "duplicate message",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-025",
+      "surface": "operator",
+      "scenario": "ambiguous voice dispatch",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-026",
+      "surface": "operator",
+      "scenario": "cross-tenant search",
+      "requirements": [
+        "NXS-AUTH-006",
+        "NXS-AUTH-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-027",
+      "surface": "partner",
+      "scenario": "portfolio mismatch",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-028",
+      "surface": "partner",
+      "scenario": "revoked delegation",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-029",
+      "surface": "partner",
+      "scenario": "cross-portfolio export",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-030",
+      "surface": "partner",
+      "scenario": "unapproved regional offer",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-031",
+      "surface": "partner",
+      "scenario": "commission reconciliation",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-032",
+      "surface": "partner",
+      "scenario": "delegated onboarding capacity",
+      "requirements": [
+        "NXS-COM-006",
+        "NXS-COM-007",
+        "NXS-MKT-002"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-033",
+      "surface": "developer",
+      "scenario": "webhook invalid signature",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-034",
+      "surface": "developer",
+      "scenario": "secret leak in client",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-035",
+      "surface": "developer",
+      "scenario": "version contract change",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-036",
+      "surface": "developer",
+      "scenario": "unbounded list query",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-037",
+      "surface": "developer",
+      "scenario": "sandbox vs live credential",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-038",
+      "surface": "developer",
+      "scenario": "unknown operation",
+      "requirements": [
+        "NXS-API-001",
+        "NXS-AUTH-009",
+        "NXS-COM-007"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-039",
+      "surface": "cross_surface",
+      "scenario": "concurrent refresh",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-040",
+      "surface": "cross_surface",
+      "scenario": "logout late response",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-041",
+      "surface": "cross_surface",
+      "scenario": "scope switch cache",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-042",
+      "surface": "cross_surface",
+      "scenario": "session revoked",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-043",
+      "surface": "cross_surface",
+      "scenario": "keyboard focus",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-044",
+      "surface": "cross_surface",
+      "scenario": "200 percent text zoom",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-045",
+      "surface": "cross_surface",
+      "scenario": "mobile text clipping",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-046",
+      "surface": "cross_surface",
+      "scenario": "screen reader status",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-047",
+      "surface": "cross_surface",
+      "scenario": "partial service outage",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-048",
+      "surface": "cross_surface",
+      "scenario": "rate-limit problem details",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-049",
+      "surface": "cross_surface",
+      "scenario": "currency and timezone formatting",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    },
+    {
+      "id": "A11-050",
+      "surface": "cross_surface",
+      "scenario": "no false terminal success",
+      "requirements": [
+        "NXS-AUTH-004",
+        "NXS-AUTH-007",
+        "NXS-API-001"
+      ],
+      "status": "NOT_RUN",
+      "acceptance": "Verify server-authorized scope and actual state/receipt, explicit UI status, absence of forbidden effects, and applicable accessibility/error behavior. Define typed fixture and expected result before implementation."
+    }
+  ]
+}

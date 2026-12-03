@@ -1,0 +1,262 @@
+{
+  "status": "DESIGN_ONLY",
+  "source_baseline": "44abeb624fcd1f204202e1d617668aa296e7d6d2",
+  "modules": [
+    {
+      "module": "overview",
+      "status": "DESIGN_ONLY",
+      "read_contract": "read-only composed summaries",
+      "command_boundary": "no action authority",
+      "requirements": [
+        {
+          "id": "NXS-COM-008",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-FLEET-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-009",
+          "phase": "NXS-P28"
+        }
+      ]
+    },
+    {
+      "module": "business",
+      "status": "DESIGN_ONLY",
+      "read_contract": "commercial authorized projections",
+      "command_boundary": "domain-specific commercial/subscriber authority",
+      "requirements": [
+        {
+          "id": "NXS-COM-001",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-002",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-003",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-004",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-005",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-006",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-COM-007",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-MKT-002",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-PAY-002",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-STABLE-001",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-FLEET-001",
+          "phase": "NXS-P23"
+        },
+        {
+          "id": "NXS-OPS-001",
+          "phase": "NXS-P23"
+        }
+      ]
+    },
+    {
+      "module": "infrastructure",
+      "status": "DESIGN_ONLY",
+      "read_contract": "inventory, capacity and plan receipts",
+      "command_boundary": "dedicated provisioner, owner approval and policy",
+      "requirements": [
+        {
+          "id": "NXS-FLEET-002",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-FLEET-004",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-FLEET-006",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-FLEET-007",
+          "phase": "NXS-P28"
+        },
+        {
+          "id": "NXS-FLEET-008",
+          "phase": "NXS-P28"
+        },
+        {
+          "id": "NXS-FLEET-012",
+          "phase": "NXS-P32"
+        }
+      ]
+    },
+    {
+      "module": "operations",
+      "status": "DESIGN_ONLY",
+      "read_contract": "incident and recovery projections",
+      "command_boundary": "owning subsystem typed executor",
+      "requirements": [
+        {
+          "id": "NXS-OBS-002",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-RES-003",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-FLEET-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-005",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-OPS-007",
+          "phase": "NXS-P26"
+        },
+        {
+          "id": "NXS-DR-001",
+          "phase": "NXS-P26"
+        }
+      ]
+    },
+    {
+      "module": "intelligence",
+      "status": "DESIGN_ONLY",
+      "read_contract": "evidence, model/knowledge/eval and policy status",
+      "command_boundary": "no model authority; approved domain workflow only",
+      "requirements": [
+        {
+          "id": "NXS-OPS-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-004",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-006",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-OPS-008",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-LEARN-001",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-LEARN-002",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-LEARN-004",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-INFER-001",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-INFER-006",
+          "phase": "NXS-P32"
+        }
+      ]
+    },
+    {
+      "module": "security-audit",
+      "status": "DESIGN_ONLY",
+      "read_contract": "authorized policy and audit projections",
+      "command_boundary": "separate grants and review, no secret access",
+      "requirements": [
+        {
+          "id": "NXS-AUDIT-002",
+          "phase": "NXS-P22"
+        },
+        {
+          "id": "NXS-SEC-002",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-SEC-004",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-SUPPLY-001",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-MKT-006",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-MKT-007",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-PAY-006",
+          "phase": "NXS-P27"
+        }
+      ]
+    },
+    {
+      "module": "exception-inbox",
+      "status": "DESIGN_ONLY",
+      "read_contract": "deduplicated evidence and decision status",
+      "command_boundary": "acknowledge or propose; actual effects in domain authority",
+      "requirements": [
+        {
+          "id": "NXS-FLEET-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-003",
+          "phase": "NXS-P24"
+        },
+        {
+          "id": "NXS-OPS-005",
+          "phase": "NXS-P25"
+        },
+        {
+          "id": "NXS-OPS-008",
+          "phase": "NXS-P27"
+        },
+        {
+          "id": "NXS-FLEET-010",
+          "phase": "NXS-P30"
+        },
+        {
+          "id": "NXS-OPS-011",
+          "phase": "NXS-P30"
+        }
+      ]
+    }
+  ]
+}

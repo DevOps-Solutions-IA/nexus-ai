@@ -6,6 +6,20 @@ This file is the mandatory universal entrypoint for Codex, Claude Code, DeepSeek
 
 Do not trust conversational memory. GitHub, Git history, and machine-readable NXS state are authoritative, in that order. Never infer a READY state or fabricate evidence.
 
+## Mandatory continuity and sequential delivery
+
+Read [permanent engineering handoff](docs/engineering/agent-continuity.md) and
+[phase execution plans](docs/engineering/phase-plans/README.md) before any phase
+work, including resuming interrupted execution. Fetch and reconcile approved
+stacked changes, preserve all worktrees and evidence, and read the current phase's
+manifest and implementation plan. Map every mandatory requirement to actual
+implementation and acceptance tests before coding. Do not start P23 with missing
+approved scope. No next phase until actual READY/GO, complete mandatory local
+and exact-head GitHub gates, review and separate closure commit are verified.
+Use the official lock and lifecycle; a failing gate is NO_GO/PENDING, not a waiver.
+Do not confuse a planning PR, generated manifest or isolated test with delivery.
+No main merge or production deployment without explicit owner authorization.
+
 ## Documentation synchronization — mandatory, fail-closed
 
 `README.md` and `infrastructure/README.md` **must remain synchronized** with
@@ -54,6 +68,10 @@ certification policy. A resolved obligation must bind its completed owner's actu
 implementation and evidence. Fixed-duration sleeps cannot prove happens-before in
 concurrency tests; use observable semantic boundaries. Dependency security is
 time-sensitive and must be checked against the candidate's resolved environment.
+
+## Product and commercial traceability
+
+Consult [the SaaS product dossier](docs/product/README.md) and its capability catalog when changing product scope, requirements, architecture or customer-facing claims. Keep the catalog mapped to every canonical phase and requirement; the product traceability test validates coverage and reference paths. The registry and evidence remain authoritative. A planned commercial offer, provider contract test or frontend concept cannot grant runtime authority or certify availability. Do not start the frontend before backend certification.
 
 ## Before implementation
 

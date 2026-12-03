@@ -6,6 +6,7 @@ import json
 import secrets
 import socket
 import sys
+from ipaddress import IPv4Address
 from pathlib import Path
 from typing import Any
 from uuid import uuid4
@@ -136,6 +137,20 @@ async def cancel_pending_invite(
                 break
 
 
+def container_ipv4(container: dict[str, Any], network: str = "bridge") -> str:
+    """Read the selected network endpoint, supported by Docker 28 and 29."""
+    endpoint = container.get("NetworkSettings", {}).get("Networks", {}).get(network)
+    if not isinstance(endpoint, dict):
+        raise ValueError(f"Container is not attached to expected network {network!r}")
+    value = endpoint.get("IPAddress")
+    if not isinstance(value, str):
+        raise ValueError("Container network has no IPv4 address")
+    address = IPv4Address(value)
+    if address.is_unspecified or address.is_loopback or address.is_multicast:
+        raise ValueError("Container network has unusable IPv4 address")
+    return str(address)
+
+
 async def start_edge(
     name: str,
     configuration: Path,
@@ -201,7 +216,10 @@ async def start_edge(
                 logs.terminate()
             await logs.wait()
     container = json.loads(await docker("inspect", name))[0]
-    return address or container["NetworkSettings"]["IPAddress"], 5060
+    actual = container_ipv4(container, network or "bridge")
+    if address is not None and actual != address:
+        raise ValueError("Container did not receive the requested IPv4 address")
+    return actual, 5060
 
 
 @pytest.mark.parametrize("rotate_target", [False, True])
@@ -431,7 +449,7 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
         )
         edge_started = True
         container = json.loads(await docker("inspect", name))[0]
-        destination = (container["NetworkSettings"]["IPAddress"], 5060)
+        destination = (container_ipv4(container), 5060)
         call_id = uuid4().hex
         request = (
             f"INVITE sip:{number.e164}@ingress.test SIP/2.0\r\n"
@@ -529,7 +547,7 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
             for value in container["Config"]["Env"]
         )
         assert "locator_dsn" not in json.loads(configuration.read_text())
-        edge_address = container["NetworkSettings"]["IPAddress"]
+        edge_address = container_ipv4(container)
         relay_attack = request.replace(b"@ingress.test SIP/2.0", b"@198.51.100.10 SIP/2.0")
         assert await isolated_sender(relay_attack, edge_address) == "SIP/2.0 403 Forbidden"
         with pytest.raises(BlockingIOError):
@@ -914,7 +932,7 @@ async def test_real_kamailio_invite_and_forged_route_zero_send(
         ]
         second_target = replacement_uas if rotate_target else uas
         second_edge_address = (
-            json.loads(await docker("inspect", second_name))[0]["NetworkSettings"]["IPAddress"],
+            container_ipv4(json.loads(await docker("inspect", second_name))[0]),
             5060,
         )
         await loop.sock_sendto(
