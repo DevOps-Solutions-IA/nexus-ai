@@ -24,9 +24,15 @@ def _apply_reopen(root: Path, phase_id: str, state: dict[str, Any]) -> None:
     """Clear a phase's READY/GO closure state so a corrective delta can be revalidated."""
     state["completed_phases"] = [p for p in state["completed_phases"] if p != phase_id]
     state["active_phase"] = phase_id
-    if state["current_phase"]["id"] == phase_id:
-        state["current_phase"]["implementation_commit"] = None
-        state["current_phase"]["closure_commit"] = None
+    registry = indexed(load_json(root / ".nxs/phase-registry.json")["phases"], "phase")
+    state["current_phase"] = {
+        "id": phase_id,
+        "status": "VALIDATING",
+        "decision": "PENDING",
+        "branch": registry[phase_id]["branch"],
+        "implementation_commit": None,
+        "closure_commit": None,
+    }
     readiness_path = root / ".nxs/readiness.json"
     readiness = load_json(readiness_path)
     readiness["phases"] = [e for e in readiness["phases"] if e["phase"] != phase_id]
