@@ -5,6 +5,8 @@ is computed from `.nxs/phase-registry.json` and dependency state — a phase is 
 when it is not READY, not blocked, has every dependency at READY/GO and does not conflict
 with a different active phase; ties break by registry order.
 
+Read [permanent handoff](../engineering/agent-continuity.md) and [phase plans](../engineering/phase-plans/README.md) for approved scope reconciliation, implementation sequence, evidence and interruption recovery.
+
 ## Start or continue a phase
 
 Read `AGENTS.md` and every canonical NXS file, fetch Git state, confirm the registered

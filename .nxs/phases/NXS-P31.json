@@ -1,0 +1,67 @@
+{
+  "$schema": "../phase-manifest.schema.json",
+  "schema_version": "1.0.0",
+  "id": "NXS-P31",
+  "title": "GitHub Release",
+  "objective": "Deliver GitHub Release and all mapped mandatory requirements using the ordered implementation and acceptance plan in docs/engineering/phase-plans/NXS-P31.md.",
+  "branch": "release/nxs-backend",
+  "dependencies": [
+    "NXS-P30"
+  ],
+  "requirements_implemented": [
+    "NXS-COM-015",
+    "NXS-FLEET-011",
+    "NXS-INFER-005",
+    "NXS-LEARN-008",
+    "NXS-MKT-011",
+    "NXS-OPS-012",
+    "NXS-PAY-010",
+    "NXS-RELEASE-001"
+  ],
+  "non_scope": [
+    "No work belonging to a later phase, no unauthorized main merge or production action, no weakening of existing authorities or quality gates.",
+    "Phase-specific implementation boundaries are defined in the execution plan and approved ADRs."
+  ],
+  "mandatory_gates": [
+    "repository_integrity",
+    "formatting",
+    "lint",
+    "typing",
+    "unit_tests",
+    "integration_tests",
+    "contract_tests",
+    "security_tests",
+    "concurrency_tests",
+    "resilience_tests",
+    "coverage",
+    "sast",
+    "secret_scan",
+    "dependency_security",
+    "container_scan",
+    "docker_build",
+    "non_root_runtime",
+    "graceful_shutdown",
+    "migration_validation",
+    "execution_guard",
+    "generic_phase_start",
+    "generic_closure",
+    "generic_next_phase",
+    "execution_lock",
+    "phase_neutral_ci",
+    "toolchain_consistency",
+    "agent_handoff",
+    "clean_room",
+    "documentation",
+    "regression",
+    "github_ci"
+  ],
+  "status": "PLANNED",
+  "decision": "PENDING",
+  "evidence": [],
+  "implementation_commit": null,
+  "closure_commit": null,
+  "timestamps": {
+    "started_at": null,
+    "closed_at": null
+  }
+}
