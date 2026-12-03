@@ -6,6 +6,8 @@ Implementation guide, not a claim of completed work. Canonical status and branch
 
 Read [permanent handoff](../agent-continuity.md), [lifecycle](../../runbooks/phase-lifecycle.md), [manifest](../../../.nxs/phases/NXS-P23.json), [requirements](../../../.nxs/requirements.json) and all relevant ADRs. Reconcile the approved scope, confirm preceding phases READY/GO and preflight PASS, acquire/resume official execution lock.
 
+Read the [detailed pre-admission blueprint](../preparation/NXS-P23-implementation-blueprint.md) and [dependency-ordered work packages](../preparation/NXS-P23-work-packages.json) before implementation. These are proposed design, not start authorization. The work-package dependency order takes precedence over the thematic grouping below.
+
 ## Ordered implementation and acceptance
 
 ### Step 1: Durable usage and cost authority
