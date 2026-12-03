@@ -47,6 +47,8 @@ Optional direct stablecoin receipt for own SaaS invoices is mandatory future bac
 
 NXS-FLEET-001..012 adds mandatory future single-owner operations and fleet growth contracts, P23–P32. See [single-owner fleet operations](../product/solo-owner-fleet-operations.md); no live provisioning or expansion of existing Sentinel authority.
 
+NXS-OPS-001..013 and NXS-LEARN-001..009 add mandatory future owner AI, subscriber support, verified learning and optional controlled model adaptation scope across P23-P32. See [Owner AI and continuous learning](../product/owner-ai-and-continuous-learning.md). No live model training or expanded Sentinel authority.
+
 ## Non-negotiable lifecycle
 
 One writer per worktree; no destructive history changes. Start only on registered branch with controlled lock and passing preflight, close with local and exact GitHub gates, independent review, evidence and formal READY/GO. No merge or production deployment without explicit authorization. Keep this roadmap synchronized with canonical requirements; no new requirement may be silently deferred or marked validated. No real customer data, secrets or live financial transactions in certification.

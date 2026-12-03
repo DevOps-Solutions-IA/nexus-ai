@@ -24,6 +24,8 @@ International views must expose only approved market/offer, locale, policy revis
 
 The Master Owner uses one shell with separate Business Control and Technical Control modules and a shared exception/approval inbox. Technical actions include costed infrastructure plans, node/Cell inventory, verification and rollback evidence, not a raw command terminal. Use backend authority for every operation. See [single-owner fleet operations](solo-owner-fleet-operations.md).
 
+Master Owner includes an evidence-grounded AI assistant, subscriber support/feedback center, knowledge and learning revisions, automation controls, action receipts and decision inbox. The client support portal is tenant-scoped; no model or UI can confer authority. See [Owner AI and continuous learning](owner-ai-and-continuous-learning.md).
+
 ## Frontend acceptance before launch
 A separate governed frontend roadmap must map views and actions to stable versioned API contracts, test each role/tenant/partner boundary, sessions and revocation, accessible responsiveness, navigation, errors, concurrency-sensitive changes, payment sandbox and operator handoff. No customer dashboard should display fabricated uptime, revenue, provider connectivity or capability status. Use actual API values or explicit demo fixtures, and distinguish product preview, certified backend and live release. Include public website claims review, privacy/cookie decisions as applicable, service terms and support contact before publication.
 

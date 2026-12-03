@@ -28,6 +28,8 @@ Free-first and robust-first: verify provider terms, eligibility, actual regional
 ## Solo-owner operations and failure cases
 Customer self-service, controlled retries, reconciliation, renewal and safe suspension; clear documentation and support handoff. Daily owner summary with exceptions, financial discrepancies, capacity warnings, incidents and backup verification. No routine click approval per normal invoice or tenant operation after certification. Material spends, policy/security changes, release activation and destructive operations require explicit owner decisions with step-up authentication. For owner absence, pause sensitive changes/new admission where needed, keep eligible existing service within certified safe limits and provide incident notification. Document independent recovery access, encrypted off-host backup, tested restore, secure emergency credentials and escalation contacts. A single owner is not independent approval by two people; obtain external expert review where required. Do not promise 24/7 human support, guaranteed zero work or unlimited scale.
 
+The owner assistant and subscriber support/learning cycle extend this operating model through NXS-OPS-001..013 and NXS-LEARN-001..009; see [Owner AI and continuous learning](owner-ai-and-continuous-learning.md). Existing Sentinel and fleet execution authority remain separate.
+
 ## Phase ownership
 | Phase | New requirements | Evidence target |
 |---|---|---|
