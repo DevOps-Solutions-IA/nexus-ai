@@ -208,6 +208,18 @@ def collect_digests(
         ):
             raise ControlError("governance artifacts differ from verified producer evidence")
         producer_digests.update(governance_digests)
+    from scripts.nxs_control.clean_room_producer import RECEIPT as CLEAN_RECEIPT
+    from scripts.nxs_control.clean_room_producer import verify as verify_clean
+    from scripts.nxs_control.github_ci_producer import RECEIPT as CI_RECEIPT
+    from scripts.nxs_control.github_ci_producer import verify as verify_ci
+
+    for gate, ref in (("clean_room", CLEAN_RECEIPT), ("github_ci", CI_RECEIPT)):
+        if gate in gates and ref not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"external gate source mismatch: {gate}")
+    if "clean_room" in gates:
+        producer_digests.update(verify_clean(directory, phase, candidate, prefix))
+    if "github_ci" in gates:
+        producer_digests.update(verify_ci(directory, phase, candidate))
     names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()
