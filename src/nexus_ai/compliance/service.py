@@ -123,9 +123,16 @@ class ComplianceService:
                     policy_epoch=0,
                     hold_epoch=0,
                 )
-                .on_conflict_do_nothing(index_elements=["organization_id"])
+                # Both the primary key and organization_id are unique. During first
+                # use, simultaneous inserts may conflict on either index. Accept a
+                # duplicate only after retrieving the tenant's authoritative row.
+                .on_conflict_do_nothing()
             )
-            control = await tenant.session.scalar(select(ComplianceControl).with_for_update())
+            control = await tenant.session.scalar(
+                select(ComplianceControl)
+                .where(ComplianceControl.organization_id == tenant.organization_id)
+                .with_for_update()
+            )
             if control is None:
                 raise PermissionDeniedError("missing tenant compliance authority")
             await tenant.session.refresh(session)

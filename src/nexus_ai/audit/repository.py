@@ -143,7 +143,10 @@ class AuditRepository:
                 sequence=0,
                 digest=GENESIS,
             )
-            .on_conflict_do_nothing(index_elements=["organization_id"])
+            # Both primary and organization keys are unique; concurrent
+            # first-use inserts may hit either. The scoped locked read below
+            # must still retrieve the authoritative tenant head.
+            .on_conflict_do_nothing()
         )
         head = (
             await self.session.execute(
