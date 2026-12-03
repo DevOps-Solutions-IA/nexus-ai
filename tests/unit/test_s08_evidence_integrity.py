@@ -111,3 +111,77 @@ def test_matrix_producer_rejects_missing_assessment_without_writes(
     with pytest.raises(ControlError, match="exactly cover"):
         record_matrix(lifecycle_repo, "NXS-P01")
     assert all(p.read_bytes() == value for p, value in before.items())
+
+
+def test_matrix_rejects_tampered_producer_log_without_writes(
+    lifecycle_repo, seed_evidence, commit_all
+):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    (directory / "runs/gate-synthetic/lint.stdout.log").write_text("tampered")
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="producer log digest mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+@pytest.mark.parametrize("gate", ["lint", "coverage", "unit_tests"])
+def test_reseal_rejects_unrelated_local_gate_reference(
+    lifecycle_repo, seed_evidence, commit_all, gate
+):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"][gate]["evidence_sources"] = ["quality-gates.json#details.formatting"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="local gate source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_rejects_unrelated_operational_reference(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"]["documentation"]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="operational gate source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_rejects_unrelated_secret_reference(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"]["secret_scan"]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="secret scan source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before

@@ -143,11 +143,38 @@ def collect_digests(
             doc = load_json(_file(directory, name))
             if doc.get("phase") != phase or doc.get("implementation_commit") != candidate:
                 raise ControlError("evidence source not bound to phase and candidate")
+    from scripts.nxs_control.producer_binding import local_gate_sources, verify_local_producer
+
+    producer_digests = verify_local_producer(directory, phase, candidate)
+    prefix = xml.removesuffix("/pytest.xml")
+    for gate, ref in local_gate_sources(prefix).items():
+        if gate in gates and ref not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"local gate source mismatch: {gate}")
+    from scripts.nxs_control.operational_producers import COMMANDS
+    from scripts.nxs_control.operational_producers import RECEIPT as OPS_RECEIPT
+    from scripts.nxs_control.operational_producers import verify as verify_operational
+
+    operational_digests = verify_operational(directory, phase, candidate, set(gates))
+    for gate in set(gates) & COMMANDS.keys():
+        ref = f"{OPS_RECEIPT}#assessments.{gate}"
+        if ref not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"operational gate source mismatch: {gate}")
+    producer_digests.update(operational_digests)
+    from scripts.nxs_control.secret_producer import RECEIPT as SECRET_RECEIPT
+    from scripts.nxs_control.secret_producer import verify as verify_secret
+
+    if "secret_scan" in gates:
+        if SECRET_RECEIPT not in assessment["assessments"]["secret_scan"]["evidence_sources"]:
+            raise ControlError("secret scan source mismatch")
+        producer_digests.update(verify_secret(directory, phase, candidate))
+    names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()
         for name in sorted(names)
         if name != "quality-matrix.json" or matrix_override is None
     }
+    if any(digests.get(name) != digest for name, digest in producer_digests.items()):
+        raise ControlError("local producer evidence changed during sealing")
     if matrix_override is not None:
         raw = (json.dumps(matrix_override, indent=2, sort_keys=True) + "\n").encode("utf-8")
         digests["quality-matrix.json"] = hashlib.sha256(raw).hexdigest()

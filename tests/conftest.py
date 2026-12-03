@@ -394,8 +394,14 @@ def checkout(lifecycle_repo: Path) -> Callable[[str], None]:
 @pytest.fixture
 def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
     """Synthetic Stage B evidence, bound to the existing implementation commit."""
-    from scripts.nxs_control.closure_evidence import LOCAL_GATES
+    import hashlib
+
     from scripts.nxs_control.evidence_integrity import RECEIPT, assemble_matrix, seal
+    from scripts.nxs_control.family_assessments import FAMILIES, reconcile_families
+    from scripts.nxs_control.operational_producers import COMMANDS as OPS_COMMANDS
+    from scripts.nxs_control.operational_producers import RECEIPT as OPS_RECEIPT
+    from scripts.nxs_control.producer_binding import local_gate_sources
+    from scripts.nxs_gate.__main__ import COMMANDS
 
     # Explicit test-only authority double; production has no offline bypass.
     monkeypatch.setattr("scripts.nxs_close.__main__.require_github_authority", lambda *_: None)
@@ -412,18 +418,119 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
             "implementation_commit": candidate,
             "provenance": "SYNTHETIC_TEST_FIXTURE",
         }
+        prefix = "runs/gate-synthetic"
+        run = directory / prefix
+        run.mkdir(parents=True, exist_ok=True)
+        xml = run / "pytest.xml"
+        coverage = run / "coverage.json"
+        capture = run / "test-family-capture.json"
+        details = {}
+        for name, command in COMMANDS:
+            if name == "tests":
+                command = (
+                    *command,
+                    "-p",
+                    "scripts.nxs_control.pytest_family_capture",
+                    f"--nxs-family-report={capture}",
+                    f"--junitxml={xml}",
+                    f"--cov-report=json:{coverage}",
+                )
+            logs = {}
+            for stream in ("stdout", "stderr"):
+                log = run / f"{name}.{stream}.log"
+                log.write_text("SYNTHETIC_TEST_FIXTURE")
+                logs[stream] = {
+                    "path": str(log.relative_to(directory)),
+                    "sha256": hashlib.sha256(log.read_bytes()).hexdigest(),
+                }
+            details[name] = {"command": list(command), "exit_code": 0, "logs": logs}
         _write(
             directory / "quality-gates.json",
             {
                 **base,
-                "gates": dict.fromkeys(LOCAL_GATES, "PASS"),
-                "details": {key: {"exit_code": 0} for key in LOCAL_GATES},
+                "gates": dict.fromkeys(details, "PASS"),
+                "details": details,
             },
         )
+        ops_prefix = "runs/operational-synthetic"
+        (directory / ops_prefix).mkdir(parents=True, exist_ok=True)
+        ops_outputs = {
+            "documentation": ["NXS_DOC_STATUS=PASS"],
+            "agent_handoff": ["1 passed in 0.03s"],
+            "toolchain_consistency": ["", "Python 3.14.5", "uv 0.11.32"],
+        }
+        ops_entries = {}
+        for gate, commands in OPS_COMMANDS.items():
+            rows = []
+            for i, command in enumerate(commands):
+                logs = {}
+                for stream in ("stdout", "stderr"):
+                    name = f"{ops_prefix}/{gate}-{i}.{stream}.log"
+                    raw = ops_outputs[gate][i].encode() if stream == "stdout" else b""
+                    (directory / name).write_bytes(raw)
+                    logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+            ops_entries[gate] = {"result": "PASS", "commands": rows}
+        _write(
+            directory / OPS_RECEIPT,
+            {
+                **base,
+                "run_prefix": ops_prefix,
+                "assessments": ops_entries,
+            },
+        )
+        gate_sources = local_gate_sources(prefix) | {
+            gate: f"{OPS_RECEIPT}#assessments.{gate}" for gate in OPS_COMMANDS
+        }
+        from scripts.nxs_control.secret_producer import (
+            MODULE,
+            MODULE_SUM,
+            VERSION,
+            _commands,
+        )
+        from scripts.nxs_control.secret_producer import (
+            RECEIPT as SECRET_RECEIPT,
+        )
+
+        secret_prefix = "runs/secret-synthetic"
+        (directory / secret_prefix).mkdir(parents=True, exist_ok=True)
+        secret_binary = "/test/bin/gitleaks"
+        secret_outputs = [
+            (f"mod\t{MODULE}\t{VERSION}\t{MODULE_SUM}", ""),
+            ("8.28.0", ""),
+            ("1", ""),
+            (f"commit:{candidate}\nfile.txt\n", ""),
+            ("", "INF 1 commits scanned.\nINF no leaks found"),
+        ]
+        secret_rows = []
+        for i, (command, pair) in enumerate(
+            zip(_commands(secret_binary), secret_outputs, strict=True)
+        ):
+            logs = {}
+            for stream, value in zip(("stdout", "stderr"), pair, strict=True):
+                name = f"{secret_prefix}/{i}.{stream}.log"
+                raw = value.encode()
+                (directory / name).write_bytes(raw)
+                logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+            secret_rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+        _write(
+            directory / SECRET_RECEIPT,
+            {
+                **base,
+                "run_prefix": secret_prefix,
+                "binary": secret_binary,
+                "binary_sha256": "b" * 64,
+                "commands": secret_rows,
+            },
+        )
+        gate_sources["secret_scan"] = SECRET_RECEIPT
         assessment = {
             **base,
             "assessments": {
-                key: {"result": "PASS", "evidence_sources": ["quality-gates.json"]}
+                key: {
+                    "result": "PASS",
+                    "evidence_sources": [gate_sources.get(key, "quality-gates.json")],
+                }
                 for key in mandatory
             },
         }
@@ -442,18 +549,25 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
                 "skipped": 0,
                 "exit_code": 0,
                 "coverage_percent": 91.0,
-                "artifacts": ["synthetic-tests.xml", "synthetic-coverage.json"],
+                "artifacts": [f"{prefix}/pytest.xml", f"{prefix}/coverage.json"],
             },
         )
 
-        (directory / "synthetic-tests.xml").write_text(
+        prefixes = list(FAMILIES.values())
+        nodes = [f"{prefixes[i % len(prefixes)]}test_fixture.py::test_{i}" for i in range(passed)]
+        cases = []
+        for node in nodes:
+            path, name = node.split("::")
+            classname = path.removesuffix(".py").replace("/", ".")
+            cases.append(f'<testcase classname="{classname}" name="{name}"/>')
+        xml.write_text(
             f'<testsuite tests="{passed}" failures="0" errors="0" skipped="0">'
-            + '<testcase name="synthetic"/>' * passed
+            + "".join(cases)
             + "</testsuite>",
             encoding="utf-8",
         )
         _write(
-            directory / "synthetic-coverage.json",
+            coverage,
             {
                 "meta": {"branch_coverage": True},
                 "totals": {
@@ -465,6 +579,31 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
                 },
             },
         )
+        _write(
+            capture,
+            {
+                "collected": nodes,
+                "deselected": [],
+                "collection_errors": [],
+                "exit_code": 0,
+                "reports": [
+                    {"nodeid": node, "when": stage, "outcome": "passed", "xfail": False}
+                    for node in nodes
+                    for stage in ("setup", "call", "teardown")
+                ],
+            },
+        )
+        _write(
+            run / "test-family-assessments.json",
+            {
+                **reconcile_families(capture, xml),
+                "phase": phase_id,
+                "implementation_commit": candidate,
+                "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
+            },
+        )
+        for name in ("quality-gates.json", "tests.json"):
+            (run / name).write_bytes((directory / name).read_bytes())
         _write(
             directory / "github-exact-head.json",
             {"phase": phase_id, "candidate_sha": candidate, "pr": 1},
