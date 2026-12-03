@@ -351,3 +351,46 @@ Do not infer production readiness, provider certification, capacity certificatio
 **DevOps Solutions IA**
 
 Nexus AI is developed as an enterprise platform for governed AI + human operations across communication, automation and integration workloads.
+<!-- NXS:DOC_STATUS_START -->
+> Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
+
+**Fases READY/GO:** 22 de 33. **Próxima fase permitida:** `NXS-P22` (`ACTIVE_PHASE_ONLY`).
+
+| Fase | Capacidad | Estado |
+|---|---|---|
+| `NXS-P00` | Engineering Control System | `READY / GO` |
+| `NXS-P01` | Backend Core | `READY / GO` |
+| `NXS-P02` | Multi-tenancy and Organizations | `READY / GO` |
+| `NXS-P03` | Security and Authentication | `READY / GO` |
+| `NXS-P04` | Data and Event Platform | `READY / GO` |
+| `NXS-P05` | Provisioner and Dashboard Schema | `READY / GO` |
+| `NXS-P06` | Customer Identity and Conversations | `READY / GO` |
+| `NXS-P07` | Integration Hub | `READY / GO` |
+| `NXS-P08` | Tool Engine | `READY / GO` |
+| `NXS-P09` | Messaging Channels | `READY / GO` |
+| `NXS-P10` | OTP Services | `READY / GO` |
+| `NXS-P11` | Telephony Foundation | `READY / GO` |
+| `NXS-P12` | ElevenLabs Voice | `READY / GO` |
+| `NXS-P13` | AI Agent Runtime | `READY / GO` |
+| `NXS-P14` | Workflow Engine | `READY / GO` |
+| `NXS-P15` | Scheduler | `READY / GO` |
+| `NXS-P16` | Campaigns | `READY / GO` |
+| `NXS-P17` | Human Agent Operations | `READY / GO` |
+| `NXS-P18` | Horizontal Cell Scaling | `READY / GO` |
+| `NXS-P19` | SIP Edge Scaling | `READY / GO` |
+| `NXS-P20` | NXS Sentinel | `READY / GO` |
+| `NXS-P21` | Compliance Controls | `READY / GO` |
+| `NXS-P22` | Audit Platform | `BUILDING / PENDING` |
+| `NXS-P23` | Metering and Cost | `PLANNED / PENDING` |
+| `NXS-P24` | Observability | `PLANNED / PENDING` |
+| `NXS-P25` | Resilience | `PLANNED / PENDING` |
+| `NXS-P26` | Backup and Disaster Recovery | `PLANNED / PENDING` |
+| `NXS-P27` | Security Hardening | `PLANNED / PENDING` |
+| `NXS-P28` | Capacity Certification | `PLANNED / PENDING` |
+| `NXS-P29` | Chaos and Failover Certification | `PLANNED / PENDING` |
+| `NXS-P30` | Backend Certification | `PLANNED / PENDING` |
+| `NXS-P31` | GitHub Release | `PLANNED / PENDING` |
+| `NXS-P32` | Production Deployment | `PLANNED / PENDING` |
+
+**Límite:** READY/GO de una fase no certifica capacidad, proveedores reales, failover ni despliegue.
+<!-- NXS:DOC_STATUS_END -->

@@ -15,3 +15,24 @@ and deployment remain P32; no capacity or failover certification is implied.
 
 See `docs/adr/0100-sip-edge-routing-authority.md` and
 `docs/engineering/nxs-p19-sip-edge-scaling-design.md` for the P19 contract.
+<!-- NXS:DOC_STATUS_START -->
+> Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
+
+**Fases READY/GO:** 22 de 33. **Próxima fase permitida:** `NXS-P22` (`ACTIVE_PHASE_ONLY`).
+
+| Área | Fase | Estado |
+|---|---|---|
+| Telefonía/ARI | `NXS-P11` | `READY / GO` |
+| Placement | `NXS-P18` | `READY / GO` |
+| SIP/Kamailio | `NXS-P19` | `READY / GO` |
+| Sentinel | `NXS-P20` | `READY / GO` |
+| Compliance | `NXS-P21` | `READY / GO` |
+| Auditoría | `NXS-P22` | `BUILDING / PENDING` |
+| Capacidad | `NXS-P28` | `PLANNED / PENDING` |
+| Failover | `NXS-P29` | `PLANNED / PENDING` |
+| Certificación backend | `NXS-P30` | `PLANNED / PENDING` |
+| Release | `NXS-P31` | `PLANNED / PENDING` |
+| Despliegue | `NXS-P32` | `PLANNED / PENDING` |
+
+Los fixtures y configuraciones de referencia **no constituyen infraestructura de producción desplegada**. La autorización humana, el artefacto verificable y las evidencias operativas son requisitos separados.
+<!-- NXS:DOC_STATUS_END -->
