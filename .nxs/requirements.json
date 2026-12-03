@@ -2248,7 +2248,8 @@
         "NXS-STABLE-004",
         "NXS-FLEET-010",
         "NXS-OPS-011",
-        "NXS-LEARN-007"
+        "NXS-LEARN-007",
+        "NXS-INFER-004"
       ],
       "implementation_evidence": [],
       "validation_evidence": []
@@ -3508,6 +3509,101 @@
       "dependencies": [
         "NXS-LEARN-008",
         "NXS-OPS-013"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-001",
+      "category": "AGENT_RUNTIME",
+      "title": "Provider-neutral CPU-only owner inference and bounded retrieval",
+      "description": "Implement an optional replaceable local CPU-only inference adapter for platform Owner AI using the existing provider-neutral boundary; candidates Qwen3.5-4B GGUF Q4_K_M and Qwen3-1.7B GGUF Q4_K_M with llama.cpp. Keep model and quantization selection provisional. Use text-only bounded context, scoped versioned retrieval over approved NEXUS knowledge, PostgreSQL-backed durable memory, deterministic actions and existing NATS jobs where appropriate. No new mandatory GPU, paid API, vector service or foundation-model training. Validate typed outputs independently of model behavior; deterministic/manual fallback remains available.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-LEARN-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-002",
+      "category": "CAPACITY",
+      "title": "Free-tier CPU inference envelope and candidate evaluation",
+      "description": "Require a measured feasible CPU-only profile on actual eligible no-cost infrastructure, including whole-platform quota and competing workloads. Benchmark native AMD64 and ARM64 where admitted, starting with 2 OCPU, 6 GiB total inference-service memory ceiling, one concurrent request, 4096-token total context, bounded output and queue; these are proposed test limits, not measured feasibility. Include weights, KV/recurrent state, runtime, retrieval/embedding if colocated, peak RSS/cgroup memory, cold start, TTFT, decode speed, p95 completion latency, sustained load, disk/egress and cost. Compare at least 100 synthetic/authorized NEXUS tasks across diagnostic, fleet, commercial, support and authority/security scenarios with held-out tests; predeclare acceptance criteria, deny unauthorized actions regardless of model score. Test fallback with smaller model loaded instead of simultaneously, then deterministic/manual operation. No assumption of free provider capacity, GPU or guaranteed SLA; no auto upgrade, paid API, quota circumvention or model training job on production free nodes.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-INFER-001",
+        "NXS-LEARN-005",
+        "NXS-OPS-009",
+        "NXS-FLEET-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-003",
+      "category": "CERTIFICATION",
+      "title": "Constrained inference degradation and trust certification",
+      "description": "Prove bounded inference under memory/CPU exhaustion, queue saturation, timeouts, corrupted or incompatible GGUF, invalid structured output, model outage, prompt injection, stale retrieval, cross-tenant access attempts and unavailable free quota. Never authorize actions via model output alone; protect critical services, cancel safely, use deterministic/manual fallback, no duplicate effects or automatic paid routing. Test native runtime compatibility separately from QEMU functional evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-INFER-002",
+        "NXS-LEARN-006",
+        "NXS-OPS-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-004",
+      "category": "CERTIFICATION",
+      "title": "Free-first Owner AI model acceptance",
+      "description": "Bind chosen model, exact weight/quantization hash, runtime and measured profile to held-out correctness, security, resource and cost evidence. Require a CPU-only no-cost feasible acceptance profile for proposed default deployment; if none passes, record blocker and retain disabled inference/manual operations rather than claim readiness. Owner must approve model promotion and any change of resource or paid policy. No claim of live training, guaranteed speed or parity with larger models.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-INFER-003",
+        "NXS-LEARN-007",
+        "NXS-OPS-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-005",
+      "category": "RELEASE",
+      "title": "Pinned model and local runtime supply-chain package",
+      "description": "Publish versioned model/runtime manifest with upstream revisions, license/notices, hashes, GGUF provenance, compatible CPU architecture/build, prompt template, context and budget configuration, benchmark evidence, offline recovery and rollback. No weights committed to Git, no unverified remote code, floating production tag, secrets, customer data or automatic third-party downloads at runtime. Verify supply-chain and vulnerability policy before admission.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-INFER-004",
+        "NXS-LEARN-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-006",
+      "category": "DEPLOYMENT",
+      "title": "Authorized free-first inference activation",
+      "description": "Activate only after actual provider quota/terms, measured headroom, pinned release, internal authenticated access, owner approval and health/budget checks. Shared services and existing Cells take priority; use isolated inference resource envelope and admission, one active model initially, limited queue, bounded context and explicit disable/rollback. Free-only by default; no GPU procurement, automatic paid fallback or unapproved egress. Dashboard exposes model, memory, latency, quota, costs, queue, evidence and kill switch. If no eligible node meets measured requirements, remain disabled with manual/deterministic operations; do not promise zero total business cost.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-INFER-005",
+        "NXS-LEARN-009",
+        "NXS-FLEET-012"
       ],
       "implementation_evidence": [],
       "validation_evidence": []

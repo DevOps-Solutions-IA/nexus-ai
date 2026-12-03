@@ -24,5 +24,7 @@ Suggested public message (use only after the corresponding launch gates): **Auto
 
 - [Owner AI and continuous learning](owner-ai-and-continuous-learning.md): subscriber support, verified feedback learning, optional isolated model adaptation and controlled autonomy.
 
+- [Free-first Owner AI inference](free-first-owner-ai-inference.md): lightweight CPU candidates, resource envelope, benchmark and controlled activation.
+
 ## Product governance
 Before promising a feature, consult the catalog, canonical registry, relevant requirement and exact implementation evidence. READY/GO establishes phase closure, not general commercial availability. Provider contracts, capacity, deployed release, support readiness and end-to-end acceptance remain independent conditions. P12 contract evidence is not live ElevenLabs certification; P19 laboratory SIP is not live PSTN proof. No customer frontend exists today. Commercial launch requires explicit approval and separate market, compliance and operational evidence.

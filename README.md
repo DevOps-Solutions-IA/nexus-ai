@@ -136,6 +136,8 @@ Single-owner operation and governed infrastructure expansion: [fleet roadmap](do
 
 Owner AI, subscriber feedback and controlled continuous learning: [product roadmap](docs/product/owner-ai-and-continuous-learning.md), [ADR-0107](docs/adr/0107-owner-ai-support-and-continuous-learning.md). Planning only.
 
+Free-first CPU-only Owner AI inference: [model evaluation roadmap](docs/product/free-first-owner-ai-inference.md), [ADR-0108](docs/adr/0108-free-first-cpu-owner-inference.md). Planning only.
+
 ## Product capabilities
 
 The target Nexus AI platform includes:
