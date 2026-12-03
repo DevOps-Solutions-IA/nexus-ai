@@ -256,3 +256,48 @@ def test_reseal_requires_both_architectures(lifecycle_repo, seed_evidence, commi
     with pytest.raises(ControlError, match="both container architectures required"):
         record_matrix(lifecycle_repo, "NXS-P01")
     assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_rejects_unrelated_shutdown_reference(lifecycle_repo, seed_evidence, commit_all):
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation")
+    seed_evidence("NXS-P01")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P01"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"]["graceful_shutdown"]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="runtime gate source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P01")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before
+
+
+def test_reseal_rejects_unrelated_migration_reference(
+    lifecycle_repo, seed_evidence, commit_all, checkout
+):
+    from scripts.nxs_close.__main__ import close
+    from scripts.nxs_matrix.__main__ import record_matrix
+
+    start("NXS-P01", "codex", root=lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    candidate = commit_all("implementation P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", candidate, root=lifecycle_repo)
+    checkout("feat/nxs-p02-tenancy")
+    start("NXS-P02", "codex", root=lifecycle_repo)
+    transition("NXS-P02", "VALIDATING", root=lifecycle_repo)
+    commit_all("implementation P02")
+    seed_evidence("NXS-P02")
+    directory = lifecycle_repo / ".nxs/evidence/NXS-P02"
+    path = directory / "gate-assessments.json"
+    assessment = load_json(path)
+    assessment["assessments"]["migration_validation"]["evidence_sources"] = ["quality-gates.json"]
+    write_json(path, assessment)
+    before = {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()}
+    with pytest.raises(ControlError, match="runtime gate source mismatch"):
+        record_matrix(lifecycle_repo, "NXS-P02")
+    assert {p: p.read_bytes() for p in directory.rglob("*") if p.is_file()} == before

@@ -182,6 +182,15 @@ def collect_digests(
             raise ControlError(f"container gate source mismatch: {gate}")
     if set(gates) & CONTAINER_GATES:
         producer_digests.update(verify_multiarch(directory, phase, candidate))
+    from scripts.nxs_control.runtime_producer import GATES as RUNTIME_GATES
+    from scripts.nxs_control.runtime_producer import RECEIPT as RUNTIME_RECEIPT
+    from scripts.nxs_control.runtime_producer import verify_multiarch_runtime
+
+    for gate in set(gates) & RUNTIME_GATES:
+        if RUNTIME_RECEIPT not in assessment["assessments"][gate]["evidence_sources"]:
+            raise ControlError(f"runtime gate source mismatch: {gate}")
+    if set(gates) & RUNTIME_GATES:
+        producer_digests.update(verify_multiarch_runtime(directory, phase, candidate))
     names.update(producer_digests)
     digests = {
         name: hashlib.sha256(_file(directory, name).read_bytes()).hexdigest()

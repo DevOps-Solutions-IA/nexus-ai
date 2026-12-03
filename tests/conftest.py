@@ -391,6 +391,73 @@ def checkout(lifecycle_repo: Path) -> Callable[[str], None]:
     return _checkout
 
 
+def _seed_synthetic_runtime(directory, base, container_refs):
+    """Fixture-only generation, never invoked by production producers."""
+    import hashlib
+    import json
+
+    from scripts.nxs_control.core import load_json, write_json
+    from scripts.nxs_control.runtime_producer import RAW, RECEIPT
+
+    refs = {}
+    for arch, image_ref in container_refs.items():
+        image_path = directory / image_ref
+        image = load_json(image_path)["image"]
+        prefix = f"runs/runtime-{arch}-synthetic"
+        runtime = directory / prefix
+        runtime.mkdir(parents=True, exist_ok=True)
+        values = {
+            "bootstrap.log": "NXS DB BOOTSTRAP: OK",
+            "upgrade.log": "SYNTHETIC migration log",
+            "alembic-check.log": "No new upgrade operations detected.",
+            "schema.log": json.dumps({"violations": []}),
+            "health-state.json": json.dumps(
+                {"Status": "healthy", "FailingStreak": 0, "Log": [{"ExitCode": 0}]}
+            ),
+            "live.code": "200",
+            "live.json": json.dumps({"status": "alive"}),
+            "ready.code": "200",
+            "ready.json": json.dumps(
+                {
+                    "status": "READY",
+                    "dependencies": [
+                        {"name": name, "required": True, "status": "UP"}
+                        for name in ("postgresql", "valkey", "nats", "event_platform")
+                    ],
+                }
+            ),
+            "app.log": "Application shutdown complete\nApplication shutdown complete",
+            "app-state.json": json.dumps(
+                {"Status": "exited", "Running": False, "OOMKilled": False, "ExitCode": 0}
+            ),
+            "runtime-identity.txt": f"{image} 65532:65532",
+            "validation.exit": "0",
+            "volumes-before.txt": "existing\n",
+            "volumes-start.txt": "existing\nnew\n",
+            "volumes-end.txt": "existing\nnew\n",
+            "missing-volumes.txt": "",
+            "head.sha": base["implementation_commit"],
+            "post-status.txt": "",
+        }
+        assert set(values) == set(RAW)
+        for name, value in values.items():
+            (runtime / name).write_text(value)
+        write_json(
+            runtime / "receipt.json",
+            {
+                **base,
+                "architecture": arch,
+                "image": image,
+                "image_receipt_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                "sha256": {
+                    name: hashlib.sha256((runtime / name).read_bytes()).hexdigest() for name in RAW
+                },
+            },
+        )
+        refs[arch] = f"{prefix}/receipt.json"
+    write_json(directory / RECEIPT, {**base, "architectures": refs})
+
+
 @pytest.fixture
 def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
     """Synthetic Stage B evidence, bound to the existing implementation commit."""
@@ -594,6 +661,11 @@ def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Call
             container_refs[arch] = f"{container_prefix}/receipt.json"
         _write(directory / MULTIARCH_RECEIPT, {**base, "architectures": container_refs})
         gate_sources.update(dict.fromkeys(CONTAINER_GATES, MULTIARCH_RECEIPT))
+        from scripts.nxs_control.runtime_producer import GATES as RUNTIME_GATES
+        from scripts.nxs_control.runtime_producer import RECEIPT as RUNTIME_RECEIPT
+
+        _seed_synthetic_runtime(directory, base, container_refs)
+        gate_sources.update(dict.fromkeys(RUNTIME_GATES, RUNTIME_RECEIPT))
         assessment = {
             **base,
             "assessments": {
