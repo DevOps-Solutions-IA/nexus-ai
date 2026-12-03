@@ -1,0 +1,165 @@
+{
+  "status": "DESIGN_ONLY",
+  "source_baseline": "69532b45715ccdbde86a4bebbcc1e604281b2b46",
+  "existing_authorities": [
+    "src/nexus_ai/cells/service.py",
+    "src/nexus_ai/cells/admission.py",
+    "src/nexus_ai/domain/provisioning/service.py",
+    "src/nexus_ai/sentinel/service.py",
+    "src/nexus_ai/sentinel/policy.py",
+    "src/nexus_ai/infrastructure/event_outbox.py",
+    "src/nexus_ai/audit/platform/producer.py"
+  ],
+  "requirements": [
+    {
+      "id": "NXS-FLEET-001",
+      "phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-MKT-002",
+        "NXS-PAY-002",
+        "NXS-SCALE-001"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-002",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-001",
+        "NXS-OBS-002",
+        "NXS-SRE-001"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-003",
+      "phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-002",
+        "NXS-COM-008",
+        "NXS-PAY-003"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-004",
+      "phase": "NXS-P25",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-SRE-002",
+        "NXS-RES-003"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-005",
+      "phase": "NXS-P26",
+      "dependencies": [
+        "NXS-FLEET-004",
+        "NXS-DR-001",
+        "NXS-PAY-005"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-006",
+      "phase": "NXS-P27",
+      "dependencies": [
+        "NXS-FLEET-005",
+        "NXS-SEC-002",
+        "NXS-SEC-004"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-007",
+      "phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-CAP-001",
+        "NXS-CAP-002",
+        "NXS-CAP-003",
+        "NXS-COM-012"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-008",
+      "phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-007"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-009",
+      "phase": "NXS-P29",
+      "dependencies": [
+        "NXS-FLEET-006",
+        "NXS-FLEET-008",
+        "NXS-CHAOS-001",
+        "NXS-FAILOVER-001"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-010",
+      "phase": "NXS-P30",
+      "dependencies": [
+        "NXS-FLEET-009",
+        "NXS-PAY-009",
+        "NXS-MKT-010",
+        "NXS-COM-014"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-011",
+      "phase": "NXS-P31",
+      "dependencies": [
+        "NXS-FLEET-010",
+        "NXS-COM-015",
+        "NXS-MKT-011"
+      ]
+    },
+    {
+      "id": "NXS-FLEET-012",
+      "phase": "NXS-P32",
+      "dependencies": [
+        "NXS-FLEET-011",
+        "NXS-DEPLOY-001",
+        "NXS-DEPLOY-002",
+        "NXS-COM-016"
+      ]
+    }
+  ],
+  "proposed_lifecycle": [
+    "PLAN",
+    "RESERVE",
+    "APPROVAL",
+    "APPLY",
+    "RECONCILE",
+    "VERIFY",
+    "ADMIT"
+  ],
+  "exception_states": [
+    "QUARANTINE",
+    "COMPENSATION_REQUIRED"
+  ],
+  "acceptance_case_ids": [
+    "idempotent_create",
+    "quota_race",
+    "crash_before_dispatch",
+    "crash_after_dispatch",
+    "stale_fence",
+    "expired_approval",
+    "unknown_cost",
+    "provider_timeout",
+    "unexpected_charge",
+    "failed_attestation",
+    "wrong_architecture",
+    "dependency_outage",
+    "shared_service_saturation",
+    "cell_saturation",
+    "owner_offline",
+    "model_outage",
+    "duplicate_signup",
+    "restore_reconciliation",
+    "native_capacity",
+    "safe_rollback"
+  ],
+  "default_cost_policy": "FREE_ONLY",
+  "provider_activation": "DISABLED"
+}

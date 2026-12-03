@@ -32,6 +32,8 @@ The owner assistant and subscriber support/learning cycle extend this operating 
 
 Owner AI inference competes for actual shared free-tier resources; reserve critical-service headroom and measure native CPU profile before admission. See [free-first inference](free-first-owner-ai-inference.md). No automatic paid fallback.
 
+See [A09 governed provisioner design](../engineering/preparation/A09-fleet-provisioner.md) and [fleet contract register](../engineering/preparation/A09-fleet-contracts.json). Design only; no provider activation.
+
 ## Phase ownership
 | Phase | New requirements | Evidence target |
 |---|---|---|
