@@ -55,7 +55,10 @@ async def wait_resolver_ready(
                         f"https://{host}:{port}/internal/sip/inbound",
                         content=b"{}",
                     )
-                except httpx.ConnectError, httpx.ConnectTimeout:
+                except httpx.ConnectError, httpx.ConnectTimeout, httpx.ReadTimeout:
+                    # Only the unauthenticated startup probe can be repeated;
+                    # the enclosing watchdog remains the total time budget.
+                    # A timeout never grants readiness or retries a SIP action.
                     await asyncio.sleep(0.05)
                 else:
                     assert response.status_code == 403, response.status_code
