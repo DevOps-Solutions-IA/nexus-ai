@@ -48,9 +48,9 @@ def _advance_to_ready(
 ) -> str:
     checkout(PHASE_BRANCH[phase_id])
     start(phase_id, "codex", root=repo)
-    seed_evidence(phase_id)
     transition(phase_id, "VALIDATING", root=repo)
     sha = commit_all(f"impl {phase_id}")
+    seed_evidence(phase_id)
     close(phase_id, sha, root=repo)
     return sha
 
@@ -96,9 +96,9 @@ def test_scenario_4_closure(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01", passed=120)
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
     sha = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01", passed=120)
     result = close("NXS-P01", sha, root=lifecycle_repo)
     assert result["decision"] == "GO"
     registry = _registry(lifecycle_repo)
@@ -121,9 +121,10 @@ def test_scenario_5_next_phase_is_p02(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     nae = _state(lifecycle_repo)["next_allowed_execution"]
     assert nae == {"phase": "NXS-P02", "condition": "DEPENDENCIES_READY"}
     assert next_eligible_phase(lifecycle_repo) == "NXS-P02"
@@ -192,9 +193,10 @@ def test_scenario_10_ready_restart_blocked(
     commit_all: Callable[[str], str],
 ) -> None:
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     with pytest.raises(ControlError, match="guard blocks start"):
         start("NXS-P01", "codex", root=lifecycle_repo)
     guard = evaluate_guard(lifecycle_repo, "NXS-P01", "feat/nxs-p01-backend-core")
@@ -434,9 +436,10 @@ def test_reopen_closed_phase_for_corrective_delta(
 ) -> None:
     # Close NXS-P01.
     start("NXS-P01", "codex", root=lifecycle_repo)
-    seed_evidence("NXS-P01")
     transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
-    close("NXS-P01", commit_all("impl NXS-P01"), root=lifecycle_repo)
+    implementation = commit_all("impl NXS-P01")
+    seed_evidence("NXS-P01")
+    close("NXS-P01", implementation, root=lifecycle_repo)
     assert _registry(lifecycle_repo)["NXS-P01"]["status"] == "READY"
 
     # Reopen it (audit finding) — READY -> VALIDATING clears the closure state.
@@ -459,8 +462,9 @@ def test_reopen_closed_phase_for_corrective_delta(
     validate_invariants(lifecycle_repo)
 
     # Re-close with a corrective commit.
+    implementation = commit_all("corrective NXS-P01")
     seed_evidence("NXS-P01", passed=99)
-    close("NXS-P01", commit_all("corrective NXS-P01"), root=lifecycle_repo)
+    close("NXS-P01", implementation, root=lifecycle_repo)
     reclosed = _registry(lifecycle_repo)["NXS-P01"]
     assert reclosed["status"] == "READY"
     assert reclosed["decision"] == "GO"
@@ -474,3 +478,80 @@ def test_reopen_is_the_only_transition_out_of_ready() -> None:
     assert transition_allowed("READY", "VALIDATING")
     for target in ("READY", "BUILDING", "FAILED", "BLOCKED", "READY_TO_EXECUTE"):
         assert not transition_allowed("READY", target)
+
+
+def test_reopen_rejects_conflicting_active_phase_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    checkout(PHASE_BRANCH["NXS-P02"])
+    start("NXS-P02", "codex", root=lifecycle_repo)
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="conflicting active phase NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
+
+
+def test_reopen_rejects_held_lock_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    lock_module.acquire(lifecycle_repo, "NXS-P02", "other-actor")
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="execution lock is held by NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
+
+
+def test_reopen_rejects_ready_dependent_without_writes(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    _advance_to_ready(lifecycle_repo, "NXS-P02", checkout, seed_evidence, commit_all)
+    before = {p: p.read_bytes() for p in (lifecycle_repo / ".nxs").rglob("*.json")}
+    with pytest.raises(ControlError, match="READY dependent NXS-P02"):
+        transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    assert {p: p.read_bytes() for p in before} == before
+    validate_invariants(lifecycle_repo)
+
+
+def test_reopen_restores_current_phase_after_suspension_model(
+    lifecycle_repo: Path,
+    checkout: Callable[[str], None],
+    seed_evidence: Callable[..., None],
+    commit_all: Callable[[str], str],
+) -> None:
+    _advance_to_ready(lifecycle_repo, "NXS-P01", checkout, seed_evidence, commit_all)
+    checkout(PHASE_BRANCH["NXS-P02"])
+    start("NXS-P02", "codex", root=lifecycle_repo)
+    transition("NXS-P02", "BLOCKED", root=lifecycle_repo)
+    # Model a future governed suspension; this is fixture-only, not a supported CLI.
+    state_path = lifecycle_repo / ".nxs/project-state.json"
+    state = _state(lifecycle_repo)
+    state["active_phase"] = None
+    state["next_allowed_execution"] = next_allowed_execution(lifecycle_repo, state=state)
+    write_json(state_path, state)
+    lock_module.release(lifecycle_repo, "NXS-P02")
+    validate_invariants(lifecycle_repo)
+    transition("NXS-P01", "VALIDATING", root=lifecycle_repo)
+    state = _state(lifecycle_repo)
+    assert state["active_phase"] == state["current_phase"]["id"] == "NXS-P01"
+    assert state["current_phase"]["status"] == "VALIDATING"
+    assert state["current_phase"]["decision"] == "PENDING"
+    assert state["current_phase"]["branch"] == PHASE_BRANCH["NXS-P01"]
+    assert state["current_phase"]["implementation_commit"] is None
+    assert state["current_phase"]["closure_commit"] is None
+    assert _registry(lifecycle_repo)["NXS-P02"]["status"] == "BLOCKED"
+    assert evaluate_guard(lifecycle_repo, "NXS-P02", PHASE_BRANCH["NXS-P02"]).result == "BLOCK"
+    validate_invariants(lifecycle_repo)

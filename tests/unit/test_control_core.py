@@ -21,12 +21,12 @@ from scripts.nxs_guard.lock import acquire, recover, release
 
 @pytest.fixture
 def control_repo(tmp_path: Path) -> Path:
-    from tests.conftest import normalize_nxs_baseline
+    from tests.conftest import _git, normalize_nxs_baseline
 
     source = Path(__file__).parents[2]
     shutil.copytree(source / ".nxs", tmp_path / ".nxs")
     normalize_nxs_baseline(tmp_path / ".nxs")
-    (tmp_path / ".git").mkdir()
+    _git(tmp_path, "init", "-q", "-b", "main")
     set_phase(tmp_path, "NXS-P00", "BUILDING", "PENDING")
     state_path = tmp_path / ".nxs/project-state.json"
     state = load_json(state_path)
@@ -43,6 +43,8 @@ def control_repo(tmp_path: Path) -> Path:
     readiness = load_json(tmp_path / ".nxs/readiness.json")
     readiness["phases"] = []
     write(tmp_path / ".nxs/readiness.json", readiness)
+    _git(tmp_path, "add", "-A")
+    _git(tmp_path, "commit", "-q", "-m", "synthetic control baseline")
     return tmp_path
 
 

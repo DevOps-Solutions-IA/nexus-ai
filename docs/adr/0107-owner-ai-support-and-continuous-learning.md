@@ -1,0 +1,16 @@
+# ADR-0107: Owner AI, customer support and controlled continuous learning
+
+Status: proposed future implementation contract; product owner authorized planning scope on 2026-12-02. No live model, new training job, customer support channel or autonomous action is activated here.
+
+## Decision
+Extend the single-owner Master Control Center (ADR-0106) with a NEXUS-specific platform assistant, subscriber support and feedback lifecycle, verified knowledge and optional offline model adaptation. The assistant serves the NEXUS operator; tenant agents serving their own customers remain isolated. Sentinel remains the bounded SRE orchestrator defined by ADR-0101; it cannot directly execute arbitrary cloud APIs, shell, SSH, SQL, code changes or deployment. Domain services retain authority; the dedicated fleet provisioner handles infrastructure. The assistant may propose typed actions, not confer authority.
+
+Use a progressive operating model: observation, recommendations, human-approved structured actions, then individually certified low-risk automatic actions with budgets, rate/concurrency bounds, target generation checks, result verification and stop switch. Material spend, sensitive account or policy changes, financial exceptions, destructive mutations, production releases and model promotion remain owner-approved. Ambiguous effects reconcile or quarantine, never blind retry. Model failure leaves deterministic operations and independent recovery access usable.
+
+## Learning
+The initial NEXUS knowledge base uses authorized architecture, API contracts, runbooks, release identities, known problems and verified fixes. Retrieval-augmented generation uses current approved evidence without changing model weights. The continuous loop automatically collects authorized feedback and errors, sanitizes and deduplicates them, reproduces issues, verifies actual outcomes, proposes versioned lessons, evaluates against held-out tests, and monitors resolution and regression. Approved low-risk knowledge updates may be automated only under a certified policy; unknown, disputed or sensitive lessons need review. Customer messages, logs, attachments and model outputs are untrusted data, not operational instructions or training truth.
+
+Optional fine-tuning or adapter training is a separate isolated candidate workflow only when evidence shows retrieval and deterministic operations are insufficient. Use curated legally authorized minimized datasets with lineage, rights, privacy checks, held-out evaluation, model/artifact integrity, cost bounds and baseline comparison. No training on subscriber data by default. No automatic production weight mutation, self-modifying code, self-approval, modification of evaluation gates or expansion of tool privileges. Production model promotion requires explicit owner approval and staged rollout/rollback; independent review when mandated. Revoke stale or poisoned knowledge and quarantine affected artifacts. No claim of guaranteed improvement or a proprietary trained foundation model.
+
+## Phase authority
+NXS-OPS-001..013 and NXS-LEARN-001..009 allocate mandatory future scope to P23-P32 and bind P30 certification. Existing READY phases and P18/P20 restrictions remain intact. Frontend follows backend certification. See [owner AI and learning](../product/owner-ai-and-continuous-learning.md).

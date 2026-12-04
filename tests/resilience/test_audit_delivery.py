@@ -1,5 +1,6 @@
 """Audit delivery uses real PostgreSQL commits and a deterministic ACK transport."""
 
+import asyncio
 from contextlib import asynccontextmanager
 from types import SimpleNamespace
 from unittest.mock import AsyncMock
@@ -168,6 +169,121 @@ async def test_poison_is_sanitized_in_storage_and_publication(
         assert await tenant.session.scalar(select(AuditRecord)) is None
     assert "secret" not in str(instance._transport.publish.call_args_list)
     assert "secret" not in str(instance._log.aerror.call_args_list)
+
+
+@pytest.mark.parametrize(
+    "forgery",
+    ["changed_payload", "invalid_payload", "foreign_tenant", "malformed_subject", "wrong_event"],
+)
+async def test_forged_first_delivery_cannot_poison_committed_source_receipt(
+    tenant_database,
+    make_organization,
+    integration_env,
+    forgery,
+):
+    organization = await make_organization()
+    envelope = await source(tenant_database, organization.id)
+    if forgery == "foreign_tenant":
+        foreign = await make_organization()
+        forged = envelope.model_copy(
+            update={
+                "organization_id": foreign.id,
+                "payload": {**envelope.payload, "organization_id": str(foreign.id)},
+            }
+        )
+    elif forgery in {"malformed_subject", "wrong_event"}:
+        forged = envelope
+    else:
+        change = {"outcome": "FAILED"} if forgery == "changed_payload" else {"token": "secret"}
+        forged = envelope.model_copy(update={"payload": {**envelope.payload, **change}})
+    instance = consumer(tenant_database, integration_env())
+    poisoned_delivery = message(forged)
+    if forgery == "malformed_subject":
+        poisoned_delivery.subject += ".extra.extra.extra.extra"
+    elif forgery == "wrong_event":
+        poisoned_delivery.subject = "nxs.test.tenant.audit.forged"
+    await instance._process(poisoned_delivery)
+    poisoned_delivery.term.assert_awaited_once()
+    poisoned_delivery.ack.assert_not_awaited()
+    poisoned_delivery.nak.assert_not_awaited()
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        receipt = await tenant.session.scalar(
+            select(ConsumerReceiptRecord).where(
+                ConsumerReceiptRecord.consumer_name == "audit-delivery-test",
+                ConsumerReceiptRecord.event_id == envelope.event_id,
+            )
+        )
+    genuine_delivery = message(envelope)
+    await instance._process(genuine_delivery)
+    genuine_delivery.ack.assert_awaited_once()
+    genuine_delivery.nak.assert_not_awaited()
+    genuine_delivery.term.assert_not_awaited()
+    assert receipt is None
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        records = list(await tenant.session.scalars(select(AuditRecord)))
+        assert len(records) == 1
+        assert records[0].fact["intent"] == envelope.payload
+        receipt = await tenant.session.scalar(
+            select(ConsumerReceiptRecord).where(
+                ConsumerReceiptRecord.consumer_name == "audit-delivery-test",
+                ConsumerReceiptRecord.event_id == envelope.event_id,
+            )
+        )
+        assert receipt.status == "PROCESSED"
+
+
+async def test_terminal_receipt_does_not_overwrite_concurrent_success(
+    tenant_database,
+    make_organization,
+    integration_env,
+    monkeypatch,
+):
+    organization = await make_organization()
+    envelope = await source(tenant_database, organization.id)
+    terminal_ready = asyncio.Event()
+    success_committed = asyncio.Event()
+
+    async def record_terminal():
+        async with tenant_database.tenant_transaction(organization.id) as tenant:
+            execute = tenant.session.execute
+
+            async def delayed_insert(statement, *args, **kwargs):
+                if getattr(getattr(statement, "table", None), "name", None) == "consumer_receipts":
+                    terminal_ready.set()
+                    await success_committed.wait()
+                return await execute(statement, *args, **kwargs)
+
+            monkeypatch.setattr(tenant.session, "execute", delayed_insert)
+            await AuditReceiptStore().record_terminal(
+                tenant.session,
+                consumer_name="audit-delivery-test",
+                envelope=envelope,
+                error_code="NXS_EVENT_HANDLER_TERMINAL",
+                attempt=3,
+            )
+
+    terminal = asyncio.create_task(record_terminal())
+    try:
+        await asyncio.wait_for(terminal_ready.wait(), timeout=5)
+        instance = consumer(tenant_database, integration_env())
+        genuine_delivery = message(envelope)
+        await instance._process(genuine_delivery)
+        genuine_delivery.ack.assert_awaited_once()
+        success_committed.set()
+        await terminal
+    finally:
+        success_committed.set()
+        if not terminal.done():
+            terminal.cancel()
+        await asyncio.gather(terminal, return_exceptions=True)
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        receipt = await tenant.session.scalar(
+            select(ConsumerReceiptRecord).where(
+                ConsumerReceiptRecord.consumer_name == "audit-delivery-test",
+                ConsumerReceiptRecord.event_id == envelope.event_id,
+            )
+        )
+        assert receipt.status == "PROCESSED"
 
 
 async def test_malformed_subject_and_payload_never_logged(tenant_database, integration_env):

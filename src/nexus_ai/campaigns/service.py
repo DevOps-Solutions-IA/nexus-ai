@@ -345,23 +345,29 @@ class CampaignService:
         if release.state is not WorkflowRunState.COMPLETED:
             raise CampaignInvalidStateError("release workflow is not complete")
         async with self._db.execution_transaction(organization_id) as tenant:
-            run = await CampaignRepository(tenant).begin_run_activation(campaign_run_id)
+            repo = CampaignRepository(tenant)
+            campaign_row = await repo.campaign_row(row.campaign_id, for_update=True)
+            if campaign_row is None:
+                raise CampaignNotFoundError()
+            previous_state = campaign_row.state
+            run = await repo.begin_run_activation(campaign_run_id)
+            if campaign_row.state != previous_state:
+                campaign = await repo.campaign(run.campaign_id)
+                if campaign is None:
+                    raise CampaignNotFoundError()
+                await self._campaign_event(
+                    tenant.session,
+                    organization_id,
+                    "campaign.started",
+                    campaign,
+                    source_id=run.id,
+                )
         if not run.attempt_materialization_complete:
             async with self._db.execution_transaction(organization_id) as tenant:
                 run, _ = await CampaignRepository(tenant).materialize_attempt_batch(
                     campaign_run_id, limit=MATERIALIZATION_BATCH
                 )
-        if not run.attempt_materialization_complete:
-            return run
-        async with self._db.execution_transaction(organization_id) as tenant:
-            repo = CampaignRepository(tenant)
-            campaign = await repo.campaign(run.campaign_id)
-            if campaign is None:
-                raise CampaignNotFoundError()
-            await self._campaign_event(
-                tenant.session, organization_id, "campaign.started", campaign
-            )
-            return run
+        return run
 
     async def claim_recipient(
         self, organization_id: uuid.UUID, campaign_run_id: uuid.UUID, owner_id: uuid.UUID
@@ -625,6 +631,7 @@ class CampaignService:
         campaign: Campaign,
         *,
         count: int | None = None,
+        source_id: uuid.UUID | None = None,
     ) -> None:
         await emit_audit(
             TenantSession(organization_id, session),
@@ -632,6 +639,7 @@ class CampaignService:
             action=event_type,
             target_type="campaign",
             target_id=campaign.id,
+            source_id=source_id,
             actor=source_actor(organization_id, service="campaign-service"),
         )
         await self._publisher.enqueue(

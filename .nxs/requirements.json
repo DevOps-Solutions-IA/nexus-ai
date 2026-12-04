@@ -690,7 +690,7 @@
       "dependencies": [
         "NXS-PLATFORM-002"
       ],
-      "description": "No Organization can read, write, mutate, cache, execute against or inherit another Organization's context \u2014 enforced in PostgreSQL by forced Row-Level Security and a non-bypass runtime role, not by application WHERE clauses \u2014 across data and compute, under raw SQL, connection-pool reuse, concurrency, rollback and spoofed identifiers.",
+      "description": "No Organization can read, write, mutate, cache, execute against or inherit another Organization's context — enforced in PostgreSQL by forced Row-Level Security and a non-bypass runtime role, not by application WHERE clauses — across data and compute, under raw SQL, connection-pool reuse, concurrency, rollback and spoofed identifiers.",
       "id": "NXS-TENANT-001",
       "implementation_evidence": [
         "migrations/versions/20260907_0612-ea956f004f7a_organizations_core.py",
@@ -790,7 +790,7 @@
         "NXS-TENANT-003",
         "NXS-MIGRATE-001"
       ],
-      "description": "The Organization aggregate \u2014 server-generated immutable UUIDv7 identity, normalized reserved-safe organization_key, validated profile fields, timezone-aware timestamps and optimistic-concurrency version \u2014 is persisted through the first real domain migration.",
+      "description": "The Organization aggregate — server-generated immutable UUIDv7 identity, normalized reserved-safe organization_key, validated profile fields, timezone-aware timestamps and optimistic-concurrency version — is persisted through the first real domain migration.",
       "id": "NXS-ORG-002",
       "implementation_evidence": [
         "src/nexus_ai/domain/organizations/entities.py",
@@ -2017,6 +2017,1595 @@
       "status": "PLANNED",
       "target_phase": "NXS-P25",
       "title": "Orphaned agent-turn crash recovery (execution-lease reaping)",
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-METER-001",
+      "category": "METERING",
+      "title": "Durable usage metering",
+      "description": "Durable tenant-scoped usage receipts from registered subsystem authorities, bounded and idempotent across retries and ambiguous outcomes. Meter registered provider-confirmed quantities such as model input/output tokens, voice/telephony duration, messaging events and other defined resources; retain provenance, unit, period and reconciliation state, distinguishing estimates from confirmed usage.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-TENANT-001",
+        "NXS-EVENT-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COST-001",
+      "category": "COST",
+      "title": "Deterministic/versioned cost attribution",
+      "description": "Immutable versioned rate definitions and deterministic currency/unit-aware cost attribution bind durable usage to exact revisions without model authority. Separate actual provider cost from customer prices; record effective rates, provider/model/channel/destination dimensions, currency and explicit conversion/rounding policy with historical reproducibility.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-METER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-WF-002",
+      "category": "RESILIENCE",
+      "title": "Orphaned workflow recovery and ambiguous-effect reconciliation",
+      "description": "Bounded PostgreSQL-authoritative orphan recovery and stale-worker fencing reconcile ambiguous P08/P13 effects through owning subsystems without fresh automatic operation identities.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-WF-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-SCHED-002",
+      "category": "RESILIENCE",
+      "title": "Stale scheduler claim recovery / ambiguous dispatch reconciliation",
+      "description": "Bounded stale scheduler claim recovery and ambiguous P14 dispatch reconciliation preserve owner/token fencing and one logical workflow-start identity.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-SCHED-001",
+        "NXS-WF-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-HUMAN-002",
+      "category": "RESILIENCE",
+      "title": "Stale assignment/lease recovery and downstream reconciliation",
+      "description": "Recover orphaned human assignments with capacity/ownership fencing, privileged authorization and downstream reconciliation; no duplicate ambiguous send or unauthorized takeover.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-HUMAN-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-SRE-002",
+      "category": "RESILIENCE",
+      "title": "Sentinel ambiguous execution reconciliation",
+      "description": "Authorized reconciliation of Sentinel ambiguous execution preserves P20 risk, approval, lease/generation and downstream boundaries; no automatic new-identity retry.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-SRE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-RES-003",
+      "category": "RESILIENCE",
+      "title": "Cross-subsystem recovery authority",
+      "description": "Registered bounded cross-subsystem recovery coordinates P13/P14/P15/P17/P20 authority, evidence and fencing without shell/SQL/provider bypass or duplicate effects.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-AGENT-002",
+        "NXS-WF-002",
+        "NXS-SCHED-002",
+        "NXS-HUMAN-002",
+        "NXS-SRE-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-SEC-004",
+      "category": "SECURITY",
+      "title": "Production security hardening",
+      "description": "Certify tenant/platform isolation, RBAC, credentials, resource bounds and semantic concurrency synchronization across P00-P22. Diagnose SIP timing instability without weaker gates and resolve owned obligations with executable evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-SEC-002",
+        "NXS-AUTH-006",
+        "NXS-SRE-001",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-SUPPLY-001",
+      "category": "SECURITY",
+      "title": "Software supply-chain integrity",
+      "description": "Prove pinned reproducible dependency/image provenance, secret scanning and fresh candidate vulnerability certification. New direct/transitive disclosures invalidate prior clearance and block closure; never suppress to manufacture green.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-CICD-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-CAP-002",
+      "category": "CAPACITY",
+      "title": "System capacity envelope",
+      "description": "Certify declared workload/hardware envelopes across cells, tenants, channels, agents and platform services with measured latency/throughput and finite resource budgets.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-CAP-001",
+        "NXS-OBS-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-CAP-003",
+      "category": "CAPACITY",
+      "title": "Backpressure/saturation behavior",
+      "description": "Prove bounded admission, queues and rejection/degradation under overload, preventing tenant starvation and unbounded fanout; measure recovery after saturation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-CAP-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-CHAOS-001",
+      "category": "CERTIFICATION",
+      "title": "Controlled fault-injection certification",
+      "description": "Disposable-environment fault injection proves documented safety, degradation, authority fencing and bounded recovery without destructive production testing.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-RES-003",
+        "NXS-CAP-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FAILOVER-001",
+      "category": "CERTIFICATION",
+      "title": "Failover/recovery certification",
+      "description": "Certify failure/restoration against declared objectives with split-brain, lease, stale-owner, ambiguity and backup/restore proofs; no blind effect replay.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-CHAOS-001",
+        "NXS-DR-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-CERT-001",
+      "category": "CERTIFICATION",
+      "title": "Backend production-readiness certification",
+      "description": "Bind cross-phase regression, security, audit, capacity and recovery evidence to an immutable backend candidate. P22 READY/GO is mandatory; this does not authorize deployment or statutory certification.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-AUDIT-002",
+        "NXS-SEC-004",
+        "NXS-SUPPLY-001",
+        "NXS-FAILOVER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-CERT-002",
+      "category": "CERTIFICATION",
+      "title": "No unresolved production blockers",
+      "description": "Backend Certification cannot reach READY/GO while production blockers remain unresolved. Every resolution binds completed owning-phase implementation and proof in the deferred-obligations authority.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-CERT-001",
+        "NXS-AGENT-002",
+        "NXS-RES-003",
+        "NXS-COM-014",
+        "NXS-MKT-010",
+        "NXS-PAY-009",
+        "NXS-STABLE-004",
+        "NXS-FLEET-010",
+        "NXS-OPS-011",
+        "NXS-LEARN-007",
+        "NXS-INFER-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-RELEASE-001",
+      "category": "RELEASE",
+      "title": "Reproducible immutable backend release",
+      "description": "Release a reproducible immutable artifact bound to certified P30 implementation, provenance, checksums, pinned artifacts and rollback documentation under explicit authorization.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-CERT-001",
+        "NXS-CERT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-DEPLOY-001",
+      "category": "DEPLOYMENT",
+      "title": "Governed production deployment",
+      "description": "Deploy only a certified immutable P31 release under explicit human authorization, least privilege, validated configuration and staged safety checks.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-RELEASE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-DEPLOY-002",
+      "category": "DEPLOYMENT",
+      "title": "Post-deployment verification and rollback",
+      "description": "Prove readiness/security/tenant isolation after authorized deployment and documented rollback criteria; preserve failed attempts and actual verification evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-DEPLOY-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-001",
+      "category": "COMMERCIAL",
+      "title": "Versioned commercial catalog",
+      "description": "Create dynamic immutable published plan and price revisions; effective dates, currency, billing interval, included entitlements, add-ons, discounts and negotiated contracts. Starter, Business, Enterprise and White Label are configurable examples, never hard-coded product tiers. Preserve historical pricing and audit privileged changes.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COST-001",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-002",
+      "category": "COMMERCIAL",
+      "title": "Organization subscription lifecycle",
+      "description": "Bind organizations to exact plan revisions and effective periods; explicit activation, renewal, upgrade, downgrade, suspension, cancellation and reactivation. Define proration, grace periods, and scheduled transitions; preserve existing data and historic invoices, never silently delete resources on downgrade.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-001",
+        "NXS-TENANT-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-003",
+      "category": "COMMERCIAL",
+      "title": "Server-side entitlements and resource quotas",
+      "description": "Enforce registered capabilities and durable organization limits for agents, users, workflows, channels, lines, integrations and permitted API features at authoritative operation boundaries, including workers and API bypass attempts. Atomic reservation and concurrency-safe admission; RBAC and entitlements are separate mandatory checks. Security and tenant isolation cannot be sold as optional features.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-AUTH-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-004",
+      "category": "COMMERCIAL",
+      "title": "Usage budgets and overage controls",
+      "description": "Versioned included allowances, spend caps, configurable 80/90/100 percent alerts, authorized top-ups and overage policies. Reserve, settle, reconcile and expire usage without duplicate charges; handle unknown or ambiguous external cost conservatively, with explicit suspension and recovery policies.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-003",
+        "NXS-METER-001",
+        "NXS-COST-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-005",
+      "category": "COMMERCIAL",
+      "title": "Billing ledger and payment reconciliation",
+      "description": "Separate provider cost from customer charge, subscription, usage, discounts, credits and adjustments; immutable invoice and payment ledger, deterministic currency rounding and proration, idempotent authenticated payment-event reconciliation. Provide sandbox/provider-neutral payment adapter and manual reconciliation; live payment processor, taxes and statutory electronic invoicing require separately approved jurisdiction/provider configuration. No live money movement during tests.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-006",
+      "category": "COMMERCIAL",
+      "title": "Scoped partner and White Label administration",
+      "description": "Model partner relationships, delegated administration, allowed organizations, reseller contracts, negotiated prices and branding metadata. Each customer remains a separate tenant and retains cell-placement boundaries. No implicit cross-tenant access, inherited superuser, or access to customer content; revoke delegation and audit every privileged action.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-007",
+      "category": "COMMERCIAL",
+      "title": "Commercial control-plane API contracts",
+      "description": "Provide versioned bounded APIs for platform commercial administrators, Organization Owner and delegated Partner: organizations, plans, subscriptions, quotas, usage, invoices, payments, discounts, partner margins and audit views. Platform aggregate costs/revenue must be role-scoped with minimal exposure, distinct from tenant data. Stable documented contracts and pagination; no visual frontend in this phase.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-005",
+        "NXS-COM-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-008",
+      "category": "OBSERVABILITY",
+      "title": "Commercial telemetry and reconciliation alerts",
+      "description": "Monitor receipt lag, duplicate/conflicting events, quota reservations, budget thresholds, billing reconciliation, cost and revenue aggregates, subscription lifecycle and payment adapter health. Bounded cardinality, privacy-safe traces, defined SLOs and alert routing; no customer payloads or secrets in telemetry.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-COM-007",
+        "NXS-OBS-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-009",
+      "category": "RESILIENCE",
+      "title": "Commercial recovery and exactly-once logical effects",
+      "description": "Recover interrupted meter ingestion, quota reservations, renewals, invoice finalization, payment callbacks and provider ambiguity with durable identity, fencing and reconciliation. Never double bill or blindly retry external financial effects; define bounded degraded mode and fail-closed authorization.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-COM-008",
+        "NXS-RES-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-010",
+      "category": "DISASTER_RECOVERY",
+      "title": "Commercial data backup and reconciliation",
+      "description": "Restore plan revisions, subscriptions, usage, entitlements, ledger, payment reconciliation and partner delegations consistently; verify financial balances, receipts and immutable audit history against declared RPO/RTO. Test encrypted backups and safe replay without duplicate charges.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-COM-009",
+        "NXS-DR-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-011",
+      "category": "SECURITY",
+      "title": "Commercial authority and fraud-resistance certification",
+      "description": "Certify platform/tenant/partner authority, forced RLS, least privilege, price/discount tamper resistance, webhook authenticity and replay resistance, concurrency-safe quotas, privacy and credential isolation. No model-generated price or authorization; segregate approvals for financial adjustments.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-COM-009",
+        "NXS-SEC-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-012",
+      "category": "CAPACITY",
+      "title": "Commercial capacity and noisy-neighbor envelope",
+      "description": "Measure concurrent metering, entitlement decisions, reservations, billing runs and partner queries across certified cells; demonstrate bounded latency, throughput, fairness and correctness at declared resource and plan envelopes. Commercial plans cannot promise unmeasured capacity.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-COM-008",
+        "NXS-CAP-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-013",
+      "category": "CERTIFICATION",
+      "title": "Commercial fault-injection and recovery",
+      "description": "Inject duplicate/delayed/out-of-order events, provider outages, cell and database failure, crashes at reservation/settlement and invoice/payment boundaries. Prove no unauthorized access, lost committed ledger events, double charge or unsafe replay, and measured recovery against objectives.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-COM-010",
+        "NXS-COM-012",
+        "NXS-FAILOVER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-014",
+      "category": "CERTIFICATION",
+      "title": "Commercial backend production-readiness",
+      "description": "Bind complete commercial acceptance, tenant and partner isolation, contract tests, pricing reproducibility, reconciliation, security, load and recovery to exact certified commit. All mandatory commercial requirements validated; no frontend, statutory invoicing or live provider certification implied.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-COM-007",
+        "NXS-COM-011",
+        "NXS-COM-013",
+        "NXS-CERT-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-015",
+      "category": "RELEASE",
+      "title": "Commercial release and operator documentation",
+      "description": "Include versioned API contracts, migrations, configuration schemas, operator guides, sandbox onboarding, reconciliation and rollback runbooks in immutable release. Preserve historical price and ledger semantics across upgrades; no embedded credentials or fictitious production plans.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-COM-014",
+        "NXS-RELEASE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-COM-016",
+      "category": "DEPLOYMENT",
+      "title": "Commercial deployment and operational verification",
+      "description": "Verify actual deployment with authorized synthetic organizations and sandbox payment flows, usage limits, reconciliation, partner access, audit and alerts. Real customer charging and live provider activation require explicit authorization and applicable jurisdiction/provider compliance, separately verified. Document rollback and financial continuity.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-COM-015",
+        "NXS-DEPLOY-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-001",
+      "category": "COMMERCIAL",
+      "title": "Regional offers and currency-aware commercial policy",
+      "description": "Version product bundles, country/market offers, local currency and settlement currency, negotiated contracts, usage and implementation fees, price floors and discounts. Keep provider costs distinct from prices and accounting; bind exchange rates, tax treatment and rounding to approved revisions. Quotes require measured unit costs and human-approved offer; no implicit price activation or automatic tax exemption.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-001",
+        "NXS-COM-005",
+        "NXS-COM-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-002",
+      "category": "COMMERCIAL",
+      "title": "Market enrollment and provider eligibility contracts",
+      "description": "Persist organization contracting jurisdiction, approved service markets, supported languages, billing entity, provider capability and explicit channel/sector eligibility. All markets default disabled; commercial entitlement cannot override regulatory authorization. Provide bounded APIs for market configuration and approval evidence; no real provider activation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-COM-003",
+        "NXS-COM-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-003",
+      "category": "OBSERVABILITY",
+      "title": "Market economics and service-level evidence",
+      "description": "Measure per-market provider and service cost, revenue, gross margin, retention, acquisition/onboarding/support costs and approved pilot outcome metrics with documented denominators, currency and reconciliation. Instrument channel and workload SLOs; do not infer market demand or publish unverified savings or uptime.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-COM-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-004",
+      "category": "RESILIENCE",
+      "title": "Market and provider policy continuity",
+      "description": "Recover commercial and market eligibility state and provider outages without bypassing consent, jurisdiction, channel policy or original execution identity. Stale or unavailable authorization fails closed for new external effects; reconcile in-flight ambiguous work. Provider substitution requires separately verified eligibility and no implicit data transfer.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-MKT-002",
+        "NXS-MKT-003",
+        "NXS-COM-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Jurisdiction-aware data lifecycle and restore",
+      "description": "Prove backup and restore preserve approved region, processor, retention, legal hold, privacy request and deletion policies, with reconciliation of restored records and financial/audit retention exceptions. No unauthorized regional copy or resurrection of data lawfully deleted. Document recovery objectives and approved transfer mechanisms.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-MKT-004",
+        "NXS-COM-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-006",
+      "category": "SECURITY",
+      "title": "Versioned jurisdiction policy enforcement",
+      "description": "Extend P21 compliance authority with reviewed versioned policies for contracting entity, organization/recipient jurisdiction, channel, purpose, sector, consent/revocation, suppression lists, time zone and permitted windows, AI disclosure, recording, lawful processing and cross-border routing. Re-evaluate at authoritative side-effect boundaries including scheduled work, agents, tools and partner operations; unknown or conflicting applicability denies or requires human resolution. Models and plan selection cannot grant legal authority. Require negative tests, provenance, effective dates, expiry and audit; legal review is independent.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-MKT-002",
+        "NXS-MKT-004",
+        "NXS-COM-011",
+        "NXS-COMP-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-007",
+      "category": "SECURITY",
+      "title": "Privacy operations and provider due diligence",
+      "description": "Implement authorized data-subject request workflows, access/export/correction/deletion/retention with tenant isolation, legal holds and auditable outcomes. Maintain approved subprocessors, purpose/region restrictions, data maps, sector risk classification, security incident escalation and provider contracts. No automatic activation of sensitive or regulated uses; legal/privacy review and provider terms precede each market.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-MKT-006",
+        "NXS-MKT-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-008",
+      "category": "CAPACITY",
+      "title": "Market and offer capacity qualification",
+      "description": "Measure actual workload, language/channel latency, provider limits, availability and cost envelopes by candidate region and offer. Test bounded reservations and fairness; no unlimited usage, fixed node count, residency or SLA promise without evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-MKT-003",
+        "NXS-COM-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-009",
+      "category": "CERTIFICATION",
+      "title": "Market-specific fault and policy continuity tests",
+      "description": "In disposable environments prove no unapproved routing, duplicate charges, unauthorized contact or loss of policy provenance during provider/network failures, stale config, jurisdiction change, consent revocation, restore or retries. Preserve recovery evidence and approved region restrictions.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-MKT-005",
+        "NXS-MKT-008",
+        "NXS-COM-013"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-010",
+      "category": "CERTIFICATION",
+      "title": "International commercial control certification",
+      "description": "Bind all international control implementations and negative tests to exact certified backend candidate; require complete market policy provenance, quote/ledger reconciliation, provider boundary and privacy/recovery evidence. Technical certification is not statutory compliance or approval to sell; individual markets may remain disabled pending external evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-MKT-007",
+        "NXS-MKT-009",
+        "NXS-COM-014"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-011",
+      "category": "RELEASE",
+      "title": "Market onboarding and commercial release package",
+      "description": "Publish versioned market configuration schemas, legal-review checklist, provider and data-flow inventory, pricing and support templates, localization/contract API contracts and enablement/rollback runbooks. No executable legal rule defaults, unsupported prices or live credentials in release.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-MKT-010",
+        "NXS-COM-015"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-MKT-012",
+      "category": "DEPLOYMENT",
+      "title": "Controlled market activation and launch admission",
+      "description": "Keep all countries disabled until explicit owner approval, current local legal/tax/sector review, valid processor and provider terms, tested channels/data routes, measured capacity, approved prices/contracts and sandbox smoke evidence. Bind each market activation to release and policy revisions; support revocation/suspension without data destruction. Public self-service launch additionally requires separately certified frontend, terms and customer acceptance. No obligation to activate all candidate countries.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-MKT-011",
+        "NXS-COM-016"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-001",
+      "category": "COMMERCIAL",
+      "title": "Payment provider eligibility and cost catalog",
+      "description": "Version per-entity, market, method and currency provider quotes, processing and recurring fees, fixed/minimum fees, FX, tax on fees, payout/reserve, refunds, disputes and monthly fees; compare expected total cost and net collection, not headline rate. Record official sources, date, quote expiry, contractual approval, eligibility and renewal; unknown fees never equal zero.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-MKT-001",
+        "NXS-MKT-002",
+        "NXS-COM-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-002",
+      "category": "COMMERCIAL",
+      "title": "Membership fee recovery and payment adapter contract",
+      "description": "Recover approved expected collection costs through transparent total subscription pricing, with deterministic gross-up and currency rounding. Default separate surcharges disabled; permit only with specific legal, network and acquiring-contract approval, applicable instrument and cap, prior disclosure and consent. No disguised method-dependent fees. Design provider-hosted/tokenized sandbox adapter, authorization, renewal/cancellation, mandate and ledger reconciliation; no PAN/CVV storage or live provider integration in planning.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-PAY-001",
+        "NXS-COM-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-003",
+      "category": "OBSERVABILITY",
+      "title": "Payment net yield and reconciliation metrics",
+      "description": "Measure settled net proceeds, actual fee and FX variance, payment success, churn, disputes, refunds, payout lag, reserve liquidity and effective collection cost by provider and market. Distinguish fees, recoverable input tax, tax withheld, cash and revenue; report with bounded and privacy-safe metrics. Include stablecoin network, RPC/screening, treasury and off-ramp costs, depeg/FX and settlement variance separately.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-PAY-002",
+        "NXS-MKT-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-004",
+      "category": "RESILIENCE",
+      "title": "Payment recovery and provider continuity",
+      "description": "Reconcile ambiguous charges and settlement via authenticated authoritative receipts; no cross-provider retry until outcome resolved, no duplicate debit, no token reuse outside consent or provider boundary. Preserve invoice, mandate and payment identities; use controlled manual bank transfer fallback and explicit customer reauthorization when necessary. Preserve stablecoin payment intent and chain receipt through outages and finality changes; no second credit or unsafe replay.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-PAY-003",
+        "NXS-COM-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Payment ledger and mandate restoration",
+      "description": "Prove restoration of invoice/payment/refund/dispute/fee ledger and approved mandate references, reconcile external settlements, preserve revocations and legal retention; no replayed charges or stored card credentials. Restore read-only chain reconciliation cursors and treasury references without exposing signing material or reissuing transfers.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-PAY-004",
+        "NXS-MKT-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-006",
+      "category": "SECURITY",
+      "title": "Acquirer and payment compliance approval",
+      "description": "Require per-entity provider KYB/KYC/beneficial-owner approval, bank/settlement eligibility, accurate business and MCC description, restricted-sector and sanctions review, provider licensing/contract and privacy/PCI evidence, current surcharge law and scheme rules, recurring consent, SCA/3DS where applicable, refund/chargeback terms and audit. Hosted checkout reduces but does not eliminate PCI obligations; confirm SAQ scope with acquirer. NEXUS sells its own SaaS, not custody or third-party merchant processing; reseller collection or split payouts require separate approved legal/architecture scope.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-PAY-005",
+        "NXS-MKT-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-007",
+      "category": "CAPACITY",
+      "title": "Payment cost and renewal workload qualification",
+      "description": "Measure renewal bursts, provider limits, actual approval rates, total costs, settlement delay and expected risk by payment rail; test price floor at measured volume and stress scenarios. No automatic claim of lowest-cost processor. Measure approved chain observation/finality throughput and effective stablecoin settlement costs.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-PAY-003",
+        "NXS-MKT-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-008",
+      "category": "CERTIFICATION",
+      "title": "Payment fault and duplicate-charge protection",
+      "description": "Test duplicated and out-of-order webhooks, charge timeout, processor outage, renewal races, chargebacks, refunds, stale price/consent and payout mismatch in sandbox; prove reconciliation and no duplicate charge or unsafe provider failover.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-PAY-005",
+        "NXS-PAY-007",
+        "NXS-MKT-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-009",
+      "category": "CERTIFICATION",
+      "title": "Payment backend and fee-policy certification",
+      "description": "Require exact candidate evidence for quote arithmetic, total disclosure, prohibited surcharge rejection, mandate lifecycle, provider-independent ledger and compliance gate; no live processing or statutory approval implied.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-PAY-006",
+        "NXS-PAY-008",
+        "NXS-MKT-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-010",
+      "category": "RELEASE",
+      "title": "Payment procurement and release package",
+      "description": "Publish approved adapter contracts and sandbox runbook, pricing revision and settlement reconciliation procedures, fee/contract review checklist and provider exit plan; no secrets or live configuration. Include stablecoin quote/receipt, treasury and incident/issuer-freeze runbooks with no live secrets.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-PAY-009",
+        "NXS-MKT-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-PAY-011",
+      "category": "DEPLOYMENT",
+      "title": "Payment provider admission per market",
+      "description": "Enable only explicit authorized merchant entity/provider/method/currency pair with accepted KYB, contract, current official/negotiated fee quote, legal and tax approval, PCI scope, tested sandbox, controlled live pilot approval, settlement/reconciliation evidence and rollback. All researched candidates remain disabled until then.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-PAY-010",
+        "NXS-MKT-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-001",
+      "category": "COMMERCIAL",
+      "title": "Direct stablecoin settlement contracts",
+      "description": "Optional direct USDT/USDC settlement for own SaaS invoices only. Version approved native issuer asset/network identity, fiat denomination, quote source/expiry, integer atomic units, exact payment intent and confirmed on-chain receipt; account for under/over/late/wrong-network payments and prevent duplicate invoice credit. No blanket dollar parity assumption, autonomous debit, customer custody, exchange, bridge or third-party settlement. No real wallets or funds during development.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-PAY-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-002",
+      "category": "SECURITY",
+      "title": "Stablecoin treasury and jurisdiction eligibility",
+      "description": "Require legal review of own-account merchant acceptance, sanctions/AML and risk-based source screening, issuer restrictions, permitted asset/network/market, tax/accounting, approved off-ramp, treasury key segregation and dual-control signing/refunds. Reject unknown/high-risk payments into review; no automatic service activation before verified settlement and compliance approval. Never put private keys in API/runtime/model; no evasion of issuer freezes or restrictions. UAE USD stablecoins disabled absent affirmative legal basis; EU MiCA issuer/service eligibility verified.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-STABLE-001",
+        "NXS-PAY-006",
+        "NXS-MKT-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-003",
+      "category": "CERTIFICATION",
+      "title": "Stablecoin finality and reconciliation",
+      "description": "Test synthetic transfers, failed RPC, reorg/finality, duplicate event, spoofed token/network, amount/precision, wrong destination, late/partial/overpayment, issuer freeze/depeg and unavailable screening. Reconcile authoritative receipt and invoice exactly once logically; no irreversible live transaction in tests. Demonstrate recovery and key/treasury procedures with test fixtures; no auto refund to unverified address.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-STABLE-002",
+        "NXS-PAY-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-004",
+      "category": "CERTIFICATION",
+      "title": "Stablecoin backend acceptance",
+      "description": "Bind exact candidate to stablecoin receipt integrity, treasury and policy boundaries, net cost calculations, accounting/reconciliation and synthetic fault evidence. Technical certification does not authorize live assets, wallets, markets or funds.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-STABLE-003",
+        "NXS-PAY-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-STABLE-005",
+      "category": "DEPLOYMENT",
+      "title": "Controlled stablecoin method activation",
+      "description": "Default disabled. Activate only approved entity, market, native issuer asset/network, legal/accounting and sanctions review, treasury custody/segregated signer, verified receiving destination, measured fee and off-ramp cost, finality policy and explicit authorized pilot; release documentation and emergency suspension required. Never hold customer funds or offer conversion/withdrawal services.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-STABLE-004",
+        "NXS-PAY-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-001",
+      "category": "COMMERCIAL",
+      "title": "Self-service onboarding and capacity admission",
+      "description": "Design durable self-service signup, verified owner, approved market, contract and settled payment, entitlement and capacity reservation before activating new organizations. Reuse P05 and P18 authority, never create duplicate tenant or placement. Until P28 certification, synthetic capacity only; waitlist if no proven capacity, no automatic charge for unavailable service. Cancellation, grace, renewal and scoped support exceptions are auditable.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-COM-002",
+        "NXS-COM-003",
+        "NXS-MKT-002",
+        "NXS-PAY-002",
+        "NXS-SCALE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-002",
+      "category": "PLATFORM",
+      "title": "Global fleet inventory and resource identity",
+      "description": "Distinguish provider account, environment, region, physical/virtual node, workload, shared control/data-plane service, logical Cell and tenant placement. Maintain versioned desired/observed inventory, immutable identities, topology, dependencies, architecture, release digest, health, quota and provider-cost provenance. A node may serve multiple bounded workloads; a Cell is not a VM and a tenant is not a node. Inventory discovery does not grant execution authority.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-001",
+        "NXS-OBS-002",
+        "NXS-SRE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-003",
+      "category": "OBSERVABILITY",
+      "title": "Solo-owner exception center and service operations",
+      "description": "Provide bounded Master Owner operational summaries, customer onboarding/support queues, service/Cell/node health, actual usage/cost, cash/reconciliation exceptions, backup freshness, release state and correlated incident inbox with deduplication, severity, escalation and acknowledgment. Separate platform metrics from tenant content; no invented telemetry. Routine tasks automated where certified, decision-required queue for owner; notifications and read-only reporting remain useful without AI provider.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-FLEET-002",
+        "NXS-COM-008",
+        "NXS-PAY-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-004",
+      "category": "RESILIENCE",
+      "title": "Durable fleet lifecycle and exception recovery",
+      "description": "Specify provider-neutral typed job state machine for plan/reserve/approve/apply/reconcile/verify/admit/rollback or quarantine, using mock adapters until authorized deployment. Persist idempotency, fencing, leases, quotas and operation receipts; ambiguous provider create/delete never blindly retried. Separate shared-service expansion, Cell resource expansion and new tenant provisioning. Pause admission safely if control/data dependencies fail. No automatic cross-Cell tenant movement, infrastructure deletion or unbounded remediation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-SRE-002",
+        "NXS-RES-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-005",
+      "category": "DISASTER_RECOVERY",
+      "title": "Solo-owner recoverability and continuity",
+      "description": "Automate approved backup schedules, freshness alerts, isolated restore verification and owner-visible recovery evidence for authoritative state, fleet inventory, configs and financial records. Document offline access and recovery kit, encrypted independent backup, emergency access with strong authentication and expiry, incident contacts and owner-unavailable safe degradation. No unreviewed destructive restore or same-host-only backup assumption.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-FLEET-004",
+        "NXS-DR-001",
+        "NXS-PAY-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-006",
+      "category": "SECURITY",
+      "title": "Infrastructure execution and owner approval boundary",
+      "description": "Separate control plane proposal from dedicated provisioner identity. Source-registered typed provider adapters, least privilege, scoped short-lived credentials via broker, provider/account/region/architecture allowlist, immutable plan hash with cost/expiry and explicit owner step-up approval for paid resources, deployments, security changes and high-impact operations. No raw shell, arbitrary API or secrets for Sentinel/model/browser. No fabricated second reviewer: independent review required when policy demands; single-owner recovery and external specialist escalation documented.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-FLEET-005",
+        "NXS-SEC-002",
+        "NXS-SEC-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-007",
+      "category": "CAPACITY",
+      "title": "Whole-platform capacity and economic scaling planner",
+      "description": "Measure shared control/data plane bottlenecks independently of Cell execution capacity: CPU, RAM, disk, IOPS, queues, connections, media, latency, concurrency, reservations, headroom and provider quota. Produce forecast and costed alternatives for worker, database, cache, messaging, edge and new Cells; never infer 30 tenants as universal capacity. Compare free quota, paid and dedicated options with confirmed eligibility, egress, backup, taxes, overage and recurring total; unknown cost is not zero. Safe admission/waitlist on saturation, no capacity oversell or promise of automatic database sharding.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-003",
+        "NXS-CAP-001",
+        "NXS-CAP-002",
+        "NXS-CAP-003",
+        "NXS-COM-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-008",
+      "category": "CAPACITY",
+      "title": "Bounded scaling policy and provider budget",
+      "description": "Model approved budgets, free-tier quota and rate/expiry, maximum nodes/jobs, cooldown, forecast and reserve floors, cost alerts, quote validity and owner-visible plan. Free-only default forbids paid resources or automatic free-to-paid conversion; future named preapproved no-cost low-risk actions require separate certification and explicit bounded policy. On quota exhaustion, pause growth or request owner authorization; never create accounts to evade quotas.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-FLEET-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-009",
+      "category": "CERTIFICATION",
+      "title": "Fleet provisioning and control-plane fault certification",
+      "description": "Exercise synthetic provider and isolated lab plans including duplicate requests, stale approval, quota exhaustion, unexpected cost, partial node bootstrap, failed attestation, ambiguous create, shared database/cache/message/edge failure, saturation and owner offline. Verify no unapproved expense, no duplicate node/tenant, no arbitrary credentials, existing placements preserved, quarantine and recovery. Native performance evidence distinct from emulation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-FLEET-006",
+        "NXS-FLEET-008",
+        "NXS-CHAOS-001",
+        "NXS-FAILOVER-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-010",
+      "category": "CERTIFICATION",
+      "title": "Single-owner operations acceptance",
+      "description": "Certify exact backend for routine commercial and technical operations via bounded APIs and exception workflows; test customer self-service, provisioning plans, approval/denial, inventory and audit, alerts, recovery and measured operator workload under defined scenarios. Record limits requiring human/external specialist coverage; no guarantee of zero-touch operation or 24/7 human SLA. Frontend certification and live provider admission remain separate.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-FLEET-009",
+        "NXS-PAY-009",
+        "NXS-MKT-010",
+        "NXS-COM-014"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-011",
+      "category": "RELEASE",
+      "title": "Immutable infrastructure templates and operator package",
+      "description": "Publish versioned declarative infrastructure plans, reviewed provider adapters, configuration/secret-reference schema, node bootstrap and attestation, release/rollback and backup runbooks, operational API contracts and owner recovery playbook. Choose tooling after technical review; no infrastructure credentials, live deployment or unapproved provider in artifacts.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-FLEET-010",
+        "NXS-COM-015",
+        "NXS-MKT-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-FLEET-012",
+      "category": "DEPLOYMENT",
+      "title": "Governed bootstrap and fleet expansion in production",
+      "description": "Establish initial NEXUS infrastructure through separately authorized bootstrap and external recovery access; then allow dashboard/API-driven plans via certified dedicated provisioner for shared platform services and Cell worker capacity. Bind provider eligibility, actual budget, immutable release, region/network, capacity, health, security and rollback/compensation evidence to each operation. Admit a new Cell or new capacity only after verified readiness; do not silently reassign tenants, replace authoritative data services, delete resources or bypass approvals. No actual deployment during roadmap planning.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-FLEET-011",
+        "NXS-DEPLOY-001",
+        "NXS-DEPLOY-002",
+        "NXS-COM-016"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-001",
+      "category": "COMMERCIAL",
+      "title": "Platform customer support and feedback authority",
+      "description": "Provide tenant-scoped SaaS support tickets, feedback, feature requests and attachments, consent and authorized support identities, versioned status/priority and customer communication history. Distinguish NEXUS support for its subscribers from tenant agents serving their own customers. Authenticated intake and explicitly approved inbound channels; no arbitrary cross-tenant reads. Support records, rights, visibility and retention are independent of model output. Provide self-service status, knowledge search, reopen and escalation; owner-only exception actions remain separate.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-FLEET-001",
+        "NXS-COM-007",
+        "NXS-COMP-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-002",
+      "category": "COMMERCIAL",
+      "title": "Governed support resolution and knowledge lifecycle",
+      "description": "Define versioned approved knowledge, documented troubleshooting and deterministic bounded support actions; link tickets, affected product versions and evidence. AI may draft or propose replies based on authorized knowledge, never invent commitments or claim an issue fixed without verification. Future automatic replies and routine resolutions require certified policies, eligibility, recipient scope, rate and cost limits, verified results and an escalation path. Refunds, discounts, account access, entitlement exceptions and legal promises require explicit authorized decisions. No live channel activation or customer data for development.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P23",
+      "dependencies": [
+        "NXS-OPS-001",
+        "NXS-COM-005",
+        "NXS-COM-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-003",
+      "category": "OBSERVABILITY",
+      "title": "Master Owner AI assistant and unified decision inbox",
+      "description": "Design a platform-scoped owner assistant with a separate live principal and least-privilege read APIs for commercial summaries, verified metrics, sanitized incidents, feedback, support and fleet proposals. Ground findings in versioned references, timestamps and actual evidence; distinguish hypothesis, confirmed fact and executed action. Present consolidated daily/weekly brief, prioritized exceptions and explicit decision queue. Reuse Sentinel for SRE and existing domain authorities for actions; never grant the model a generic root, tenant identity, credentials or direct external side effects. Model outage leaves normal dashboard, alerts and manual control functional.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-002",
+        "NXS-FLEET-003",
+        "NXS-SRE-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-004",
+      "category": "OBSERVABILITY",
+      "title": "Feedback-to-product improvement analytics",
+      "description": "Classify and deduplicate authorized feedback, identify recurring issue patterns, impacted releases, frequency, severity and customer impact with privacy-safe aggregates and evidence references. Create structured investigation or enhancement proposals; maintain traceability from feedback to reproducible issue, approved change, release, verified resolution and customer communication. No inferred demand or fabricated resolution metrics. No training on customer data by default; no cross-tenant disclosure or raw secret-bearing logs.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-001",
+        "NXS-FLEET-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-005",
+      "category": "RESILIENCE",
+      "title": "Policy-governed autonomous remediation workflow",
+      "description": "Implement a durable structured operations lifecycle for diagnosis, proposal, policy authorization, execution, reconciliation, verification, rollback or escalation. Typed allowlisted handlers retain their domain authority; use synthetic adapters until P32 admission. Autonomously execute only named preapproved low-risk reversible actions with preconditions, target generation, verified budget, rate/concurrency limits, cooldown and stop switch. Missing facts, ambiguous outcomes, repeated failures or exceeded scope stop and escalate; no unbounded retries or new authority from prompts. Infrastructure provisioning remains owned by the dedicated fleet provisioner; material change and spending require owner approval.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-FLEET-004",
+        "NXS-SRE-002",
+        "NXS-RES-003"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-006",
+      "category": "RESILIENCE",
+      "title": "Feedback-driven engineering correction pipeline",
+      "description": "Define durable issue reproduction, triage, regression-test proposal, isolated engineering change proposal, evidence and owner review workflow; deduplicate requests and link resulting release. Coding automation may propose patches in isolated branches/sandboxes only through separately authorized engineering workflow, with least privilege and synthetic/redacted fixtures. No live source editing, self-modification, bypassing gates, approval of own changes, autonomous main merge, production deployment, new tools or policy expansion. Existing Git/NXS phase authority remains binding; unresolved or nonreproducible feedback gets honest status and escalation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-OPS-004",
+        "NXS-OPS-005"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-007",
+      "category": "DISASTER_RECOVERY",
+      "title": "Owner assistant and support continuity",
+      "description": "Restore support records, knowledge revisions, approval/policy history, issue links and operational job receipts; reconcile uncertain actions without replay or duplicate messages. Maintain deterministic/manual support and fleet recovery access when the model or dashboard fails. Preserve revocations, deletion and legal holds. Test owner unavailable safe mode, independent recovery and escalation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-OPS-005",
+        "NXS-FLEET-005",
+        "NXS-DR-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-008",
+      "category": "SECURITY",
+      "title": "AI operations trust boundary and progressive autonomy",
+      "description": "Certify separate assistant and executor identities, bounded retrieval and tools, tenant authorization, input provenance, prompt-injection resistance including tickets/attachments/logs, secret isolation, safe output and immutable audit. Treat customer content and model output as untrusted data, never execution instructions. Version action risk classes, explicit owner approvals and kill switches; no autonomous financial exceptions, material provisioning/spend, credentials, security policy, legal decisions, destructive mutations or production releases. New action categories require independent review where mandated, regression/fault tests and explicit activation. Never self-grant privileges or disable safeguards.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-OPS-007",
+        "NXS-FLEET-006",
+        "NXS-SEC-002",
+        "NXS-SEC-004",
+        "NXS-MKT-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-009",
+      "category": "CAPACITY",
+      "title": "Automation workload and cost envelope",
+      "description": "Measure automated support and assistant load, model and tool costs, queue latency, human escalation effort, resolution/reopen outcomes, false resolution and retry rates. Set budgets, headroom and bounded concurrency; degrade to deterministic workflows and waitlist/escalation on saturation. Measure operator workload rather than promise zero work; no automatic paid upgrade or unsupported 24/7 human commitment.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-FLEET-007",
+        "NXS-FLEET-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-010",
+      "category": "CERTIFICATION",
+      "title": "Adversarial operations and support fault certification",
+      "description": "Test malicious feedback, prompt injection, cross-tenant leakage, false diagnosis, stale approval, unknown action, model outage, repeated remediation, conflicting jobs, partial external effect, quota exhaustion and owner offline. Prove deny-by-default, verified rollback or safe quarantine, no duplicate customer messages, no unapproved spend, no self-authorized patch/deploy, preserved customer data and truthful customer updates. Use synthetic data and isolated lab.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-OPS-006",
+        "NXS-OPS-008",
+        "NXS-OPS-009",
+        "NXS-FLEET-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-011",
+      "category": "CERTIFICATION",
+      "title": "Owner-assistant and customer-feedback acceptance",
+      "description": "Bind exact backend candidate to owner assistant API, support and feedback lifecycle, automation policy, domain isolation, verification evidence, fault tests and measured single-owner workload. Require trace from ticket to verified remedy, audit and communication. Distinguish backend contract certification, separately tested frontend and authorized live automation. No claim of full autonomy or replacement of independent review.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-OPS-010",
+        "NXS-FLEET-010",
+        "NXS-AUDIT-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-012",
+      "category": "RELEASE",
+      "title": "Versioned operational knowledge and automation release package",
+      "description": "Publish reviewed knowledge revisions, typed action catalog, policy schema, customer communication templates, escalation/recovery playbooks and API contracts with versioned release and rollback. No secrets, real customer data, executable prompt instructions or unapproved action activation. Engineering change proposals follow canonical release and review gates.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-OPS-011",
+        "NXS-FLEET-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-OPS-013",
+      "category": "DEPLOYMENT",
+      "title": "Controlled activation of AI-assisted operations",
+      "description": "Default observation and recommendation only; enable individually certified routine actions and support automation after explicit owner approval of scope, budget, channel, policy revision, release, verification and rollback. Graduated autonomy with pilot evidence, measurable success and escalation, pause/kill switch and reauthorization upon changes. Keep high-impact and material financial/production decisions owner-gated. No live customers, agent or automated deployment in planning; dashboard release separately certified.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-OPS-012",
+        "NXS-FLEET-012",
+        "NXS-DEPLOY-002"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-001",
+      "category": "AGENT_RUNTIME",
+      "title": "NEXUS-specific knowledge and verified learning records",
+      "description": "Maintain a platform-scoped, versioned knowledge base from authorized NEXUS architecture, API contracts, runbooks, releases, known errors and verified resolutions. Preserve source, release applicability, expiry, privacy classification, verification and approval evidence. Capture feedback, actual results and correction labels separately from untrusted inputs and hypotheses. Retrieval at inference time is not model training. Keep tenant data separate; no customer-data training by default. Use approved knowledge and deterministic retrieval without altering production weights.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-002",
+        "NXS-OPS-004"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-002",
+      "category": "RESILIENCE",
+      "title": "Continuous improvement and controlled learning pipeline",
+      "description": "Automate collection, deduplication, sanitization, candidate lesson creation, reproduction, offline evaluation and recommendation from verified incidents and authorized feedback. Update approved knowledge through versioned policies, with automatic promotion only for separately certified low-risk evidence-bound knowledge classes; uncertain lessons require review. Optional offline fine-tuning or adapter training on authorized minimized curated datasets with provenance, licensing, held-out evaluation and versioned artifacts. No unreviewed online weight updates, recursive self-modification, self-approved code/policy changes or promotion solely from self-generated labels. Preserve rollback and compare to previous baseline.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P25",
+      "dependencies": [
+        "NXS-LEARN-001",
+        "NXS-OPS-006"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-003",
+      "category": "DISASTER_RECOVERY",
+      "title": "Knowledge and learning lineage recovery",
+      "description": "Preserve approved knowledge revisions, dataset manifests, eval results, model version and rollback pointers, retention and deletion obligations during backup/restore. Revoke stale or poisoned lessons and quarantine dependent artifacts; restore cannot reactivate revoked knowledge or models. Never store provider or customer secrets in training data.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P26",
+      "dependencies": [
+        "NXS-LEARN-002",
+        "NXS-OPS-007"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-004",
+      "category": "SECURITY",
+      "title": "Learning privacy and model promotion authority",
+      "description": "Enforce input trust classification, poison and injection resistance, rights and purpose checks, data minimization, tenant isolation, secret/PII screening, dataset lineage, training isolation, artifact integrity and promotion authorization. Model never controls its own permissions, evaluation criteria, approval policy or execution boundaries. No customer-data training absent separate lawful authorization and approved dataset; consent alone is not a blanket permission. Require explicit owner approval for production model/adapter changes and new training purpose or paid training; independently reviewed where governance requires.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P27",
+      "dependencies": [
+        "NXS-LEARN-003",
+        "NXS-OPS-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-005",
+      "category": "CAPACITY",
+      "title": "Learning benefit and resource budget",
+      "description": "Compare retrieval-only, deterministic workflows and optional fine-tuning using representative held-out NEXUS tasks, correctness, evidence grounding, false resolution, safety, latency, cost and owner workload. Bound learning jobs, token/compute/storage budgets and training cadence; no provider training assumed available or free. Prefer verified knowledge updates when sufficient.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-LEARN-001",
+        "NXS-OPS-009"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-006",
+      "category": "CERTIFICATION",
+      "title": "Learning evaluation and poisoning resilience",
+      "description": "Test held-out and adversarial cases, poisoned feedback, outdated runbooks, conflicting labels, cross-tenant memorization/leakage, unauthorized model promotion, eval gaming, degraded performance, rollback and model outage. Require no regression of mandatory safety and correctness gates; compare candidate to baseline with independent verification of resolution and no train/test leakage. No live customer data or production weight updates in certification.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-LEARN-004",
+        "NXS-LEARN-005",
+        "NXS-OPS-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-007",
+      "category": "CERTIFICATION",
+      "title": "NEXUS learning lifecycle acceptance",
+      "description": "Bind exact candidate to verified knowledge lifecycle, dataset and evaluation provenance, evidence-grounded learning, approval and rollback. Certify learning workflow and measurable improvement without requiring training a foundation model; optional fine-tune only if justified and supported. No claims of unsupervised self-training, guaranteed improvement or unrestricted autonomy.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-LEARN-006",
+        "NXS-OPS-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-008",
+      "category": "RELEASE",
+      "title": "Versioned knowledge and optional model artifacts",
+      "description": "Publish approved knowledge/eval manifest, release compatibility, model or adapter identity where applicable, training lineage, promotion and rollback runbook, known limits and cost policy. No raw customer data, secrets, or unapproved models in release.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-LEARN-007",
+        "NXS-OPS-012"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-LEARN-009",
+      "category": "DEPLOYMENT",
+      "title": "Controlled continuous-learning activation",
+      "description": "Enable approved learning collection and verified knowledge updates progressively with measured pilot outcomes, privacy and budget policy, drift monitoring and stop switch. Optional candidate training remains isolated; production promotion requires explicit owner authorization, evaluation and staged rollout with rollback. Dashboard shows lessons, sources, evidence, versions, evals, costs and exceptions. No self-authorization, autonomous production code modification or automatic payment/provider activation.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-LEARN-008",
+        "NXS-OPS-013"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-001",
+      "category": "AGENT_RUNTIME",
+      "title": "Provider-neutral CPU-only owner inference and bounded retrieval",
+      "description": "Implement an optional replaceable local CPU-only inference adapter for platform Owner AI using the existing provider-neutral boundary; candidates Qwen3.5-4B GGUF Q4_K_M and Qwen3-1.7B GGUF Q4_K_M with llama.cpp. Keep model and quantization selection provisional. Use text-only bounded context, scoped versioned retrieval over approved NEXUS knowledge, PostgreSQL-backed durable memory, deterministic actions and existing NATS jobs where appropriate. No new mandatory GPU, paid API, vector service or foundation-model training. Validate typed outputs independently of model behavior; deterministic/manual fallback remains available.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P24",
+      "dependencies": [
+        "NXS-OPS-003",
+        "NXS-LEARN-001"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-002",
+      "category": "CAPACITY",
+      "title": "Free-tier CPU inference envelope and candidate evaluation",
+      "description": "Require a measured feasible CPU-only profile on actual eligible no-cost infrastructure, including whole-platform quota and competing workloads. Benchmark native AMD64 and ARM64 where admitted, starting with 2 OCPU, 6 GiB total inference-service memory ceiling, one concurrent request, 4096-token total context, bounded output and queue; these are proposed test limits, not measured feasibility. Include weights, KV/recurrent state, runtime, retrieval/embedding if colocated, peak RSS/cgroup memory, cold start, TTFT, decode speed, p95 completion latency, sustained load, disk/egress and cost. Compare at least 100 synthetic/authorized NEXUS tasks across diagnostic, fleet, commercial, support and authority/security scenarios with held-out tests; predeclare acceptance criteria, deny unauthorized actions regardless of model score. Test fallback with smaller model loaded instead of simultaneously, then deterministic/manual operation. No assumption of free provider capacity, GPU or guaranteed SLA; no auto upgrade, paid API, quota circumvention or model training job on production free nodes.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P28",
+      "dependencies": [
+        "NXS-INFER-001",
+        "NXS-LEARN-005",
+        "NXS-OPS-009",
+        "NXS-FLEET-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-003",
+      "category": "CERTIFICATION",
+      "title": "Constrained inference degradation and trust certification",
+      "description": "Prove bounded inference under memory/CPU exhaustion, queue saturation, timeouts, corrupted or incompatible GGUF, invalid structured output, model outage, prompt injection, stale retrieval, cross-tenant access attempts and unavailable free quota. Never authorize actions via model output alone; protect critical services, cancel safely, use deterministic/manual fallback, no duplicate effects or automatic paid routing. Test native runtime compatibility separately from QEMU functional evidence.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P29",
+      "dependencies": [
+        "NXS-INFER-002",
+        "NXS-LEARN-006",
+        "NXS-OPS-010"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-004",
+      "category": "CERTIFICATION",
+      "title": "Free-first Owner AI model acceptance",
+      "description": "Bind chosen model, exact weight/quantization hash, runtime and measured profile to held-out correctness, security, resource and cost evidence. Require a CPU-only no-cost feasible acceptance profile for proposed default deployment; if none passes, record blocker and retain disabled inference/manual operations rather than claim readiness. Owner must approve model promotion and any change of resource or paid policy. No claim of live training, guaranteed speed or parity with larger models.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P30",
+      "dependencies": [
+        "NXS-INFER-003",
+        "NXS-LEARN-007",
+        "NXS-OPS-011"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-005",
+      "category": "RELEASE",
+      "title": "Pinned model and local runtime supply-chain package",
+      "description": "Publish versioned model/runtime manifest with upstream revisions, license/notices, hashes, GGUF provenance, compatible CPU architecture/build, prompt template, context and budget configuration, benchmark evidence, offline recovery and rollback. No weights committed to Git, no unverified remote code, floating production tag, secrets, customer data or automatic third-party downloads at runtime. Verify supply-chain and vulnerability policy before admission.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P31",
+      "dependencies": [
+        "NXS-INFER-004",
+        "NXS-LEARN-008"
+      ],
+      "implementation_evidence": [],
+      "validation_evidence": []
+    },
+    {
+      "id": "NXS-INFER-006",
+      "category": "DEPLOYMENT",
+      "title": "Authorized free-first inference activation",
+      "description": "Activate only after actual provider quota/terms, measured headroom, pinned release, internal authenticated access, owner approval and health/budget checks. Shared services and existing Cells take priority; use isolated inference resource envelope and admission, one active model initially, limited queue, bounded context and explicit disable/rollback. Free-only by default; no GPU procurement, automatic paid fallback or unapproved egress. Dashboard exposes model, memory, latency, quota, costs, queue, evidence and kill switch. If no eligible node meets measured requirements, remain disabled with manual/deterministic operations; do not promise zero total business cost.",
+      "mandatory": true,
+      "status": "PLANNED",
+      "target_phase": "NXS-P32",
+      "dependencies": [
+        "NXS-INFER-005",
+        "NXS-LEARN-009",
+        "NXS-FLEET-012"
+      ],
+      "implementation_evidence": [],
       "validation_evidence": []
     }
   ],

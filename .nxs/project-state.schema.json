@@ -15,6 +15,18 @@
     "active_phase": {"type": ["string", "null"], "pattern": "^NXS-P[0-9]{2}$"},
     "blocked_phases": {"type": "array", "uniqueItems": true, "items": {"type": "string", "pattern": "^NXS-P[0-9]{2}$"}},
     "next_allowed_execution": {"type": "object", "additionalProperties": false, "required": ["phase", "condition"], "properties": {"phase": {"type": ["string", "null"], "pattern": "^NXS-P[0-9]{2}$"}, "condition": {"enum": ["ACTIVE_PHASE_ONLY", "DEPENDENCIES_READY", "NONE"]}}},
+    "suspension_reservation": {
+      "type": "object", "additionalProperties": false,
+      "required": ["id", "suspended_phase", "correction_phase", "checkpoint_sha256", "source_commit", "actor"],
+      "properties": {
+        "id": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+        "suspended_phase": {"type": "string", "pattern": "^NXS-P[0-9]{2}$"},
+        "correction_phase": {"type": "string", "pattern": "^NXS-P[0-9]{2}$"},
+        "checkpoint_sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+        "source_commit": {"type": "string", "pattern": "^[0-9a-f]{40}$"},
+        "actor": {"type": "string", "minLength": 1}
+      }
+    },
     "last_updated_at": {"type": ["string", "null"], "format": "date-time"}
   },
   "$defs": {"phaseSummary": {"type": "object", "additionalProperties": false, "required": ["id", "status", "decision", "branch", "implementation_commit", "closure_commit"], "properties": {

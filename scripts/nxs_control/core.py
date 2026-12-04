@@ -63,8 +63,11 @@ def repository_root(start: Path | None = None) -> Path:
 
 
 def load_json(path: Path) -> dict[str, Any]:
+    from scripts.nxs_control.transaction_scope import staged_read
+
     try:
-        value = json.loads(path.read_text(encoding="utf-8"))
+        staged = staged_read(path)
+        value = json.loads(staged if staged is not None else path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
         raise ControlError(f"cannot read valid JSON from {path}: {exc}") from exc
     if not isinstance(value, dict):
@@ -73,7 +76,10 @@ def load_json(path: Path) -> dict[str, Any]:
 
 
 def write_json(path: Path, value: dict[str, Any]) -> None:
-    path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    from scripts.nxs_control.transaction_scope import stage_write
+
+    if not stage_write(path, value):
+        path.write_text(json.dumps(value, indent=2, sort_keys=True) + "\n", encoding="utf-8")
 
 
 def utc_now() -> datetime:
@@ -112,10 +118,16 @@ def validate_all_schemas(root: Path) -> None:
         ("phase-registry.json", "phase-registry.schema.json"),
         ("readiness.json", "readiness.schema.json"),
         ("execution-lock.json", "execution-lock.schema.json"),
+        ("deferred-obligations.json", "deferred-obligations.schema.json"),
+        ("github-governance-policy.json", "github-governance-policy.schema.json"),
     ]
     for document, schema in pairs:
         validate_document(nxs / document, nxs / schema)
-    for manifest in sorted((nxs / "phases").glob("NXS-P*.json")):
+    from scripts.nxs_control.transaction_scope import staged_paths
+
+    for manifest in sorted(
+        set((nxs / "phases").glob("NXS-P*.json")) | set(staged_paths(nxs / "phases"))
+    ):
         validate_document(manifest, nxs / "phase-manifest.schema.json")
 
 
@@ -129,7 +141,7 @@ def indexed(items: list[dict[str, Any]], label: str) -> dict[str, dict[str, Any]
     return result
 
 
-def validate_invariants(root: Path) -> None:
+def _validate_invariants(root: Path) -> None:
     validate_all_schemas(root)
     nxs = root / ".nxs"
     state = load_json(nxs / "project-state.json")
@@ -172,7 +184,15 @@ def validate_invariants(root: Path) -> None:
         for dependency in cast(list[str], requirement["dependencies"]):
             if dependency not in requirements:
                 raise ControlError(f"{requirement_id} references unknown requirement {dependency}")
-    manifests = {path.stem: load_json(path) for path in (nxs / "phases").glob("NXS-P*.json")}
+    from scripts.nxs_control.obligations import validate_obligations
+
+    validate_obligations(root, phases)
+    from scripts.nxs_control.transaction_scope import staged_paths
+
+    manifests = {
+        path.stem: load_json(path)
+        for path in set((nxs / "phases").glob("NXS-P*.json")) | set(staged_paths(nxs / "phases"))
+    }
     for phase_id, manifest in manifests.items():
         registry_phase = phases.get(phase_id)
         if registry_phase is None:
@@ -198,6 +218,25 @@ def validate_invariants(root: Path) -> None:
         raise ControlError("project state current phase disagrees with phase registry")
     if current["decision"] != phases[current["id"]]["decision"]:
         raise ControlError("project state decision disagrees with phase registry")
+    reservation = state.get("suspension_reservation")
+    if reservation is not None:
+        suspended = reservation["suspended_phase"]
+        correction = reservation["correction_phase"]
+        if suspended not in phases or correction not in phases or suspended == correction:
+            raise ControlError("invalid suspension phase identities")
+        if correction not in phases[suspended]["dependencies"]:
+            raise ControlError("suspension correction must be a direct dependency")
+        if phases[suspended]["status"] != "BLOCKED" or phases[suspended]["decision"] != "NO_GO":
+            raise ControlError("reserved suspended phase must remain BLOCKED/NO_GO")
+        if suspended not in state["blocked_phases"]:
+            raise ControlError("reserved suspended phase missing from blocked list")
+        if state["active_phase"] not in (None, correction):
+            raise ControlError("active phase violates suspension reservation")
+        if state["active_phase"] is not None and current["id"] != correction:
+            raise ControlError("current phase violates suspension reservation")
+        lock = load_json(nxs / "execution-lock.json")
+        if lock["state"] == "ACTIVE" and lock["phase"] != correction:
+            raise ControlError("execution lock violates suspension reservation")
     completed = set(cast(list[str], state["completed_phases"]))
     actual_completed = {
         identifier for identifier, phase in phases.items() if phase["status"] == "READY"
@@ -210,7 +249,7 @@ def transition_allowed(current: str, target: str) -> bool:
     return target in TRANSITIONS.get(current, set())
 
 
-def evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
+def _evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
     try:
         validate_invariants(root)
         nxs = root / ".nxs"
@@ -236,9 +275,23 @@ def evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> Guar
             if dependency["status"] != "READY" or dependency["decision"] != "GO":
                 reasons.append(f"dependency {dependency_id} is not READY/GO")
         state = load_json(nxs / "project-state.json")
+        reservation = state.get("suspension_reservation")
+        if reservation is not None and phase_id != reservation["correction_phase"]:
+            reasons.append("phase excluded by suspension reservation")
         active_phase = state["active_phase"]
         if active_phase not in (None, phase_id):
             reasons.append(f"conflicting active phase {active_phase}")
+        if active_phase is None:
+            expected = next_eligible_phase(root)
+            if phase_id != expected:
+                reasons.append(
+                    f"requested phase {phase_id}; expected next eligible phase {expected}"
+                )
+        from scripts.nxs_control.obligations import unresolved_blockers
+
+        blockers = unresolved_blockers(root, phase_id)
+        if blockers:
+            reasons.append(f"unresolved certification obligations: {', '.join(blockers)}")
         lock = load_json(nxs / "execution-lock.json")
         if lock["state"] == "ACTIVE" and lock["phase"] != phase_id:
             reasons.append(f"execution lock is held by {lock['phase']}")
@@ -293,10 +346,13 @@ def eligible_phases(
     phases = indexed(registry_list, "phase")
     state = state if state is not None else load_json(root / ".nxs/project-state.json")
     active = state["active_phase"]
+    reservation = state.get("suspension_reservation")
     blocked = set(cast(list[str], state.get("blocked_phases", [])))
     result: list[str] = []
     for phase in registry_list:
         phase_id = cast(str, phase["id"])
+        if reservation is not None and phase_id != reservation["correction_phase"]:
+            continue
         if phase["status"] == "READY" or phase["status"] == "BLOCKED" or phase_id in blocked:
             continue
         if not dependencies_ready(phases, phase):
@@ -351,3 +407,15 @@ def mandatory_requirements_for(root: Path, phase_id: str) -> list[str]:
         for item in requirements
         if item["target_phase"] == phase_id and item["mandatory"]
     )
+
+
+def validate_invariants(root: Path) -> None:
+    from scripts.nxs_control.transaction_scope import controlled
+
+    controlled(write=False)(_validate_invariants)(root)
+
+
+def evaluate_guard(root: Path, phase_id: str, branch: str | None = None) -> GuardResult:
+    from scripts.nxs_control.transaction_scope import controlled
+
+    return controlled(write=False)(_evaluate_guard)(root, phase_id, branch)

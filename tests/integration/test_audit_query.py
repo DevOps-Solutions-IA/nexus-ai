@@ -40,6 +40,32 @@ async def test_snapshot_pagination_excludes_concurrent_append(tenant_database, m
         assert partial.valid and not partial.complete and partial.next_start == 3
 
 
+async def test_snapshot_cursor_rejects_future_high_water(tenant_database, make_organization):
+    from nexus_ai.core.errors import InvalidRequestError
+
+    organization = await make_organization()
+    async with tenant_database.tenant_transaction(organization.id) as tenant:
+        repository = AuditRepository(tenant)
+        with pytest.raises(InvalidRequestError):
+            await repository.page(high_water=1)
+        intent = AuditIntent(
+            organization_id=organization.id,
+            source_id=uuid.uuid4(),
+            producer="customer",
+            action="customer.created",
+            target_type="customer",
+            target_id=uuid.uuid4(),
+            actor=AuditActor(kind="HUMAN", user_id=uuid.uuid4()),
+            occurred_at=dt.datetime.now(dt.UTC),
+        )
+        await repository.append(intent)
+        with pytest.raises(InvalidRequestError):
+            await repository.page(after=1, high_water=2)
+        page = await repository.page(high_water=1)
+        assert page["high_water"] == 1
+        assert [row["sequence"] for row in page["records"]] == [1]
+
+
 async def test_query_requires_live_owner_and_bounds(compliance_env):
     env = compliance_env
     response = await env.client.get("/api/v1/audit/records", headers=env.headers)

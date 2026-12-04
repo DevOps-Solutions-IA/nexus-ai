@@ -19,6 +19,7 @@ from scripts.nxs_control.core import (
     validate_invariants,
     write_json,
 )
+from scripts.nxs_control.transaction_scope import controlled
 from scripts.nxs_guard.lock import acquire
 
 _DEFAULT_GATES: tuple[str, ...] = (
@@ -96,6 +97,7 @@ def _ensure_manifest(root: Path, phase_id: str, phase: dict[str, Any]) -> Path:
     return manifest_path
 
 
+@controlled(write=True)
 def start(phase_id: str, actor: str, *, root: Path | None = None) -> dict[str, Any]:
     root = root or repository_root()
     validate_invariants(root)
@@ -107,16 +109,16 @@ def start(phase_id: str, actor: str, *, root: Path | None = None) -> dict[str, A
 
     state_path = root / ".nxs/project-state.json"
     state = load_json(state_path)
+    guard = evaluate_guard(root, phase_id)
+    if guard.result != "PASS":
+        raise ControlError(f"guard blocks start ({guard.code}): " + "; ".join(guard.reasons))
+
     if (
         state["active_phase"] == phase_id
         and phase["status"] == "BUILDING"
         and state["current_phase"]["id"] == phase_id
     ):
         return {"phase": phase_id, "status": "BUILDING", "note": "already active"}
-
-    guard = evaluate_guard(root, phase_id)
-    if guard.result != "PASS":
-        raise ControlError(f"guard blocks start ({guard.code}): " + "; ".join(guard.reasons))
 
     if not actor.strip():
         raise ControlError("an actor is required to start a phase")

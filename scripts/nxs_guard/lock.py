@@ -5,6 +5,7 @@ from pathlib import Path
 from typing import Any
 
 from scripts.nxs_control.core import ControlError, git, iso_now, load_json, utc_now, write_json
+from scripts.nxs_control.transaction_scope import controlled
 
 RELEASED_LOCK: dict[str, Any] = {
     "schema_version": "1.0.0",
@@ -26,7 +27,11 @@ def is_stale(lock: dict[str, Any]) -> bool:
     return lock["state"] == "ACTIVE" and _expires_at(lock) <= utc_now()
 
 
+@controlled(write=True)
 def acquire(root: Path, phase: str, actor: str) -> dict[str, Any]:
+    reservation = load_json(root / ".nxs/project-state.json").get("suspension_reservation")
+    if reservation is not None and phase != reservation["correction_phase"]:
+        raise ControlError("lock excluded by suspension reservation")
     path = root / ".nxs/execution-lock.json"
     lock = load_json(path)
     if lock["state"] == "ACTIVE":
@@ -53,6 +58,7 @@ def acquire(root: Path, phase: str, actor: str) -> dict[str, Any]:
     return lock
 
 
+@controlled(write=True)
 def release(root: Path, phase: str) -> None:
     path = root / ".nxs/execution-lock.json"
     lock = load_json(path)
@@ -61,6 +67,7 @@ def release(root: Path, phase: str) -> None:
     write_json(path, dict(RELEASED_LOCK))
 
 
+@controlled(write=True)
 def release_if_held(root: Path, phase: str) -> bool:
     """Release the lock only when this phase holds it. Safe to call unconditionally."""
     lock = load_json(root / ".nxs/execution-lock.json")
@@ -70,6 +77,7 @@ def release_if_held(root: Path, phase: str) -> bool:
     return False
 
 
+@controlled(write=True)
 def recover(root: Path) -> None:
     path = root / ".nxs/execution-lock.json"
     lock = load_json(path)
@@ -82,6 +90,7 @@ def recover(root: Path) -> None:
     release(root, str(lock["phase"]))
 
 
+@controlled(write=False)
 def status(root: Path) -> dict[str, Any]:
     lock = load_json(root / ".nxs/execution-lock.json")
     result: dict[str, Any] = dict(lock)

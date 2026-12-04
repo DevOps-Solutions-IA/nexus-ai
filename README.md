@@ -6,6 +6,12 @@ The platform is being built phase by phase with explicit architectural contracts
 
 ## Current status
 
+Canonical `main` at `b605fcad98cba09cf44a9d12769803f3e7142e38` includes H0-01/H0-02
+governance hardening: sequential admission, deferred obligations and certification
+policy. These controls do not implement P23-P32 or grant product readiness.
+P22's historical Stage A candidate remains preserved on PR #50. This reconciliation
+branch is implementation work pending independent review, not canonical readiness.
+
 Canonical backend progress on `main`:
 
 | Phase | Capability | Status |
@@ -37,7 +43,7 @@ P12 is contract-certified against the platform abstraction and test suite; live-
 
 The canonical source of truth for execution state is `.nxs/`, not this README. Always verify the current phase registry and project state before implementation.
 
-Canonical main is completed through P21 at merge commit
+Canonical product phases are completed through P21, originally merged at
 `53149934906d0d243cb3f593efc8a5bbf74bd793` (PR #48). P18 remains READY/GO and provides PostgreSQL-authoritative
 Cell placement and transactional admission into existing agent, human, workflow,
 scheduler, campaign and messaging boundaries. P19 is now canonical READY/GO on
@@ -119,6 +125,18 @@ Cross-cutting platform layers include:
 - Stable idempotency identities for replay-safe operations.
 - Explicit concurrency fencing and bounded work loops.
 - Evidence-driven phase closure and release readiness.
+
+## SaaS product and operating model
+
+See the [product dossier](docs/product/README.md) for enterprise positioning, target customers, configurable commercial packages, unit economics, operating model, future frontend and machine-readable capability classification. This is strategy and planned scope, not a claim of launch or commercial availability.
+
+International expansion planning: [market strategy](docs/product/international-market-strategy.md), [ADR-0105](docs/adr/0105-international-market-admission.md). Markets and price hypotheses are not live offers.
+
+Single-owner operation and governed infrastructure expansion: [fleet roadmap](docs/product/solo-owner-fleet-operations.md), [ADR-0106](docs/adr/0106-governed-fleet-and-single-owner-operations.md). Planning only.
+
+Owner AI, subscriber feedback and controlled continuous learning: [product roadmap](docs/product/owner-ai-and-continuous-learning.md), [ADR-0107](docs/adr/0107-owner-ai-support-and-continuous-learning.md). Planning only.
+
+Free-first CPU-only Owner AI inference: [model evaluation roadmap](docs/product/free-first-owner-ai-inference.md), [ADR-0108](docs/adr/0108-free-first-cpu-owner-inference.md). Planning only.
 
 ## Product capabilities
 
@@ -334,9 +352,11 @@ P32 Production Deployment
 
 Frontend development follows backend certification.
 
+Planned commercial control-plane scope (P23-P32) and future role-specific frontend panels: [commercial implementation roadmap](docs/engineering/commercial-control-plane-roadmap.md) and [ADR-0104](docs/adr/0104-commercial-control-plane-roadmap.md). This is planning only, not implemented functionality.
+
 ## Project maturity
 
-Nexus AI is under active development and is not production-deployed. Canonical `main` is completed through NXS-P21 READY/GO at `53149934906d0d243cb3f593efc8a5bbf74bd793` after PR #48 and successful exact-main NXS CI/Security. P21 binds audited implementation `856bd14efe9f5394cd59fe882e89719d4bd428cf`; P22 has not started. Historical implementation, closure and corrective evidence remains preserved. P18/P19/P20/P21 correctness certification does not certify capacity, automatic failover, cross-Cell relocation or deployment. P21 does not claim legal or regulatory certification. Cell architecture does not establish production readiness.
+Nexus AI is under active development and is not production-deployed. Canonical `main` at `b605fcad98cba09cf44a9d12769803f3e7142e38` contains product phases through NXS-P21 READY/GO and subsequent governance hardening. P21 merged through PR #48 at `53149934906d0d243cb3f593efc8a5bbf74bd793`, with successful exact-merge CI/Security, and binds audited implementation `856bd14efe9f5394cd59fe882e89719d4bd428cf`. P22 is BUILDING/PENDING on its separate implementation branch, not validated or merged; this reconciliation is pending review. Historical implementation, closure and corrective evidence remains preserved. P18/P19/P20/P21 correctness certification does not certify capacity, automatic failover, cross-Cell relocation or deployment. P21 does not claim legal or regulatory certification. Cell architecture does not establish production readiness.
 
 Do not infer production readiness, provider certification, capacity certification, failover certification or deployment status from the presence of code alone. Those claims are granted only by their corresponding NXS phases and evidence.
 
@@ -345,3 +365,46 @@ Do not infer production readiness, provider certification, capacity certificatio
 **DevOps Solutions IA**
 
 Nexus AI is developed as an enterprise platform for governed AI + human operations across communication, automation and integration workloads.
+<!-- NXS:DOC_STATUS_START -->
+> Generado desde `.nxs/phase-registry.json` y `.nxs/project-state.json`. **Representa el estado de esta revisión**, no necesariamente de `main` cuando se consulta una PR. No acredita merge ni certificación externa.
+
+**Fases READY/GO:** 22 de 33. **Próxima fase permitida:** `NXS-P22` (`ACTIVE_PHASE_ONLY`).
+
+| Fase | Capacidad | Estado |
+|---|---|---|
+| `NXS-P00` | Engineering Control System | `READY / GO` |
+| `NXS-P01` | Backend Core | `READY / GO` |
+| `NXS-P02` | Multi-tenancy and Organizations | `READY / GO` |
+| `NXS-P03` | Security and Authentication | `READY / GO` |
+| `NXS-P04` | Data and Event Platform | `READY / GO` |
+| `NXS-P05` | Provisioner and Dashboard Schema | `READY / GO` |
+| `NXS-P06` | Customer Identity and Conversations | `READY / GO` |
+| `NXS-P07` | Integration Hub | `READY / GO` |
+| `NXS-P08` | Tool Engine | `READY / GO` |
+| `NXS-P09` | Messaging Channels | `READY / GO` |
+| `NXS-P10` | OTP Services | `READY / GO` |
+| `NXS-P11` | Telephony Foundation | `READY / GO` |
+| `NXS-P12` | ElevenLabs Voice | `READY / GO` |
+| `NXS-P13` | AI Agent Runtime | `READY / GO` |
+| `NXS-P14` | Workflow Engine | `READY / GO` |
+| `NXS-P15` | Scheduler | `READY / GO` |
+| `NXS-P16` | Campaigns | `READY / GO` |
+| `NXS-P17` | Human Agent Operations | `READY / GO` |
+| `NXS-P18` | Horizontal Cell Scaling | `READY / GO` |
+| `NXS-P19` | SIP Edge Scaling | `READY / GO` |
+| `NXS-P20` | NXS Sentinel | `READY / GO` |
+| `NXS-P21` | Compliance Controls | `READY / GO` |
+| `NXS-P22` | Audit Platform | `BUILDING / PENDING` |
+| `NXS-P23` | Metering and Cost | `PLANNED / PENDING` |
+| `NXS-P24` | Observability | `PLANNED / PENDING` |
+| `NXS-P25` | Resilience | `PLANNED / PENDING` |
+| `NXS-P26` | Backup and Disaster Recovery | `PLANNED / PENDING` |
+| `NXS-P27` | Security Hardening | `PLANNED / PENDING` |
+| `NXS-P28` | Capacity Certification | `PLANNED / PENDING` |
+| `NXS-P29` | Chaos and Failover Certification | `PLANNED / PENDING` |
+| `NXS-P30` | Backend Certification | `PLANNED / PENDING` |
+| `NXS-P31` | GitHub Release | `PLANNED / PENDING` |
+| `NXS-P32` | Production Deployment | `PLANNED / PENDING` |
+
+**Límite:** READY/GO de una fase no certifica capacidad, proveedores reales, failover ni despliegue.
+<!-- NXS:DOC_STATUS_END -->

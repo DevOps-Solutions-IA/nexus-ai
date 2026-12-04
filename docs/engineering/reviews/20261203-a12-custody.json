@@ -1,0 +1,767 @@
+{
+  "scope": "HISTORICAL_CUSTODY_ONLY",
+  "a12": {
+    "candidate": "85e7bb62c4553a9c6de7e3e948071db013e33ae7",
+    "prs": [
+      {
+        "headRefName": "fix/nxs-security-refresh-20261202",
+        "headRefOid": "9dfc7f1822aea83e0d9ac18959ae31b971c5eaa6",
+        "number": 76,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "prep/nxs-h003-cleanup-20261202",
+        "headRefOid": "6971ee06d372493be729334d1dcf0dcec884f267",
+        "number": 77,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "prep/nxs-p22-consolidation-20261202",
+        "headRefOid": "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+        "number": 78,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-commercial-roadmap-20261202",
+        "headRefOid": "da4bf3bf0de9991b6e74fccebfc84937a4e0532b",
+        "number": 79,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-saas-product-operating-model-20261202",
+        "headRefOid": "37b4b85df82008b9500795bafd80f1c71cd9736f",
+        "number": 80,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-global-market-readiness-20261202",
+        "headRefOid": "ce95b180ae1ddb5fe052d4de922b88a571623f88",
+        "number": 81,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-solo-fleet-operations-20261202",
+        "headRefOid": "b6a76213339f971daafbb85b78c4616c5f1c11e3",
+        "number": 82,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-owner-ai-operations-20261202",
+        "headRefOid": "e793c6c97974dcce828acd29111d017856a17adc",
+        "number": 83,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-free-cpu-inference-20261202",
+        "headRefOid": "1e5746da8eeb94ef7db9d1b137f01595192aab71",
+        "number": 84,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-agent-continuity-20261202",
+        "headRefOid": "878562122fe85a2ccea86cf36022dddc9faa6959",
+        "number": 85,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "review/nxs-control-bootstrap-race-20261203",
+        "headRefOid": "464b01eda49a28d1894b549391ab336b0112e686",
+        "number": 86,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "review/nxs-planning-reconciliation-20261203",
+        "headRefOid": "d85d93fec0675ce607b719d4007a010ccea5169a",
+        "number": 87,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-p23-design-preparation-20261203",
+        "headRefOid": "3818b0e0400cdb2e8f71cb955ebd37cc4b047802",
+        "number": 88,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "review/nxs-docker-network-compat-20261203",
+        "headRefOid": "99719a7c3720ef6e9318b1e293a72da58511fa5a",
+        "number": 89,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "review/nxs-a06-consolidated-20261203",
+        "headRefOid": "a0941ff0212f629f8e9765d194c9e05522bf5fc4",
+        "number": 90,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "review/nxs-a06-reproducible-lab-20261203",
+        "headRefOid": "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+        "number": 91,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-a07-future-design-20261203",
+        "headRefOid": "44abeb624fcd1f204202e1d617668aa296e7d6d2",
+        "number": 92,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-a08-master-owner-20261203",
+        "headRefOid": "69532b45715ccdbde86a4bebbcc1e604281b2b46",
+        "number": 93,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-a09-fleet-provisioner-20261203",
+        "headRefOid": "364a3e95192e04709537eb17debace07b94924ee",
+        "number": 94,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-a10-owner-ai-evaluation-20261203",
+        "headRefOid": "93fae47fb61ed1bfa79d086b4a62c2b593d82e9d",
+        "number": 95,
+        "state": "OPEN",
+        "ancestor": true
+      },
+      {
+        "headRefName": "docs/nxs-a11-interface-contracts-20261203",
+        "headRefOid": "85e7bb62c4553a9c6de7e3e948071db013e33ae7",
+        "number": 96,
+        "state": "OPEN",
+        "ancestor": true
+      }
+    ],
+    "p20_checkpoint": "b47c0fcabbd40f1b93edfca5a30dcad3e0bf4172",
+    "p20_closure": "c714424356f82f6e9b29ab8c97e25443232ea82b",
+    "p20_29_historical_files_verified": true,
+    "p22_archives": [
+      {
+        "group": "P22-ingestion",
+        "path": "src/nexus_ai/audit/consumer.py",
+        "sha256": "b015261eacce63a20d5fdb55a68dda1105f3bc2dbe490b43cf92c901a8579fde",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-ingestion",
+        "path": "src/nexus_ai/audit/repository.py",
+        "sha256": "ab81a16867a9227d1215ca2a79029742c89813f3c54b02c0c602090a86301ef7",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-ingestion",
+        "path": "tests/concurrency/test_audit_races.py",
+        "sha256": "b24256a33f9e163679e5ca01d661a464d1fe6fe31ca6ec4a04900cfb58fe45dd",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-ingestion",
+        "path": "tests/integration/test_audit_query.py",
+        "sha256": "0c4713cc0c4748d559b1f11d95019fe98c2ae7afc7506b78908f3e2d2c8761fb",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-ingestion",
+        "path": "tests/resilience/test_audit_delivery.py",
+        "sha256": "889b2861bab90eb9c8a1b3c34f422271f917c98fbba2c182443ac849387dc4b2",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-migration",
+        "path": "migrations/env.py",
+        "sha256": "44cf37382da17f97971e8976ae350c28400d542e8722623b8740d2e17f4b8845",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-migration",
+        "path": "tests/integration/test_migration_roles.py",
+        "sha256": "fae2a12fbfb2a97da331cbc8dedc51c48cf1bd1f7b79d31c5857f400691bbcf3",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-migration",
+        "path": "tests/unit/test_migration_environment.py",
+        "sha256": "79c5f4b579b4170f3e58a7f20c18d5a7cccdfd73007b8855644b55984efeee06",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "src/nexus_ai/audit/platform/producer.py",
+        "sha256": "db3364c21ed003cfb1c21065b427d37511a3547632b612349248619a8b7421d5",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "src/nexus_ai/campaigns/service.py",
+        "sha256": "5c929db4dec8e59bd615274531b386f583c00ea9a379fb58fedaa723c034fede",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "src/nexus_ai/humans/service.py",
+        "sha256": "98fae53b458cd8cd29266005d59c902db1787f15f43b8850f38aa14745f4ee31",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "tests/integration/test_audit_campaign_activation.py",
+        "sha256": "24ab98f16cf0b89a90e06b7594748c263e774e6b1a5ffbb4eecfbb4b3d54131c",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "tests/integration/test_audit_human_acceptance.py",
+        "sha256": "02305cdd014abbaf6820da582e3c75a9a2986ba36a2e153ba6ee512881e762b4",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-producer",
+        "path": "tests/unit/test_platform_audit_producer_context.py",
+        "sha256": "b3b3583cf6bba0bbe556fc469a96b8bd50989e18d92760e496f243eee5aa6c5a",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": ".github/workflows/ci.yml",
+        "sha256": "d9b1f6c1ff866038e7f4fa856594539721de7806d69bde46eba5fc7eed6f50a2",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "AGENTS.md",
+        "sha256": "51150641399dc9ad087353ee8500e2f6b6c08111480b7892799830a07c47fe88",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "Makefile",
+        "sha256": "d0a0a8f33542f5a144a3e34b0ff074059e369de0c846ed7e138913e511fe2987",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "README.md",
+        "sha256": "9c413111c148bfc9680ae1313780e4f880399b8e2177703e2dce93d6a6fe28af",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "infrastructure/README.md",
+        "sha256": "ea7d120b171a07b5c3a6f7991f9f44bbb391d86947b3bb4918955abe6b5742f2",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc"
+        ],
+        "current_exact": false,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "scripts/nxs_validate/__main__.py",
+        "sha256": "5e29f0ee0f3e805f51fd1a0076afac86931e610315025cb33cca196c18dcf6bf",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "scripts/nxs_docs/__init__.py",
+        "sha256": "8dcc1d43077cdb32a38c0f3b1d9435c1d5134db2a50a9d3b009123a5ccdf3f5a",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "scripts/nxs_docs/__main__.py",
+        "sha256": "c3be03b1feca4489244eea3d1b129c57ae1cd50757e40eeb338a00cba9f38ddd",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      },
+      {
+        "group": "P22-documentation",
+        "path": "tests/unit/test_docs_consistency.py",
+        "sha256": "905ee550b21e5cf3469f00e998c638af49bcf21b6f4e20fe0d5f73f8dac6e34a",
+        "matching_commits": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "ancestor_matches": [
+          "fa12ffcd04fe82621af584f5b946f14f7650b1dc",
+          "a1e25ced5ebaa071fbb38b617a6bfadfa2edcfc5",
+          "85e7bb62c4553a9c6de7e3e948071db013e33ae7"
+        ],
+        "current_exact": true,
+        "current_exists": true
+      }
+    ],
+    "scope": "ancestry and historical byte custody only; not functional equivalence or READY/GO"
+  },
+  "p20": {
+    "checkpoint": "b47c0fcabbd40f1b93edfca5a30dcad3e0bf4172",
+    "closure": "c714424356f82f6e9b29ab8c97e25443232ea82b",
+    "candidate": "85e7bb62c4553a9c6de7e3e948071db013e33ae7",
+    "rows": [
+      {
+        "path": ".nxs/execution-lock.json",
+        "historical_sha256": "ca6991a080102e4f21600fefac1db4255f59ed79e53b1f3598faf4541b50250a",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": ".nxs/phase-registry.json",
+        "historical_sha256": "c0df7fdbfaee0c7cb700445745809be7bb3effdaf9fb892cc2de871ba4556ddb",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": ".nxs/phases/NXS-P20.json",
+        "historical_sha256": "5342e74ea921658a5698d365b13c11b583a084ca639e4e24c9ca4890720b223c",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": ".nxs/project-state.json",
+        "historical_sha256": "15da12b3b823b19ea83c5e085f52392d408a11ce0dc7d39fc951a4604fb0f53c",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": ".nxs/requirements.json",
+        "historical_sha256": "66e5b7de086758f6833b44368f1784d1050d5dfead36216953ef111754c23ef3",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "README.md",
+        "historical_sha256": "39ff1d493b818e15fae7f464f406f98b266ef9d92214154e9725cab865f3f303",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "docs/adr/0101-sentinel-authority.md",
+        "historical_sha256": "216a453708424c63a315431b226c1a8df15eef2a62d16ec9c120406926cf54fa",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "docs/engineering/branch-contract.md",
+        "historical_sha256": "ef34e0b9711804f6359564c85eb13469c91a01046e16174036db5390af0e23e5",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "docs/engineering/nxs-p20-sentinel-design.md",
+        "historical_sha256": "83f3fe24313667f28cb007a29f23693e2c66f08e9042ee921c68fda9be0febb9",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "infrastructure/postgres/roles.sql",
+        "historical_sha256": "591af57f275a916490bd6bfac4aeccb2df3b2901dc49c1bc979d188f058af32a",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": false
+      },
+      {
+        "path": "scripts/nxs_dbadmin/__main__.py",
+        "historical_sha256": "127e5a1e5411bb4dfc050f073709af4347a944073a9fa70c486d70d880c16085",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": false
+      },
+      {
+        "path": "src/nexus_ai/core/config.py",
+        "historical_sha256": "e75b57eb5a5c72a5225eb8bef8a1df4f79d690649698014760259e3325f5752c",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/domain/registry.py",
+        "historical_sha256": "d20091b63e9f3a8a6ad930496e1815c5ecc6f2a92c18f5288cf8301f7cf3763a",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": false
+      },
+      {
+        "path": "tests/contracts/test_otp_contracts.py",
+        "historical_sha256": "131dcb4d01c92c77027d6ef390cd1d28c8d88b5b53fcf4eb6b0fcdcd409fda25",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "docs/engineering/nxs-p20-foundation.md",
+        "historical_sha256": "cbe8620bf1cbf4eb15215fe9f16792a7614e4809df9ef90c49b5fb20d8f427e1",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "migrations/versions/20260926_0100-d20a0b1c2d3e_sentinel_foundation.py",
+        "historical_sha256": "4c4263060d7b88c35548446c5f7319cae16e0ce5655a4f6a5881b675872c62fe",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/domain/sentinel/__init__.py",
+        "historical_sha256": "245aa44af670dd775051d52285d815583fb44deaff43969ea19085e6dd96e1cf",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/domain/sentinel/models.py",
+        "historical_sha256": "1dafb131674c04f2793ebcde2f15371eef7a1de4eae492d7de8ed5d9e042e956",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "src/nexus_ai/sentinel/__init__.py",
+        "historical_sha256": "59fdf7205c0ef13aa05ec55ed6a90a73551f986f791e7931293f5d68cb83bdf0",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/sentinel/config.py",
+        "historical_sha256": "e2896ca2ecfd35fc84d93389922ca6a73266d99b853180dcba53576707282557",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "src/nexus_ai/sentinel/contracts.py",
+        "historical_sha256": "9cf2b5acf2a6f0103fa1d7e92cbf3a3ec861c9d890e0d337019aac952ee7f1ab",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "src/nexus_ai/sentinel/database.py",
+        "historical_sha256": "32634eaba9a8808f9a8e3d71fd6cf94e3b34a83149f0681f64a3b93c366aeb33",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/sentinel/errors.py",
+        "historical_sha256": "e714292049dcbfa91d2b6817f58a2f8a1bf4eb268cb4f91aed6093f49d240cb9",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/sentinel/policy.py",
+        "historical_sha256": "85a5c7363e0a3b2d5c362c03e4f2f1bec56cfd519cbe86a614830b0d64c0f667",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "src/nexus_ai/sentinel/service.py",
+        "historical_sha256": "0075022724f85c927f6c0de4c970c5a05c52b3f0ecf913cb76d2f893daedb116",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "tests/contracts/test_sentinel_scope.py",
+        "historical_sha256": "8e363ced977b2200dadce3363880862089fbf06c064d0f498723f6cdfb4377a0",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "tests/integration/test_sentinel_migration.py",
+        "historical_sha256": "bc317701b8f91620d6feb82cc6909c9b5758b4e16cfc200d4a28099ad8b48da1",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": true,
+        "candidate": true
+      },
+      {
+        "path": "tests/integration/test_sentinel_persistence.py",
+        "historical_sha256": "f95b20f95229f975b184590780653096fb4d316b9f34fb093b75945eb08542c5",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      },
+      {
+        "path": "tests/unit/test_sentinel_foundation.py",
+        "historical_sha256": "47f8faafbb1cb10ef4100a3773c4afaba47145f61b75f5f6308eda0ca799366f",
+        "original_worktree_matches": true,
+        "checkpoint": true,
+        "closure": false,
+        "candidate": false
+      }
+    ]
+  }
+}

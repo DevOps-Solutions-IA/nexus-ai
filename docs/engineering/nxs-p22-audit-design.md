@@ -152,8 +152,8 @@ hook plus tests before certification; missing mandatory coverage blocks Stage A.
 | Model account credential rotation | P13/P07; authenticated human or registered service; Organization | Local encrypted vault and account reference | SUPPORTED for TransactionalVaultClient/local PostgreSQL vault only; encrypted material, pointer and audit intent share a transaction; no credential contents in audit |
 | External nontransactional credential vault mutation | P13/P07; tenant action | External effect cannot join local transaction | DEFERRED/unsupported mutation fails closed until a durable audited adapter exists; no silent fallback |
 | Workflow administration | P14; human or registered service; Organization | Version/run events and correlation; actor capture required | SUPPORTED; definition/version/run IDs and state, no workflow inputs/outputs |
-| Campaign administration | P16; human or registered scheduler; Organization | Transactional events/transition history | SUPPORTED; IDs/state only; no new send/consent authority |
-| Human-agent operations | P17; human or explicit AI handoff; Organization | Typed events carry source actor_user_id and durable history | SUPPORTED; assignment/queue/work IDs and bounded state; no message bodies |
+| Campaign administration | P16; human or registered scheduler; Organization | Transactional events/transition history | SUPPORTED for registered administration/start events; start intent commits with activation once per run. Direct send-eligibility/READY_TO_SEND repository transitions are not a universal audit hook; P16 retains send/consent authority |
+| Human-agent operations | P17; human or explicit AI handoff; Organization | Typed events carry source actor_user_id and durable history | SUPPORTED for registered events, including pending and accepted AI return; accepted intent shares the final local ownership transaction, not the earlier P13 transaction. IDs/bounded state only, no message bodies |
 | Compliance policy/holds/subject requests | P21; live authenticated human; Organization | Transactional compliance.state.changed, actor available in service transaction | SUPPORTED; resource IDs/state; no subject exports or verification evidence content |
 | Sentinel tenant-owned business actions | P20; no such authority | Prohibited by ADR-0101 | NOT_APPLICABLE; Sentinel is not a tenant business actor |
 | Sentinel global observation/diagnostic facts | P20; platform service; no Organization owner | Separate nexus_sentinel state | DEFERRED for general raw diagnostic ingestion; registered execution outcomes are included below, not arbitrary logs |
@@ -163,6 +163,14 @@ hook plus tests before certification; missing mandatory coverage blocks Stage A.
 | Pre-tenant authentication failures | P03; global identity plane | Security logs, no registered durable audit producer | DEFERRED; no manufactured tenant owner or universal claim |
 
 ## Platform-global audit boundary
+
+Registered platform producers may pass optional typed correlation, causation and
+request UUIDs through the source API. They are persisted and integrity-bound, not
+authorization inputs. Current Sentinel callers do not supply request context;
+null means unknown, not an invented correlation or an operator's Organization.
+Tenant request-context coverage must not be presented as universal platform trace
+coverage. Manual/raw repository writes and unregistered business transitions are
+not silently intercepted or claimed as audited.
 
 P22 implements explicit TENANT and PLATFORM audit authority. The dual-scope decision
 SUPERSEDES P22-SD01's global deferral. Platform-global Sentinel actions have no legitimate

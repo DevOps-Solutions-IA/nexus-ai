@@ -391,23 +391,446 @@ def checkout(lifecycle_repo: Path) -> Callable[[str], None]:
     return _checkout
 
 
+def _seed_synthetic_runtime(directory, base, container_refs):
+    """Fixture-only generation, never invoked by production producers."""
+    import hashlib
+    import json
+
+    from scripts.nxs_control.core import load_json, write_json
+    from scripts.nxs_control.runtime_producer import RAW, RECEIPT
+
+    refs = {}
+    for arch, image_ref in container_refs.items():
+        image_path = directory / image_ref
+        image = load_json(image_path)["image"]
+        prefix = f"runs/runtime-{arch}-synthetic"
+        runtime = directory / prefix
+        runtime.mkdir(parents=True, exist_ok=True)
+        values = {
+            "bootstrap.log": "NXS DB BOOTSTRAP: OK",
+            "upgrade.log": "SYNTHETIC migration log",
+            "alembic-check.log": "No new upgrade operations detected.",
+            "schema.log": json.dumps({"violations": []}),
+            "health-state.json": json.dumps(
+                {"Status": "healthy", "FailingStreak": 0, "Log": [{"ExitCode": 0}]}
+            ),
+            "live.code": "200\n",
+            "live.json": json.dumps({"status": "alive"}),
+            "ready.code": "200\n",
+            "ready.json": json.dumps(
+                {
+                    "status": "READY",
+                    "dependencies": [
+                        {"name": name, "required": True, "status": "UP"}
+                        for name in ("postgresql", "valkey", "nats", "event_platform")
+                    ],
+                }
+            ),
+            "app.log": "Application shutdown complete\nApplication shutdown complete",
+            "app-state.json": json.dumps(
+                {"Status": "exited", "Running": False, "OOMKilled": False, "ExitCode": 0}
+            ),
+            "runtime-identity.txt": f"{image} 65532:65532",
+            "validation.exit": "0",
+            "volumes-before.txt": "existing\n",
+            "volumes-start.txt": "existing\nnew\n",
+            "volumes-end.txt": "existing\nnew\n",
+            "missing-volumes.txt": "",
+            "head.sha": base["implementation_commit"],
+            "post-status.txt": "",
+        }
+        assert set(values) == set(RAW)
+        for name, value in values.items():
+            (runtime / name).write_text(value)
+        write_json(
+            runtime / "receipt.json",
+            {
+                **base,
+                "architecture": arch,
+                "image": image,
+                "image_receipt_sha256": hashlib.sha256(image_path.read_bytes()).hexdigest(),
+                "sha256": {
+                    name: hashlib.sha256((runtime / name).read_bytes()).hexdigest() for name in RAW
+                },
+            },
+        )
+        from scripts.nxs_control.runtime_commands import TRACE, plan
+
+        project = f"nxs-runtime-synthetic-{arch}"
+        rows = []
+        for i, (name, command) in enumerate(plan(project, image, arch).items()):
+            if name in {"live.response", "ready.response"}:
+                label = name.split(".")[0]
+                stdout = (runtime / f"{label}.code").read_text() + (
+                    runtime / f"{label}.json"
+                ).read_text()
+            elif name in values:
+                stdout = values[name]
+            else:
+                if name in {"container.id", "container-inspect-id.txt"}:
+                    stdout = "a" * 64 + "\n"
+                elif name == "head-after.sha":
+                    stdout = base["implementation_commit"] + "\n"
+                else:
+                    stdout = "SYNTHETIC_TEST_FIXTURE\n"
+                (runtime / name).write_text(stdout)
+            row = {"name": name, "command": list(command), "exit_code": 0}
+            for stream, content in (("stdout", stdout), ("stderr", "")):
+                ref = f"command-{i}.{stream}.log"
+                (runtime / ref).write_text(content)
+                row[stream] = {"path": ref, "sha256": hashlib.sha256(content.encode()).hexdigest()}
+            rows.append(row)
+        write_json(
+            runtime / TRACE,
+            {
+                "phase": base["phase"],
+                "implementation_commit": base["implementation_commit"],
+                "architecture": arch,
+                "image": image,
+                "project": project,
+                "scope": "RUNTIME_COMMAND_CONSISTENCY_NOT_AUTHORITY",
+                "commands": rows,
+            },
+        )
+        refs[arch] = f"{prefix}/receipt.json"
+    write_json(directory / RECEIPT, {**base, "architectures": refs})
+
+
 @pytest.fixture
-def seed_evidence(lifecycle_repo: Path) -> Callable[..., None]:
-    """Create passing gate + matrix + test evidence for a phase so closure can proceed."""
+def seed_evidence(lifecycle_repo: Path, monkeypatch: pytest.MonkeyPatch) -> Callable[..., None]:
+    """Synthetic Stage B evidence, bound to the existing implementation commit."""
+    import hashlib
+
+    from scripts.nxs_control.evidence_integrity import RECEIPT, assemble_matrix, seal
+    from scripts.nxs_control.family_assessments import FAMILIES, reconcile_families
+    from scripts.nxs_control.operational_producers import COMMANDS as OPS_COMMANDS
+    from scripts.nxs_control.operational_producers import RECEIPT as OPS_RECEIPT
+    from scripts.nxs_control.producer_binding import local_gate_sources
+    from scripts.nxs_control.regression_producer import collection_command, verify_regression
+    from scripts.nxs_gate.__main__ import COMMANDS
+
+    # Explicit test-only authority double; production has no offline bypass.
+    monkeypatch.setattr("scripts.nxs_close.__main__.require_github_authority", lambda *_: None)
 
     def _seed(phase_id: str, *, passed: int = 42) -> None:
         directory = lifecycle_repo / ".nxs/evidence" / phase_id
         directory.mkdir(parents=True, exist_ok=True)
-        gates = {"repository_integrity": "PASS", "tests": "PASS", "lint": "PASS"}
+        candidate = _git(lifecycle_repo, "rev-parse", "HEAD")
+        mandatory = _read(lifecycle_repo / f".nxs/phases/{phase_id}.json")["mandatory_gates"]
+        base = {
+            "schema_version": "1.0.0",
+            "phase": phase_id,
+            "result": "PASS",
+            "implementation_commit": candidate,
+            "provenance": "SYNTHETIC_TEST_FIXTURE",
+        }
+        prefix = "runs/gate-synthetic"
+        run = directory / prefix
+        run.mkdir(parents=True, exist_ok=True)
+        xml = run / "pytest.xml"
+        coverage = run / "coverage.json"
+        capture = run / "test-family-capture.json"
+        details = {}
+        for name, command in COMMANDS:
+            if name == "tests":
+                command = (
+                    *command,
+                    "-p",
+                    "scripts.nxs_control.pytest_family_capture",
+                    f"--nxs-family-report={capture}",
+                    f"--junitxml={xml}",
+                    f"--cov-report=json:{coverage}",
+                )
+            logs = {}
+            for stream in ("stdout", "stderr"):
+                log = run / f"{name}.{stream}.log"
+                log.write_text("SYNTHETIC_TEST_FIXTURE")
+                logs[stream] = {
+                    "path": str(log.relative_to(directory)),
+                    "sha256": hashlib.sha256(log.read_bytes()).hexdigest(),
+                }
+            details[name] = {"command": list(command), "exit_code": 0, "logs": logs}
         _write(
             directory / "quality-gates.json",
-            {"schema_version": "1.0.0", "phase": phase_id, "result": "PASS", "gates": gates},
+            {
+                **base,
+                "gates": dict.fromkeys(details, "PASS"),
+                "details": details,
+            },
         )
+        ops_prefix = "runs/operational-synthetic"
+        (directory / ops_prefix).mkdir(parents=True, exist_ok=True)
+        ops_outputs = {
+            "documentation": ["NXS_DOC_STATUS=PASS"],
+            "agent_handoff": ["1 passed in 0.03s"],
+            "toolchain_consistency": ["", "Python 3.14.5", "uv 0.11.32"],
+        }
+        ops_entries = {}
+        for gate, commands in OPS_COMMANDS.items():
+            rows = []
+            for i, command in enumerate(commands):
+                logs = {}
+                for stream in ("stdout", "stderr"):
+                    name = f"{ops_prefix}/{gate}-{i}.{stream}.log"
+                    raw = ops_outputs[gate][i].encode() if stream == "stdout" else b""
+                    (directory / name).write_bytes(raw)
+                    logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+            ops_entries[gate] = {"result": "PASS", "commands": rows}
+        _write(
+            directory / OPS_RECEIPT,
+            {
+                **base,
+                "run_prefix": ops_prefix,
+                "assessments": ops_entries,
+            },
+        )
+        gate_sources = local_gate_sources(prefix) | {
+            gate: f"{OPS_RECEIPT}#assessments.{gate}" for gate in OPS_COMMANDS
+        }
+        from scripts.nxs_control.secret_producer import (
+            MODULE,
+            MODULE_SUM,
+            VERSION,
+            _commands,
+        )
+        from scripts.nxs_control.secret_producer import (
+            RECEIPT as SECRET_RECEIPT,
+        )
+
+        secret_prefix = "runs/secret-synthetic"
+        (directory / secret_prefix).mkdir(parents=True, exist_ok=True)
+        secret_binary = "/test/bin/gitleaks"
+        secret_outputs = [
+            (f"mod\t{MODULE}\t{VERSION}\t{MODULE_SUM}", ""),
+            ("8.28.0", ""),
+            ("1", ""),
+            (f"commit:{candidate}\nfile.txt\n", ""),
+            ("", "INF 1 commits scanned.\nINF no leaks found"),
+        ]
+        secret_rows = []
+        for i, (command, pair) in enumerate(
+            zip(_commands(secret_binary), secret_outputs, strict=True)
+        ):
+            logs = {}
+            for stream, value in zip(("stdout", "stderr"), pair, strict=True):
+                name = f"{secret_prefix}/{i}.{stream}.log"
+                raw = value.encode()
+                (directory / name).write_bytes(raw)
+                logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+            secret_rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+        _write(
+            directory / SECRET_RECEIPT,
+            {
+                **base,
+                "run_prefix": secret_prefix,
+                "binary": secret_binary,
+                "binary_sha256": "b" * 64,
+                "commands": secret_rows,
+            },
+        )
+        gate_sources["secret_scan"] = SECRET_RECEIPT
+        gate_sources["regression"] = f"{prefix}/regression-verification.json"
+        from scripts.nxs_control.governance_prerequisites import (
+            RECEIPT as GOV_RECEIPT,
+        )
+        from scripts.nxs_control.governance_prerequisites import (
+            REQUIRED_CASES,
+            build_receipt,
+            governance_sources,
+        )
+
+        gate_sources.update(governance_sources(prefix))
+        from scripts.nxs_control.container_producer import (
+            GATES as CONTAINER_GATES,
+        )
+        from scripts.nxs_control.container_producer import (
+            MACHINES,
+            MULTIARCH_RECEIPT,
+        )
+        from scripts.nxs_control.container_producer import (
+            _commands as container_commands,
+        )
+        from scripts.nxs_control.container_producer import (
+            _identity as container_identity,
+        )
+
+        container_refs = {}
+        for arch, machine in MACHINES.items():
+            container_prefix = f"runs/container-{arch}-synthetic"
+            container_directory = directory / container_prefix
+            container_directory.mkdir(parents=True, exist_ok=True)
+            image = "sha256:" + ("a" if arch == "amd64" else "b") * 64
+            tag = container_identity(candidate, arch, "synthetic")
+            container_outputs = [
+                "SYNTHETIC_BUILD",
+                json.dumps(
+                    {
+                        "Id": image,
+                        "Architecture": arch,
+                        "Os": "linux",
+                        "Config": {"User": "65532:65532"},
+                    }
+                ),
+                f"{machine} 65532 65532",
+                json.dumps(
+                    {
+                        "Metadata": {"ImageID": image},
+                        "ArtifactType": "container_image",
+                        "Results": [
+                            {"Class": "os-pkgs", "Type": "wolfi"},
+                            {"Class": "lang-pkgs", "Type": "python-pkg"},
+                        ],
+                    }
+                ),
+            ]
+            container_rows = []
+            for i, (command, output) in enumerate(
+                zip(container_commands(tag, arch, image), container_outputs, strict=True)
+            ):
+                logs = {}
+                for stream in ("stdout", "stderr"):
+                    name = f"{i}.{stream}.log"
+                    raw = output.encode() if stream == "stdout" else b""
+                    (container_directory / name).write_bytes(raw)
+                    logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+                container_rows.append({"command": list(command), "exit_code": 0, "logs": logs})
+            _write(
+                container_directory / "receipt.json",
+                {
+                    **base,
+                    "architecture": arch,
+                    "run_id": "synthetic",
+                    "image": image,
+                    "tag": tag,
+                    "commands": container_rows,
+                },
+            )
+            container_refs[arch] = f"{container_prefix}/receipt.json"
+        _write(directory / MULTIARCH_RECEIPT, {**base, "architectures": container_refs})
+        gate_sources.update(dict.fromkeys(CONTAINER_GATES, MULTIARCH_RECEIPT))
+        from scripts.nxs_control.runtime_producer import GATES as RUNTIME_GATES
+        from scripts.nxs_control.runtime_producer import RECEIPT as RUNTIME_RECEIPT
+
+        _seed_synthetic_runtime(directory, base, container_refs)
+        gate_sources.update(dict.fromkeys(RUNTIME_GATES, RUNTIME_RECEIPT))
+        from scripts.nxs_control.clean_room_producer import RECEIPT as CLEAN_RECEIPT
+        from scripts.nxs_control.github_ci_producer import RECEIPT as CI_RECEIPT
+
+        gate_sources.update({"clean_room": CLEAN_RECEIPT, "github_ci": CI_RECEIPT})
+        assessment = {
+            **base,
+            "assessments": {
+                key: {
+                    "result": "PASS",
+                    "evidence_sources": [gate_sources.get(key, "quality-gates.json")],
+                }
+                for key in mandatory
+            },
+        }
+        _write(directory / "gate-assessments.json", assessment)
         _write(
             directory / "quality-matrix.json",
-            {"schema_version": "1.0.0", "phase": phase_id, "result": "PASS", "gates": gates},
+            assemble_matrix(phase_id, candidate, mandatory, assessment),
         )
-        _write(directory / "tests.json", {"passed": passed, "failed": 0})
+        _write(
+            directory / "tests.json",
+            {
+                **base,
+                "passed": passed,
+                "failed": 0,
+                "errors": 0,
+                "skipped": 0,
+                "exit_code": 0,
+                "coverage_percent": 91.0,
+                "artifacts": [f"{prefix}/pytest.xml", f"{prefix}/coverage.json"],
+            },
+        )
+
+        prefixes = list(FAMILIES.values())
+        nodes = sorted({node for required in REQUIRED_CASES.values() for node in required})
+        nodes.extend(
+            f"{prefixes[i % len(prefixes)]}test_fixture.py::test_{i}"
+            for i in range(passed - len(nodes))
+        )
+        assert len(nodes) == passed
+        cases = []
+        for node in nodes:
+            path, name = node.split("::")
+            classname = path.removesuffix(".py").replace("/", ".")
+            cases.append(f'<testcase classname="{classname}" name="{name}"/>')
+        xml.write_text(
+            f'<testsuite tests="{passed}" failures="0" errors="0" skipped="0">'
+            + "".join(cases)
+            + "</testsuite>",
+            encoding="utf-8",
+        )
+        _write(
+            coverage,
+            {
+                "meta": {"branch_coverage": True},
+                "totals": {
+                    "covered_lines": 90,
+                    "num_statements": 99,
+                    "covered_branches": 1,
+                    "num_branches": 1,
+                    "percent_covered": 91.0,
+                },
+            },
+        )
+        _write(
+            capture,
+            {
+                "collected": nodes,
+                "deselected": [],
+                "collection_errors": [],
+                "exit_code": 0,
+                "reports": [
+                    {"nodeid": node, "when": stage, "outcome": "passed", "xfail": False}
+                    for node in nodes
+                    for stage in ("setup", "call", "teardown")
+                ],
+            },
+        )
+        _write(
+            run / "test-family-assessments.json",
+            {
+                **reconcile_families(capture, xml),
+                "phase": phase_id,
+                "implementation_commit": candidate,
+                "scope": "TEST_FAMILY_EXECUTION_NOT_CLOSURE",
+            },
+        )
+        _write(run / GOV_RECEIPT, build_receipt(directory, prefix, phase_id, candidate))
+        collection = run / "collection.json"
+        _write(collection, {**_read(capture), "reports": []})
+        collection_logs = {}
+        for stream in ("stdout", "stderr"):
+            name = f"{prefix}/collection.{stream}.log"
+            raw = b"SYNTHETIC_TEST_FIXTURE"
+            (directory / name).write_bytes(raw)
+            collection_logs[stream] = {"path": name, "sha256": hashlib.sha256(raw).hexdigest()}
+        _write(
+            run / "regression-verification.json",
+            {
+                **verify_regression(collection, capture, xml, coverage),
+                "phase": phase_id,
+                "implementation_commit": candidate,
+                "collection_command": {
+                    "command": list(collection_command(collection)),
+                    "exit_code": 0,
+                    "logs": collection_logs,
+                },
+            },
+        )
+        for name in ("quality-gates.json", "tests.json"):
+            (run / name).write_bytes((directory / name).read_bytes())
+        _write(
+            directory / "github-exact-head.json",
+            {"phase": phase_id, "candidate_sha": candidate, "pr": 1},
+        )
+        _seed_external_contracts(directory, phase_id, candidate, prefix)
+        _write(directory / RECEIPT, seal(directory, phase_id, candidate))
 
     return _seed
 
@@ -1584,3 +2007,92 @@ async def human_stack(agent_stack: Any, messaging_stack: Any) -> Any:
             self.messaging = messaging_stack
 
     return _HumanStack()
+
+
+def _seed_external_contracts(directory, phase, candidate, gate_prefix):
+    """Synthetic test-only external receipts; never create real approvals."""
+    from scripts.nxs_control.clean_room_producer import RECEIPT as CLEAN_RECEIPT
+    from scripts.nxs_control.clean_room_producer import STEPS, _command, build_receipt
+    from scripts.nxs_control.closure_authority import WORKFLOWS
+    from scripts.nxs_control.github_ci_producer import EVENTS, _identity
+    from scripts.nxs_control.github_ci_producer import RECEIPT as CI_RECEIPT
+    from scripts.nxs_control.github_ci_producer import build_receipt as ci_receipt
+
+    prefix = "runs/clean-room-synthetic"
+    if (directory / prefix).exists():
+        prefix = f"{prefix}-{candidate}"
+    run = directory / prefix
+    run.mkdir()
+    for name, value in {
+        "head-before.txt": candidate,
+        "head-after.txt": candidate,
+        "status-before.txt": "",
+        "status-after.txt": "",
+        "tree.txt": _git(directory.parents[2], "ls-tree", "-r", candidate),
+        "stdout.log": "SYNTHETIC_TEST_FIXTURE\nCLEAN_ROOM: PASS\n",
+        "stderr.log": "",
+        "exit.txt": "0",
+        "steps.log": "\n".join(STEPS) + "\n",
+    }.items():
+        (run / name).write_text(value)
+    for name in ("collection.json", "test-family-capture.json", "pytest.xml", "coverage.json"):
+        (run / name).write_bytes((directory / gate_prefix / name).read_bytes())
+    _write(
+        run / "execution.json",
+        {
+            "phase": phase,
+            "implementation_commit": candidate,
+            "command": _command("/synthetic/clean-room"),
+            "exit_code": 0,
+            "scope": "DEDICATED_LAB_EXECUTION_NOT_AUTHORITY",
+        },
+    )
+    _write(
+        directory / CLEAN_RECEIPT,
+        build_receipt(directory, phase, candidate, prefix, _command("/synthetic/clean-room")),
+    )
+    repo, branch, number = _identity(directory, phase, candidate)
+    raw = {
+        "pr": {
+            "number": number,
+            "state": "open",
+            "head": {"sha": candidate, "ref": branch, "repo": {"full_name": repo}},
+            "base": {"repo": {"full_name": repo}},
+        },
+        "workflows": {},
+    }
+    for i, (event, workflow) in enumerate((e, w) for e in EVENTS for w in WORKFLOWS):
+        run_id = i + 1
+        raw["workflows"][f"{event}/{workflow}"] = {
+            "runs": [
+                {
+                    "id": run_id,
+                    "head_sha": candidate,
+                    "event": event,
+                    "status": "completed",
+                    "conclusion": "success",
+                    "run_attempt": 1,
+                    "pull_requests": [{"number": number}],
+                }
+            ],
+            "run_id": run_id,
+            "attempt": 1,
+            "jobs": [
+                {
+                    "name": name,
+                    "status": "completed",
+                    "conclusion": "success",
+                    "run_id": run_id,
+                    "run_attempt": 1,
+                    "head_sha": candidate,
+                }
+                for name in sorted(WORKFLOWS[workflow])
+            ],
+        }
+    ci_prefix = "runs/github-ci-synthetic"
+    if (directory / ci_prefix).exists():
+        ci_prefix = f"{ci_prefix}-{candidate}"
+    name = f"{ci_prefix}/snapshot.json"
+    (directory / name).parent.mkdir()
+    _write(directory / name, raw)
+    _write(directory / CI_RECEIPT, ci_receipt(directory, phase, candidate, name))

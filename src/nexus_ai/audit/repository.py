@@ -17,6 +17,7 @@ from nexus_ai.audit.contracts import (
     record_digest,
     semantic_digest,
 )
+from nexus_ai.core.errors import InvalidRequestError
 from nexus_ai.domain.audit.models import AuditHead, AuditRecord
 from nexus_ai.infrastructure.tenant_session import TenantSession
 
@@ -57,15 +58,18 @@ class AuditRepository:
         if after and high_water is None:
             raise ValueError("continuation requires high water")
         await self.session.execute(text("SET LOCAL statement_timeout = '5000ms'"))
-        if high_water is None:
-            high_water = (
-                await self.session.scalar(
-                    select(AuditHead.sequence).where(
-                        AuditHead.organization_id == self.tenant.organization_id,
-                    )
+        current_head = (
+            await self.session.scalar(
+                select(AuditHead.sequence).where(
+                    AuditHead.organization_id == self.tenant.organization_id,
                 )
-                or 0
             )
+            or 0
+        )
+        if high_water is None:
+            high_water = current_head
+        elif high_water > current_head:
+            raise InvalidRequestError("Audit snapshot exceeds the committed chain head.")
         statement = select(AuditRecord).where(
             AuditRecord.organization_id == self.tenant.organization_id,
             AuditRecord.sequence > after,
@@ -139,7 +143,10 @@ class AuditRepository:
                 sequence=0,
                 digest=GENESIS,
             )
-            .on_conflict_do_nothing(index_elements=["organization_id"])
+            # Both primary and organization keys are unique; concurrent
+            # first-use inserts may hit either. The scoped locked read below
+            # must still retrieve the authoritative tenant head.
+            .on_conflict_do_nothing()
         )
         head = (
             await self.session.execute(
