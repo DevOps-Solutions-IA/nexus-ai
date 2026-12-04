@@ -435,7 +435,12 @@ class OtpService:
                         and active.idempotency_key == create.idempotency_key
                     ):
                         # A concurrent same-key winner committed between our first
-                        # idempotency check and here: replay it, don't resend.
+                        # idempotency check and here. Enforce the same semantic
+                        # fingerprint contract as every other replay path.
+                        if active.request_fingerprint != create.request_fingerprint:
+                            raise OtpIdempotencyConflictError(
+                                "this idempotency key was already used for a different OTP request"
+                            )
                         return _IssueClaim(challenge=active, is_owner=False)
                     if now < active.resend_after:
                         raise OtpResendTooSoonError(
